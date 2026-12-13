@@ -18,6 +18,7 @@ interface Props {
   ogType?: string;
   schema?: object | object[];
   hreflang?: Array<{ lang: string; href: string }>;
+  lang?: string;
 }
 const {
   title,
@@ -27,6 +28,7 @@ const {
   ogType = 'website',
   schema,
   hreflang,
+  lang = 'en',
 } = Astro.props;
 
 const canonicalUrl = canonical || SITE.domain + Astro.url.pathname.replace(/\/$/, '');
@@ -50,7 +52,7 @@ const schemas = schema ? (Array.isArray(schema) ? [orgSchema, ...schema] : [orgS
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />

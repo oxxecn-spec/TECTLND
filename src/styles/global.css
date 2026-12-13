@@ -39,8 +39,8 @@ button{font-family:inherit;}
 .section{padding:clamp(80px,10vw,150px) 0;}
 .section-sm{padding:clamp(56px,7vw,96px) 0;}
 .mist{background:var(--mist);}
-.navy{background:var(--navy);color:#fff;}
-.navy .eyebrow,.navy .section-title{color:#fff;}
+.navy{background:var(--mist);color:var(--ink);}
+.navy .eyebrow,.navy .section-title{color:var(--navy);}
 
 /* ---------- type / atoms ---------- */
 .eyebrow{
@@ -99,15 +99,15 @@ button{font-family:inherit;}
 .menu-btn{display:none;background:none;border:0;font-size:26px;color:var(--navy);cursor:pointer;}
 
 /* ---------- footer ---------- */
-.site-footer{background:var(--navy);color:#c3d0dc;padding:clamp(64px,8vw,100px) 0 28px;}
+.site-footer{background:#fff;color:var(--muted);padding:clamp(64px,8vw,100px) 0 28px;border-top:1px solid var(--line);}
 .site-footer .grid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:clamp(28px,4vw,56px);padding-bottom:56px;}
-.site-footer .fbrand .name{font-family:var(--font-display);font-size:34px;color:#fff;font-weight:700;}
+.site-footer .fbrand .name{font-family:var(--font-display);font-size:34px;color:var(--navy);font-weight:700;}
 .site-footer .fbrand .name b{color:var(--gold);}
 .site-footer .fbrand p{margin-top:16px;font-size:14px;line-height:1.85;max-width:300px;}
-.site-footer h4{color:#fff;font-family:var(--font-body);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:20px;}
-.site-footer a{display:block;font-size:14px;padding:6px 0;color:#b9c8d5;}
+.site-footer h4{color:var(--navy);font-family:var(--font-body);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:20px;}
+.site-footer a{display:block;font-size:14px;padding:6px 0;color:var(--muted);}
 .site-footer a:hover{color:var(--gold);}
-.site-footer .bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#8ea1b2;}
+.site-footer .bottom{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);}
 
 /* ---------- floating contact ---------- */
 .floating-contact{position:fixed;right:20px;bottom:24px;z-index:200;display:flex;flex-direction:column;gap:11px;}
@@ -144,17 +144,17 @@ button{font-family:inherit;}
 }
 
 /* ---------- inner / info pages ---------- */
-.page-hero{background:linear-gradient(135deg,#0B1F33,#1C3B5A);color:#fff;padding:clamp(70px,9vw,120px) 0 clamp(60px,8vw,100px);}
+.page-hero{background:linear-gradient(180deg,#fff,#F5F7F9);color:var(--navy);padding:clamp(70px,9vw,120px) 0 clamp(60px,8vw,100px);border-bottom:1px solid var(--line);}
 .page-hero h1{font-size:clamp(44px,6vw,80px);line-height:1.04;margin:20px 0 24px;}
 .page-hero h1 em{font-style:italic;color:var(--gold);}
-.page-hero .lead{color:#c5d3df;max-width:680px;}
+.page-hero .lead{color:var(--muted);max-width:680px;}
 .section-head{margin-bottom:clamp(44px,6vw,72px);}
-.cta-band{background:linear-gradient(135deg,#0B1F33,#1C3B5A);color:#fff;padding:clamp(70px,9vw,120px) 0;position:relative;overflow:hidden;}
-.cta-band::before{content:'';position:absolute;left:50%;top:50%;width:600px;height:600px;transform:translate(-50%,-50%);border:1px solid rgba(201,169,97,.15);border-radius:50%;}
+.cta-band{background:#fff;color:var(--navy);padding:clamp(70px,9vw,120px) 0;position:relative;overflow:hidden;border-top:1px solid var(--line);}
+.cta-band::before{content:'';position:absolute;left:50%;top:50%;width:600px;height:600px;transform:translate(-50%,-50%);border:1px solid rgba(201,169,97,.2);border-radius:50%;}
 .cta-band .wrap{position:relative;}
 .cta-band h2{font-size:clamp(38px,5vw,64px);margin:18px 0;}
 .cta-band h2 em{font-style:italic;color:var(--gold);}
-.cta-band p{color:#bfd0dd;font-size:17px;}
+.cta-band p{color:var(--muted);font-size:17px;}
 .cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px;}
 .prose p{color:var(--muted);font-size:16.5px;line-height:1.95;margin-bottom:18px;}
 .prose h2,.prose h3{color:var(--navy);margin-top:30px;}

@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import countries from '../data/countries.json';
+import countryArticles from '../data/country-articles.json';
+import longtail from '../data/longtail.json';
 
 const BASE = 'https://www.mbormc.com';
 
@@ -24,6 +26,7 @@ export const GET: APIRoute = async () => {
     ['/oem', '0.8', 'monthly'],
     ['/how-it-works', '0.8', 'monthly'],
     ['/articles', '0.7', 'weekly'],
+    ['/guides', '0.7', 'weekly'],
     ['/about', '0.7', 'monthly'],
     ['/faq', '0.7', 'monthly'],
     ['/contact', '0.7', 'monthly'],
@@ -46,6 +49,17 @@ export const GET: APIRoute = async () => {
   }
   for (const c of countries as any[]) {
     entries.push(`  <url>\n    <loc>${BASE}/${c.code}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>`);
+  }
+  // 500 长尾指南页
+  for (const g of longtail as any[]) {
+    entries.push(`  <url>\n    <loc>${BASE}/guides/${g.slug}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.5</priority>\n  </url>`);
+  }
+  // 每国 30 篇本地文章（共 4470）
+  for (const c of countries as any[]) {
+    const arts = (countryArticles as any)[c.code] || [];
+    for (const a of arts) {
+      entries.push(`  <url>\n    <loc>${BASE}/${c.code}/${a.slug}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.4</priority>\n  </url>`);
+    }
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>`;

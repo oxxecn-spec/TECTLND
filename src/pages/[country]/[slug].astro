@@ -1,0 +1,115 @@
+---
+/**
+ * 149 国 × 30 篇本地语言文章详情页
+ * 数据来自 country-articles.json（取材各国真实本地化内容）
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import countries from '../../data/countries.json';
+import articles from '../../data/country-articles.json';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const c of countries as any[]) {
+    const arts = (articles as any)[c.code] || [];
+    for (const a of arts) {
+      paths.push({ params: { country: c.code, slug: a.slug }, props: { c, a, arts } });
+    }
+  }
+  return paths;
+}
+const { c, a, arts } = Astro.props;
+const waText = c.whatsappText || `Hello MBORMC, I'd like a quote for a custom screen in ${c.name}.`;
+const waUrl = `https://wa.me/8613536600067?text=${encodeURIComponent(waText)}`;
+const related = arts.filter((x: any) => x.category === a.category && x.slug !== a.slug).slice(0, 4);
+const products = [
+  { code: 'fd01', name: 'FD01 Pet-Proof', img: 'https://pub-32aca91c21ee47958324233fe83244ca.r2.dev/FD011.png' },
+  { code: 'fd04', name: 'FD04 Filter', img: 'https://pub-32aca91c21ee47958324233fe83244ca.r2.dev/001.png' },
+  { code: 'h01', name: 'H01 Retractable', img: 'https://pub-32aca91c21ee47958324233fe83244ca.r2.dev/05.png' },
+  { code: 'h05', name: 'H05 Magnetic', img: 'https://pub-32aca91c21ee47958324233fe83244ca.r2.dev/1.png' },
+];
+---
+
+<BaseLayout
+  title={`${a.title} | MBORMC`}
+  description={a.body[0]?.slice(0, 160) || a.title}
+  canonical={`${SITE.domain}/${c.code}/${a.slug}`}
+  lang={c.hreflang}
+  schema={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, inLanguage: c.hreflang, publisher: { '@type': 'Organization', name: 'MBORMC' } },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.domain + '/' },
+      { '@type': 'ListItem', position: 2, name: c.name, item: `${SITE.domain}/${c.code}` },
+      { '@type': 'ListItem', position: 3, name: a.aspect },
+    ]},
+  ]}
+>
+  <nav class="crumb wrap">
+    <a href="/">Home</a><span>/</span>
+    <a href={`/countries`}>Global</a><span>/</span>
+    <a href={`/${c.code}`}>{c.name}</a><span>/</span>{a.aspect}
+  </nav>
+
+  <article>
+    <header class="art-head wrap">
+      <span class="eyebrow">{a.catName} · {c.name}</span>
+      <h1>{a.title}</h1>
+    </header>
+
+    <div class="wrap art-layout">
+      <div class="art-body">
+        {a.body.map((p: string) => <p>{p}</p>)}
+        <div class="art-cta">
+          <h3>{c.ui?.waCta || 'Get a quote'}</h3>
+          <p>{c.hero?.lead}</p>
+          <a href={waUrl} target="_blank" rel="noopener" class="btn btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+      <aside class="art-side">
+        <div class="side-box">
+          <h4>Four systems</h4>
+          {products.map((p) => <a href={`/products/${p.code}`} class="rel-prod"><img src={p.img} alt="" loading="lazy" /><span>{p.name}</span></a>)}
+        </div>
+        <div class="side-box">
+          <h4><a href={`/${c.code}`} style="color:inherit;">{c.name} — home</a></h4>
+          <p>{c.description || ''}</p>
+        </div>
+      </aside>
+    </div>
+
+    {related.length > 0 && <section class="section-sm mist">
+      <div class="wrap">
+        <span class="eyebrow">{a.catName}</span>
+        <h2 class="section-title" style="font-size:clamp(28px,3vw,40px);">More from {c.name}</h2>
+        <div class="rel-grid">
+          {related.map((r: any) => <a href={`/${c.code}/${r.slug}`} class="rel-card"><span>{r.catName}</span><h3>{r.title}</h3></a>)}
+        </div>
+      </div>
+    </section>}
+  </article>
+</BaseLayout>
+
+<style>
+  .crumb{padding-top:20px;padding-bottom:20px;font-size:13px;color:var(--muted);}
+  .crumb a:hover{color:var(--gold);}
+  .crumb span{margin:0 8px;color:var(--line-2);}
+  .art-head{padding:clamp(36px,5vw,64px) 0 30px;}
+  .art-head h1{font-size:clamp(28px,3.4vw,46px);color:var(--navy);margin-top:16px;line-height:1.2;}
+  .art-layout{display:grid;grid-template-columns:1fr 280px;gap:clamp(32px,5vw,64px);padding-bottom:40px;}
+  .art-body p{color:#42596b;font-size:16px;line-height:1.95;margin-bottom:18px;}
+  .art-cta{background:var(--mist);border:1px solid var(--line);padding:28px;margin-top:30px;}
+  .art-cta h3{font-family:var(--font-body);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);}
+  .art-cta p{font-size:14px;margin:12px 0 18px;}
+  .art-side{align-self:start;position:sticky;top:100px;}
+  .side-box{background:#fff;border:1px solid var(--line);padding:22px;margin-bottom:18px;}
+  .side-box h4{font-family:var(--font-body);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+  .side-box p{font-size:13px;color:var(--muted);line-height:1.7;}
+  .rel-prod{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px;color:var(--navy);}
+  .rel-prod img{width:44px;height:44px;object-fit:contain;}
+  .rel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .rel-card{background:#fff;border:1px solid var(--line);padding:20px;transition:all .3s;}
+  .rel-card:hover{border-color:var(--gold);transform:translateY(-3px);}
+  .rel-card span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);}
+  .rel-card h3{font-size:17px;color:var(--navy);margin-top:8px;line-height:1.35;}
+  @media(max-width:900px){.art-layout{grid-template-columns:1fr;}.art-side{position:static;}.rel-grid{grid-template-columns:1fr;}}
+</style>

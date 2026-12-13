@@ -45,6 +45,7 @@ export const FOOTER_COLS = [
       { label: 'OEM / ODM', href: '/oem' },
       { label: 'Global Network', href: '/countries' },
       { label: 'Articles', href: '/articles' },
+      { label: 'Guides & How-Tos', href: '/guides' },
     ],
   },
   {

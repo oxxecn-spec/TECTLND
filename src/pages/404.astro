@@ -1,0 +1,50 @@
+---
+/**
+ * 自定义 404 页面 — Astro 产出 dist/404.html
+ * Cloudflare Pages 识别 404.html，对未知路径返回真正的 404 状态码，
+ * 消除 SPA fallback 造成的全站软 404（重复内容）问题。
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Page Not Found — 404 | MBORMC"
+  description="The page you are looking for does not exist. Explore MBORMC custom screens, guides and global network instead."
+  canonical={`${SITE.domain}/404`}
+  robots="noindex, nofollow"
+>
+  <section class="nf-hero">
+    <div class="wrap nf-wrap">
+      <span class="eyebrow">404 · Page not found</span>
+      <div class="nf-code">404</div>
+      <h1>That page has <em>moved on.</em></h1>
+      <p class="lead">The link may be outdated, or the page no longer exists. Everything you need is still one click away.</p>
+      <div class="nf-actions">
+        <a href="/" class="btn btn-gold"><i class="fas fa-home"></i> Back to home</a>
+        <a href="/products" class="btn btn-outline">Browse products</a>
+      </div>
+      <div class="nf-links">
+        <a href="/guides">Guides & how-tos</a>
+        <a href="/countries">Global network</a>
+        <a href="/faq">FAQ</a>
+        <a href="/contact">Contact us</a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .nf-hero{background:linear-gradient(180deg,#fff,#F5F7F9);padding:clamp(70px,10vw,130px) 0 clamp(80px,10vw,140px);border-bottom:1px solid var(--line);}
+    .nf-wrap{text-align:center;max-width:760px;}
+    .nf-code{font-family:var(--font-display);font-size:clamp(120px,20vw,220px);line-height:.9;color:var(--gold);font-weight:700;margin:18px 0 4px;opacity:.85;}
+    .nf-hero h1{font-size:clamp(36px,5vw,60px);color:var(--navy);margin:10px 0 22px;}
+    .nf-hero h1 em{font-style:italic;color:var(--gold);}
+    .nf-hero .lead{margin:0 auto;}
+    .nf-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px;}
+    .nf-links{display:flex;gap:10px 26px;justify-content:center;flex-wrap:wrap;margin-top:38px;font-size:13.5px;font-weight:600;color:var(--navy);}
+    .nf-links a{position:relative;padding-bottom:3px;}
+    .nf-links a::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .3s;}
+    .nf-links a:hover{color:var(--gold);}
+    .nf-links a:hover::after{width:100%;}
+  </style>
+</BaseLayout>

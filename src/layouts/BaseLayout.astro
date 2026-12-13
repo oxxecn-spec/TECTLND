@@ -19,6 +19,7 @@ interface Props {
   schema?: object | object[];
   hreflang?: Array<{ lang: string; href: string }>;
   lang?: string;
+  robots?: string;
 }
 const {
   title,
@@ -29,6 +30,7 @@ const {
   schema,
   hreflang,
   lang = 'en',
+  robots = 'index, follow',
 } = Astro.props;
 
 const canonicalUrl = canonical || SITE.domain + Astro.url.pathname.replace(/\/$/, '');
@@ -58,7 +60,7 @@ const schemas = schema ? (Array.isArray(schema) ? [orgSchema, ...schema] : [orgS
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content={robots} />
   <link rel="canonical" href={canonicalUrl} />
   <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
   {hreflang?.map((h) => <link rel="alternate" hreflang={h.lang} href={h.href} />)}

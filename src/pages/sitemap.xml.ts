@@ -54,6 +54,11 @@ export const GET: APIRoute = async () => {
   for (const g of longtail as any[]) {
     entries.push(`  <url>\n    <loc>${BASE}/guides/${g.slug}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.5</priority>\n  </url>`);
   }
+  // 指南分页页（第 2 页起，/guides 第 1 页已在 statics）
+  const guidePages = Math.ceil((longtail as any[]).length / 30);
+  for (let p = 2; p <= guidePages; p++) {
+    entries.push(`  <url>\n    <loc>${BASE}/guides/page/${p}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.4</priority>\n  </url>`);
+  }
   // 每国 30 篇本地文章（共 4470）
   for (const c of countries as any[]) {
     const arts = (countryArticles as any)[c.code] || [];

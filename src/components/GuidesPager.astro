@@ -1,0 +1,86 @@
+---
+/**
+ * 长尾指南分页列表组件 — 每页 30 篇 + 分页导航
+ * 由 guides/index.astro（第1页）与 guides/page/[page].astro（第2页起）共用，
+ * 保证全站指南列表呈现一致。
+ */
+interface Props {
+  items: any[];
+  page: number;
+  totalPages: number;
+  total: number;
+}
+const { items, page, totalPages, total } = Astro.props;
+const names: Record<string, string> = {
+  fd01: 'FD01 Pet-Proof Folding Screen',
+  fd04: 'FD04 Pollen & Dust Filter Screen',
+  h01: 'H01 Retractable Invisible Screen',
+  h05: 'H05 Magnetic DIY Screen',
+};
+function pageHref(p: number) {
+  return p === 1 ? '/guides' : `/guides/page/${p}`;
+}
+// 页码窗口：当前页 ±2，始终包含首尾页
+const win = 2;
+let start = Math.max(1, page - win);
+let end = Math.min(totalPages, page + win);
+const pager: Array<number | '…'> = [];
+if (start > 1) {
+  pager.push(1);
+  if (start > 2) pager.push('…');
+}
+for (let i = start; i <= end; i++) pager.push(i);
+if (end < totalPages) {
+  if (end < totalPages - 1) pager.push('…');
+  pager.push(totalPages);
+}
+const from = (page - 1) * 30 + 1;
+const to = Math.min(page * 30, total);
+---
+
+<div class="g-grid">
+  {items.map((g: any) => (
+    <a href={`/guides/${g.slug}`} class="g-card">
+      <span class="g-tag">{(names[g.product] || g.product || 'Guide').split(' ')[0]} · {g.intent}</span>
+      <b>{g.title}</b>
+      <span class="g-go">Read guide <i class="fas fa-arrow-right"></i></span>
+    </a>
+  ))}
+</div>
+
+{totalPages > 1 && (
+  <nav class="g-pager" aria-label="Guides pagination">
+    {page > 1
+      ? <a href={pageHref(page - 1)} class="g-pg" aria-label="Previous page"><i class="fas fa-chevron-left"></i> Prev</a>
+      : <span class="g-pg disabled"><i class="fas fa-chevron-left"></i> Prev</span>}
+    {pager.map((p) => p === '…'
+      ? <span class="g-dots" aria-hidden="true">…</span>
+      : <a href={pageHref(p as number)} class:list={['g-pg', { on: p === page }]} aria-current={p === page ? 'page' : undefined}>{p}</a>
+    )}
+    {page < totalPages
+      ? <a href={pageHref(page + 1)} class="g-pg" aria-label="Next page">Next <i class="fas fa-chevron-right"></i></a>
+      : <span class="g-pg disabled">Next <i class="fas fa-chevron-right"></i></span>}
+  </nav>
+)}
+<p class="g-count">Showing {from}–{to} of {total} guides · Page {page} of {totalPages}</p>
+
+<style>
+  .g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);}
+  .g-card{background:#fff;padding:16px 18px;transition:background .25s;display:block;min-height:124px;}
+  .g-card:hover{background:var(--mist);}
+  .g-tag{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600;}
+  .g-card b{display:block;font-size:13.5px;color:var(--navy);font-weight:500;line-height:1.45;margin-top:8px;}
+  .g-go{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:600;color:var(--navy);letter-spacing:.02em;}
+  .g-go i{margin-left:5px;color:var(--gold);}
+  .g-pager{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:clamp(36px,5vw,56px);}
+  .g-pg{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:42px;height:42px;padding:0 13px;border:1px solid var(--line-2);background:#fff;color:var(--navy);font-size:13.5px;font-weight:600;border-radius:8px;transition:all .2s;}
+  .g-pg:hover{border-color:var(--gold);background:var(--mist);}
+  .g-pg.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .g-pg.disabled{opacity:.4;cursor:default;}
+  .g-dots{color:var(--muted);padding:0 4px;font-size:14px;}
+  .g-count{text-align:center;color:var(--muted);font-size:12.5px;margin-top:22px;}
+  @media(max-width:560px){
+    .g-grid{grid-template-columns:1fr;}
+    .g-pg{min-width:38px;height:38px;padding:0 10px;font-size:12.5px;}
+  }
+</style>

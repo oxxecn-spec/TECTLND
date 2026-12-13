@@ -1,17 +1,17 @@
 ---
 /**
- * 长尾指南总览页 — 500 篇按产品分组，作为 SEO 内链枢纽
+ * 长尾指南总览页 — 第 1 页（每页 30 篇，共 17 页）
+ * 500 篇按 SEO 内链枢纽组织，分页导航见 GuidesPager 组件。
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuidesPager from '../../components/GuidesPager.astro';
 import longtail from '../../data/longtail.json';
 import { SITE } from '../../data/site';
 const all = longtail as any[];
-const groups: Record<string, any[]> = {};
-const names: Record<string,string> = {
-  fd01:'FD01 Pet-Proof Folding Screen', fd04:'FD04 Pollen & Dust Filter Screen',
-  h01:'H01 Retractable Invisible Screen', h05:'H05 Magnetic DIY Screen',
-};
-for (const g of all) (groups[g.product] ||= []).push(g);
+const PER_PAGE = 30;
+const page = 1;
+const totalPages = Math.ceil(all.length / PER_PAGE);
+const items = all.slice((page - 1) * PER_PAGE, page * PER_PAGE);
 ---
 
 <BaseLayout
@@ -23,26 +23,7 @@ for (const g of all) (groups[g.product] ||= []).push(g);
   <section class="page-hero"><div class="wrap"><span class="eyebrow">Guides & how-tos</span><h1>500 guides.<br /><em>One answer for every opening.</em></h1><p class="lead">Practical, no-fluff guides on choosing, fitting and caring for made-to-measure screens — organised by product and scenario.</p></div></section>
   <section class="section">
     <div class="wrap">
-      {Object.keys(groups).map((p) => (
-        <div class="g-group">
-          <div class="g-group-head"><h2>{names[p]}</h2><span>{groups[p].length} guides</span></div>
-          <div class="g-grid">
-            {groups[p].map((g: any) => <a href={`/guides/${g.slug}`} class="g-card"><span>{g.intent}</span><b>{g.title}</b></a>)}
-          </div>
-        </div>
-      ))}
+      <GuidesPager items={items} page={page} totalPages={totalPages} total={all.length} />
     </div>
   </section>
 </BaseLayout>
-
-<style>
-  .g-group{margin-bottom:clamp(40px,5vw,70px);}
-  .g-group-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--navy);}
-  .g-group-head h2{font-size:clamp(24px,2.6vw,34px);color:var(--navy);}
-  .g-group-head span{font-size:13px;color:var(--muted);}
-  .g-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);}
-  .g-card{background:#fff;padding:14px 16px;transition:background .25s;}
-  .g-card:hover{background:var(--mist);}
-  .g-card span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600;}
-  .g-card b{display:block;font-size:13px;color:var(--navy);font-weight:500;line-height:1.4;margin-top:5px;}
-</style>

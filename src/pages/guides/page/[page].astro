@@ -1,0 +1,50 @@
+---
+/**
+ * 长尾指南分页页 — 第 2 页起（每页 30 篇）
+ * 静态生成 /guides/page/2 ... /guides/page/17
+ * 第 1 页为 /guides（guides/index.astro），两者共用 GuidesPager 组件。
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import GuidesPager from '../../../components/GuidesPager.astro';
+import longtail from '../../../data/longtail.json';
+import { SITE } from '../../../data/site';
+
+const all = longtail as any[];
+const PER_PAGE = 30;
+const totalPages = Math.ceil(all.length / PER_PAGE);
+
+export function getStaticPaths() {
+  const list = longtail as any[];
+  const per = 30;
+  const pages = Math.ceil(list.length / per);
+  const paths = [];
+  for (let p = 2; p <= pages; p++) {
+    paths.push({
+      params: { page: String(p) },
+      props: {
+        page: p,
+        items: list.slice((p - 1) * per, p * per),
+        totalPages: pages,
+        total: list.length,
+      },
+    });
+  }
+  return paths;
+}
+
+const { page, items, totalPages: tp, total } = Astro.props;
+---
+
+<BaseLayout
+  title={`Screen Guides & How-Tos — Page ${page} | MBORMC`}
+  description={`Browse expert guides on custom insect, pollen and pet-proof screens — page ${page} of ${tp}. Made-to-measure, shipped worldwide.`}
+  canonical={`${SITE.domain}/guides/page/${page}`}
+  schema={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: `MBORMC Screen Guides — Page ${page}`, description: 'Expert guides on custom screens.' }}
+>
+  <section class="page-hero"><div class="wrap"><span class="eyebrow">Guides & how-tos</span><h1>500 guides.<br /><em>One answer for every opening.</em></h1><p class="lead">Practical, no-fluff guides on choosing, fitting and caring for made-to-measure screens — organised by product and scenario.</p></div></section>
+  <section class="section">
+    <div class="wrap">
+      <GuidesPager items={items} page={page} totalPages={tp} total={total} />
+    </div>
+  </section>
+</BaseLayout>

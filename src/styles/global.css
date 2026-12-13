@@ -112,6 +112,9 @@ button{font-family:inherit;}
 .site-footer h4{color:var(--navy);font-family:var(--font-body);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:20px;}
 .site-footer a{display:block;font-size:14px;padding:6px 0;color:var(--muted);}
 .site-footer a:hover{color:var(--gold);}
+/* WhatsApp 按钮：覆盖 .site-footer a 的 block/灰字，恢复白字居中胶囊 */
+.site-footer a.btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;color:#fff;font-size:14px;font-weight:600;letter-spacing:.04em;padding:16px 30px;min-height:52px;background:var(--wa);}
+.site-footer a.btn-wa:hover{color:#fff;background:#1eab54;}
 .site-footer .bottom{border-top:1px solid var(--line);padding-top:24px;padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);padding-right:84px;}
 .site-footer .bottom a{display:inline;padding:0 2px;}
 .site-footer .bottom span{display:inline-flex;align-items:center;flex-wrap:wrap;}

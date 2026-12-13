@@ -1,9 +1,13 @@
 ---
 title: "Choosing Mesh: Pet-Resistant vs Standard"
-description: "PET fibre, fibreglass and 304 stainless steel mesh compared — which one suits your pets, climate and opening."
+description: PET fibre, fibreglass and 304 stainless steel mesh compared — which one suits your pets, climate and opening.
 pubDate: 2026-10-10
+updatedDate: ""
+heroImage: /images/uploads/34rr (2).png
 category: comparison
-products: [h05, h01]
+products:
+  - h05
+  - h01
 keywords: []
 featured: false
 ---

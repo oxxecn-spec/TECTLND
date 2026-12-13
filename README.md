@@ -24,7 +24,7 @@ npm run build    # 产物在 dist/
 
 ## 后台（Sveltia CMS）
 - 路径：`/admin/`
-- 认证：需在 Cloudflare 部署 GitHub OAuth Worker，并把 `public/admin/config.yml` 的 `backend.base_url` 指向该 Worker（当前占位 `https://auth.mbormc.com`）
+- 认证：复用 jpn.cc 的 Cloudflare OAuth Worker（`auth.jpn.cc`），一套授权多站共用。`public/admin/config.yml` 的 `backend.base_url` 已指向 `https://auth.jpn.cc`
 - 图片上传目录：`public/images/uploads`
 
 ## 内容结构

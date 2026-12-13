@@ -85,18 +85,23 @@ button{font-family:inherit;}
   position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);
   backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
 }
-.site-header .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:82px;}
+.site-header .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:82px;}
 .brand{display:flex;align-items:baseline;gap:10px;}
 .brand .name{font-family:var(--font-display);font-size:30px;font-weight:700;color:var(--navy);letter-spacing:-.02em;}
 .brand .name b{color:var(--gold);}
 .brand .dot{color:var(--gold);}
 .brand .sub{font-size:9px;letter-spacing:.28em;color:var(--muted);text-transform:uppercase;font-weight:600;}
-.nav{display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);font-size:13px;font-weight:600;letter-spacing:.02em;}
-.nav a{color:var(--navy);position:relative;padding:6px 0;}
+.nav{display:flex;align-items:center;flex-wrap:nowrap;white-space:nowrap;gap:clamp(12px,1.6vw,24px);font-size:12.5px;font-weight:600;letter-spacing:.01em;}
+.nav a{color:var(--navy);position:relative;padding:6px 0;flex-shrink:0;}
 .nav a::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .3s;}
 .nav a:hover::after,.nav a.active::after{width:100%;}
 .nav .nav-wa{color:var(--wa);display:inline-flex;align-items:center;gap:7px;}
 .menu-btn{display:none;background:none;border:0;font-size:26px;color:var(--navy);cursor:pointer;}
+/* 中等屏：导航项较多，降到汉堡菜单，避免挤压换行 */
+@media(min-width:921px) and (max-width:1180px){
+  .nav{font-size:11px;gap:10px;}
+  .brand .sub{display:none;}
+}
 
 /* ---------- footer ---------- */
 .site-footer{background:#fff;color:var(--muted);padding:clamp(64px,8vw,100px) 0 28px;border-top:1px solid var(--line);}
@@ -107,7 +112,9 @@ button{font-family:inherit;}
 .site-footer h4{color:var(--navy);font-family:var(--font-body);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:20px;}
 .site-footer a{display:block;font-size:14px;padding:6px 0;color:var(--muted);}
 .site-footer a:hover{color:var(--gold);}
-.site-footer .bottom{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);}
+.site-footer .bottom{border-top:1px solid var(--line);padding-top:24px;padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);padding-right:84px;}
+.site-footer .bottom a{display:inline;padding:0 2px;}
+.site-footer .bottom span{display:inline-flex;align-items:center;flex-wrap:wrap;}
 
 /* ---------- floating contact ---------- */
 .floating-contact{position:fixed;right:20px;bottom:24px;z-index:200;display:flex;flex-direction:column;gap:11px;}

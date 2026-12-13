@@ -2,16 +2,14 @@
 # Sveltia CMS 配置 — MBORMC 全球官方主站
 # 后台路径：www.mbormc.com/admin/
 # GitHub 仓库：oxxecn-spec/TECTLND (branch main)
-# 认证：Cloudflare Worker 代理 GitHub OAuth
-# ⚠️ 部署前必做：把下方 base_url 换成你自己的 OAuth Worker 域名
-#    （不能用 auth.jpn.cc，那是 jpn.cc 的 worker）
+# 认证：复用 jpn.cc 的 Cloudflare OAuth Worker（auth.jpn.cc），一套授权多站共用
 # ============================================
 
 backend:
   name: github
   repo: oxxecn-spec/TECTLND
   branch: main
-  base_url: https://auth.mbormc.com
+  base_url: https://auth.jpn.cc
   auth_endpoint: auth
 
 # 媒体文件：图片上传到 public/images/uploads/

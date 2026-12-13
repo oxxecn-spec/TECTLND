@@ -1,0 +1,121 @@
+# ============================================
+# Sveltia CMS 配置 — MBORMC 全球官方主站
+# 后台路径：www.mbormc.com/admin/
+# GitHub 仓库：oxxecn-spec/TECTLND (branch main)
+# 认证：Cloudflare Worker 代理 GitHub OAuth
+# ⚠️ 部署前必做：把下方 base_url 换成你自己的 OAuth Worker 域名
+#    （不能用 auth.jpn.cc，那是 jpn.cc 的 worker）
+# ============================================
+
+backend:
+  name: github
+  repo: oxxecn-spec/TECTLND
+  branch: main
+  base_url: https://auth.mbormc.com
+  auth_endpoint: auth
+
+# 媒体文件：图片上传到 public/images/uploads/
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+site_url: https://www.mbormc.com
+display_url: https://www.mbormc.com
+logo_url: https://www.mbormc.com/images/og-image.webp
+
+locale: en
+
+collections:
+  # ---------- 文章 / 指南 ----------
+  - name: posts
+    label: Articles / Guides
+    label_singular: Article
+    folder: src/content/posts
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    preview_path: articles/{{slug}}.html
+    summary: "{{title}} — {{pubDate | date('YYYY-MM-DD')}}"
+    sortable_fields: [pubDate, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Meta Description, widget: text, hint: "150–160 characters. Shown in Google results." }
+      - { name: pubDate, label: Publish Date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, default: "{{now}}" }
+      - { name: updatedDate, label: Updated Date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { name: heroImage, label: Cover Image, widget: image, required: false }
+      - name: category
+        label: Category
+        widget: select
+        options:
+          - { label: Guide, value: guide }
+          - { label: How-To, value: how-to }
+          - { label: Comparison, value: comparison }
+          - { label: Case Study, value: case }
+        default: guide
+      - name: products
+        label: Related Products
+        widget: list
+        required: false
+        field: { name: product, label: Product, widget: select, options: [fd01, fd04, h01, h05] }
+      - { name: keywords, label: Keywords, widget: list, required: false, field: { name: keyword, label: Keyword, widget: string } }
+      - { name: featured, label: Featured, widget: boolean, default: false }
+      - { name: body, label: Body, widget: markdown }
+
+  # ---------- 产品 ----------
+  - name: products
+    label: Products
+    label_singular: Product
+    folder: src/content/products
+    create: false
+    delete: false
+    slug: "{{fields.code}}"
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: code, label: Product Code, widget: string }
+      - { name: name, label: Product Name, widget: string }
+      - { name: tagline, label: Tagline, widget: string }
+      - { name: description, label: Description, widget: text }
+      - { name: heroImage, label: Main Image, widget: image }
+      - name: specs
+        label: Specifications
+        widget: list
+        field:
+          name: spec
+          label: Spec
+          widget: object
+          fields:
+            - { name: label, label: Label, widget: string }
+            - { name: value, label: Value, widget: string }
+      - name: features
+        label: Key Features
+        widget: list
+        required: false
+        field:
+          name: feature
+          label: Feature
+          widget: object
+          fields:
+            - { name: title, label: Title, widget: string }
+            - { name: text, label: Text, widget: text }
+      - { name: applications, label: Applications, widget: list, required: false, field: { name: item, label: Item, widget: string } }
+      - { name: order, label: Display Order, widget: number, default: 0 }
+      - { name: body, label: Body, widget: markdown }
+
+  # ---------- 站点设置 ----------
+  - name: settings
+    label: Site Settings
+    files:
+      - name: general
+        label: General
+        file: src/content/settings/general.md
+        fields:
+          - { name: siteName, label: Site Name, widget: string, default: MBORMC }
+          - { name: whatsapp, label: WhatsApp Number, widget: string, default: "+86 135 3660 0067" }
+          - { name: email, label: Contact Email, widget: string, default: dporo@qq.com }
+          - { name: ogImage, label: "Share Image (WhatsApp/WeChat)", widget: image, required: false, hint: "1200x630 recommended" }
+
+  # ---------- 国家页（可选：后台覆盖 149 国本地化内容）----------
+  # 说明：149 国本地化数据当前由 src/data/countries.json 统一维护，
+  # 如需在后台逐国编辑，可在此追加 files 集合指向各国 md 文件。

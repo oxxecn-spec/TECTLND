@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="OEM / ODM — Partner with MBORMC"
+  description="Distributors, contractors and project buyers: partner with a 12,000m² Foshan factory for custom screens, flexible volumes and all-in DDP delivery."
+  canonical={`${SITE.domain}/oem`}
+  schema={[]}
+>
+  <section class="info-hero"><div class="wrap"><span class="eyebrow">OEM / ODM</span><h1>Your brand.<br /><em>Our factory.</em></h1><p class="lead">Looking for a manufacturing partner for insect, dust and pet-proof screens? We build for distributors, retailers and project contractors worldwide.</p></div></section>
+  <section class="section"><div class="wrap"><div class="section-head center"><span class="eyebrow center">Why partner with us</span><h2 class="section-title">A factory that <em>scales with you.</em></h2></div><div class="card-grid"><div class="info-card"><div class="ci"><i class="fas fa-industry"></i></div><h3>12,000m² own factory</h3><p>In-house mesh weaving, frame extrusion and quality control — we control the whole build, not just assembly.</p></div><div class="info-card"><div class="ci"><i class="fas fa-ruler-combined"></i></div><h3>Made-to-measure at scale</h3><p>Custom sizing is our standard, not an exception. Thousands of unique openings produced every year.</p></div><div class="info-card"><div class="ci"><i class="fas fa-boxes-stacked"></i></div><h3>Flexible volumes</h3><p>From a single prototype to recurring container loads — we support small runs and large projects alike.</p></div><div class="info-card"><div class="ci"><i class="fas fa-copyright"></i></div><h3>Private label & ODM</h3><p>Your branding, packaging and specifications. We can develop custom systems to your drawings and samples.</p></div><div class="info-card"><div class="ci"><i class="fas fa-ship"></i></div><h3>All-in DDP delivery</h3><p>Quoted to your door with duty and freight included, shipped to 150+ countries in their local languages.</p></div><div class="info-card"><div class="ci"><i class="fas fa-headset"></i></div><h3>Dedicated support</h3><p>A named contact who understands your market, with fast sampling and clear production updates.</p></div></div></div></section><section class="section"><div class="wrap"><div class="section-head center"><span class="eyebrow center">How we work together</span><h2 class="section-title">From sample to <em>shipment.</em></h2><p class="section-sub">A clear, repeatable process for partners.</p></div><div class="step-grid"><div class="step"><span class="sn">01</span><h3>Tell us your need</h3><p>Share your market, target specification and estimated volume on WhatsApp.</p></div><div class="step"><span class="sn">02</span><h3>Sample & quote</h3><p>We produce samples to your spec and return a volume-based, all-in quote.</p></div><div class="step"><span class="sn">03</span><h3>Approve & produce</h3><p>Confirm details, then we build in our Foshan factory with QC at every stage.</p></div><div class="step"><span class="sn">04</span><h3>Deliver DDP</h3><p>We ship all-in to your address and support reorders and new SKUs.</p></div></div></div></section>
+  <section class="cta-band"><div class="wrap center"><span class="eyebrow center">Start today</span><h2>Tell us your opening.<br /><em>We'll build the screen.</em></h2><p>Four measurements, two photos and your city — an all-in quote within 24 hours.</p><div class="cta-actions"><a href="https://wa.me/8613536600067" target="_blank" rel="noopener" class="btn btn-wa"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a></div></div></section>
+</BaseLayout>
+
+
+<style>
+.info-hero{background:linear-gradient(135deg,#0B1F33,#1C3B5A);color:#fff;padding:clamp(70px,9vw,120px) 0 clamp(60px,8vw,100px);}
+.info-hero h1{font-size:clamp(44px,6vw,80px);line-height:1.04;margin:20px 0 24px;}
+.info-hero h1 em{font-style:italic;color:var(--gold);}
+.info-hero .lead{color:#c5d3df;max-width:700px;}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.info-card{background:#fff;border:1px solid var(--line);padding:clamp(26px,3vw,36px);transition:all .3s;}
+.info-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 20px 44px -22px rgba(11,31,51,.25);}
+.info-card .ci{width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--mist);color:var(--gold);border-radius:50%;font-size:20px;margin-bottom:18px;}
+.info-card h3{font-size:22px;color:var(--navy);margin-bottom:10px;}
+.info-card p{color:var(--muted);font-size:14.5px;line-height:1.8;}
+.step-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.step{background:#fff;padding:clamp(26px,3vw,38px);position:relative;}
+.step .sn{font-family:var(--font-display);font-style:italic;font-size:52px;color:var(--gold);line-height:1;}
+.step h3{font-size:21px;color:var(--navy);margin:12px 0 10px;}
+.step p{color:var(--muted);font-size:14px;line-height:1.75;}
+.faq-item{border-bottom:1px solid var(--line);padding:22px 0;}
+.faq-item h3{font-family:var(--font-body);font-size:17px;color:var(--navy);margin-bottom:8px;}
+.faq-item p{color:var(--muted);font-size:15px;line-height:1.8;}
+.faq-cat{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:34px 0 4px;}
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+.contact-card{background:#fff;border:1px solid var(--line);padding:32px;text-align:center;}
+.contact-card .ci{width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:var(--navy);color:var(--gold);border-radius:50%;font-size:24px;margin:0 auto 18px;}
+.contact-card h3{font-size:22px;color:var(--navy);margin-bottom:8px;}
+.contact-card p{color:var(--muted);font-size:15px;line-height:1.7;word-break:break-word;}
+.contact-card a{color:var(--navy);font-weight:600;}
+.legal h2{font-size:26px;color:var(--navy);margin:34px 0 12px;}
+.legal p,.legal li{color:var(--muted);font-size:15px;line-height:1.9;margin-bottom:12px;}
+.legal ul{padding-left:20px;list-style:disc;}
+@media(max-width:900px){.card-grid,.contact-grid{grid-template-columns:1fr 1fr;}.step-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.card-grid,.contact-grid,.step-grid{grid-template-columns:1fr;}}
+</style>

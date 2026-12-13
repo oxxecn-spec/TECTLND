@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Privacy Policy — MBORMC"
+  description="How MBORMC collects and uses information when you contact us or browse our website."
+  canonical={`${SITE.domain}/privacy`}
+  schema={[]}
+>
+  <section class="info-hero"><div class="wrap"><span class="eyebrow">Legal</span><h1>Privacy <em>policy.</em></h1><p class="lead">This page explains what information we handle and why.</p></div></section>
+  <section class="section"><div class="wrap info-narrow legal"><h2>Information we collect</h2><p>We collect information you choose to send us — such as your measurements, photos, contact details and messages when you contact us on WhatsApp, WeChat or email. We also collect basic, non-identifying website usage data to understand how our site is used.</p><h2>How we use it</h2><p>We use your information to answer enquiries, prepare quotes, manufacture and deliver your order, and provide after-sales support. We do not sell your personal information.</p><h2>Data sharing</h2><p>We share information only with the parties needed to fulfil your order — for example shipping and logistics providers — and never for marketing by third parties.</p><h2>Your choices</h2><p>You may ask us to access, correct or delete the information you have shared with us at any time by contacting our team on WhatsApp.</p><h2>Contact</h2><p>Questions about this policy? Message us on WhatsApp at +86 135 3660 0067 or email dporo@qq.com.</p></div></section>
+  <section class="cta-band"><div class="wrap center"><span class="eyebrow center">Start today</span><h2>Questions?<br /><em>Just ask us.</em></h2><p>Our team is happy to clarify anything about how we handle your information.</p><div class="cta-actions"><a href="https://wa.me/8613536600067" target="_blank" rel="noopener" class="btn btn-wa"><i class="fab fa-whatsapp"></i> Contact us</a></div></div></section>
+</BaseLayout>
+
+
+<style>
+.info-hero{background:linear-gradient(135deg,#0B1F33,#1C3B5A);color:#fff;padding:clamp(70px,9vw,120px) 0 clamp(60px,8vw,100px);}
+.info-hero h1{font-size:clamp(44px,6vw,80px);line-height:1.04;margin:20px 0 24px;}
+.info-hero h1 em{font-style:italic;color:var(--gold);}
+.info-hero .lead{color:#c5d3df;max-width:700px;}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.info-card{background:#fff;border:1px solid var(--line);padding:clamp(26px,3vw,36px);transition:all .3s;}
+.info-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 20px 44px -22px rgba(11,31,51,.25);}
+.info-card .ci{width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--mist);color:var(--gold);border-radius:50%;font-size:20px;margin-bottom:18px;}
+.info-card h3{font-size:22px;color:var(--navy);margin-bottom:10px;}
+.info-card p{color:var(--muted);font-size:14.5px;line-height:1.8;}
+.step-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.step{background:#fff;padding:clamp(26px,3vw,38px);position:relative;}
+.step .sn{font-family:var(--font-display);font-style:italic;font-size:52px;color:var(--gold);line-height:1;}
+.step h3{font-size:21px;color:var(--navy);margin:12px 0 10px;}
+.step p{color:var(--muted);font-size:14px;line-height:1.75;}
+.faq-item{border-bottom:1px solid var(--line);padding:22px 0;}
+.faq-item h3{font-family:var(--font-body);font-size:17px;color:var(--navy);margin-bottom:8px;}
+.faq-item p{color:var(--muted);font-size:15px;line-height:1.8;}
+.faq-cat{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:34px 0 4px;}
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+.contact-card{background:#fff;border:1px solid var(--line);padding:32px;text-align:center;}
+.contact-card .ci{width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:var(--navy);color:var(--gold);border-radius:50%;font-size:24px;margin:0 auto 18px;}
+.contact-card h3{font-size:22px;color:var(--navy);margin-bottom:8px;}
+.contact-card p{color:var(--muted);font-size:15px;line-height:1.7;word-break:break-word;}
+.contact-card a{color:var(--navy);font-weight:600;}
+.legal h2{font-size:26px;color:var(--navy);margin:34px 0 12px;}
+.legal p,.legal li{color:var(--muted);font-size:15px;line-height:1.9;margin-bottom:12px;}
+.legal ul{padding-left:20px;list-style:disc;}
+@media(max-width:900px){.card-grid,.contact-grid{grid-template-columns:1fr 1fr;}.step-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.card-grid,.contact-grid,.step-grid{grid-template-columns:1fr;}}
+</style>

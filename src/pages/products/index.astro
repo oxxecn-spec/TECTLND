@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site';
+
+const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Products — Custom Screens & Doors"
+  description="Explore the four MBORMC custom screen systems: FD01 pet-proof folding door, FD04 pollen & dust filter, H01 invisible retractable screen and H05 magnetic DIY screen. Made to measure."
+  canonical={`${SITE.domain}/products`}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">The Collection</span>
+      <h1 class="section-title">Engineered for <em>every opening.</em></h1>
+      <p class="section-sub">Four systems, one promise — made to your exact measurements, built in our Foshan factory, shipped to your door. Tell us your opening on WhatsApp for an all-in quote.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap prod-list">
+      {products.map((p, i) => (
+        <a href={`/products/${p.data.code.toLowerCase()}`} class="prod-row">
+          <div class="row-img"><img src={p.data.heroImage} alt={`${p.data.code} ${p.data.name}`} loading="lazy" /></div>
+          <div class="row-body">
+            <span class="row-num">0{i + 1}</span>
+            <div class="row-main">
+              <span class="row-code">{p.data.code}</span>
+              <h2>{p.data.name}</h2>
+              <p>{p.data.description}</p>
+              <div class="row-tags">{p.data.applications.slice(0, 3).map((a) => <span>{a}</span>)}</div>
+            </div>
+            <span class="row-arrow"><i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero{padding:clamp(60px,8vw,100px) 0 clamp(40px,5vw,64px);background:var(--mist);border-bottom:1px solid var(--line);}
+  .prod-list{display:flex;flex-direction:column;gap:26px;}
+  .prod-row{display:grid;grid-template-columns:300px 1fr;background:#fff;border:1px solid var(--line);transition:all .3s;}
+  .prod-row:hover{border-color:var(--gold);box-shadow:0 20px 44px -22px rgba(11,31,51,.22);}
+  .row-img{background:var(--mist);min-height:240px;display:flex;align-items:center;}
+  .row-img img{width:100%;height:100%;object-fit:contain;padding:22px;}
+  .row-body{display:flex;gap:24px;padding:clamp(26px,3vw,40px);align-items:flex-start;}
+  .row-num{font-family:var(--font-display);font-style:italic;font-size:34px;color:var(--gold);}
+  .row-main{flex:1;}
+  .row-code{font-size:11px;letter-spacing:.18em;color:var(--gold);font-weight:700;}
+  .row-main h2{font-size:clamp(28px,3vw,40px);color:var(--navy);margin:8px 0 12px;}
+  .row-main p{color:var(--muted);font-size:15px;max-width:620px;}
+  .row-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;}
+  .row-tags span{font-size:12px;border:1px solid var(--line);padding:5px 12px;color:var(--muted);}
+  .row-arrow{align-self:center;font-size:20px;color:var(--navy);}
+  @media(max-width:760px){
+    .prod-row{grid-template-columns:1fr;}
+    .row-img{min-height:200px;}
+    .row-body{gap:14px;}
+  }
+</style>

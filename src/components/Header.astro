@@ -1,0 +1,55 @@
+---
+/**
+ * 头部分离组件 — 全站唯一来源
+ * 修改导航/品牌区只需改本文件（数据来自 src/data/site.ts）
+ */
+import { SITE, NAV } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+function isActive(href: string) {
+  if (href === '/') return path === '/' || /^\/[a-z]{2}$/.test(path);
+  if (href === '/products') return path.startsWith('/products');
+  if (href === '/articles') return path.startsWith('/articles') || path.startsWith('/news');
+  if (href === '/countries') return /^\/[a-z]{2}$/.test(path) || path === '/countries';
+  return path === href || path.startsWith(href + '/');
+}
+---
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+      <span class="name">{SITE.name}<b class="dot">.</b></span>
+      <span class="sub">Global HQ · Since 2001</span>
+    </a>
+
+    <nav class="nav" id="navMenu" aria-label="Main navigation">
+      {NAV.map((item) => (
+        <a href={item.href} class={isActive(item.href) ? 'active' : ''}>{item.label}</a>
+      ))}
+      <a href={SITE.whatsapp} target="_blank" rel="noopener" class="nav-wa">
+        <i class="fab fa-whatsapp"></i> WhatsApp
+      </a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('menuBtn');
+  const nav = document.getElementById('navMenu');
+  if (btn && nav) {
+    btn.addEventListener('click', () => {
+      nav.classList.toggle('show');
+      btn.setAttribute('aria-expanded', nav.classList.contains('show') ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => nav.classList.remove('show')));
+    document.addEventListener('click', (e) => {
+      if (!nav.contains(e.target as Node) && e.target !== btn && !btn.contains(e.target as Node)) {
+        nav.classList.remove('show');
+      }
+    });
+  }
+</script>

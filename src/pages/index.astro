@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../data/site';
+
+const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  url: SITE.domain + '/',
+  name: 'MBORMC — Custom Screens, Made to Measure, Shipped Worldwide',
+};
+---
+
+<BaseLayout
+  title="MBORMC — Custom Screens, Made to Measure, Shipped Worldwide"
+  description="MBORMC engineers custom mosquito, pollen & pet-proof screens in Foshan, China. Made to measure, shipped to 150+ countries. Get an all-in DDP quote on WhatsApp in 24 hours."
+  canonical={SITE.domain + '/'}
+  ogImage="https://pub-32aca91c21ee47958324233fe83244ca.r2.dev/FD011.png"
+  schema={webPageSchema}
+>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">Foshan · Est. 2001 · 150+ Countries</span>
+        <h1>Made to measure.<br /><em>Made to last.</em></h1>
+        <p class="lead">The world's most complete range of custom insect, dust & pet-proof screens — engineered in our own factory, cut to your exact opening, shipped to your door.</p>
+        <div class="hero-actions">
+          <a href={SITE.whatsapp} target="_blank" rel="noopener" class="btn btn-wa"><i class="fab fa-whatsapp"></i> Get a quote in 24h</a>
+          <a href="/products" class="btn btn-ghost-light">Explore products</a>
+        </div>
+        <div class="hero-trust">
+          <span><b>12,000m&sup2;</b> Own factory</span>
+          <span><b>15 yrs</b> Export experience</span>
+          <span><b>DDP</b> All-in pricing</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-frame"><img src={products[0].data.heroImage} alt="MBORMC custom screen door" width="620" height="520" fetchpriority="high" /></div>
+        <div class="hero-seal"><span>CUSTOM</span><strong>BUILT<br />FOR YOU</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE / PROMISE -->
+  <section class="promise">
+    <div class="wrap promise-grid">
+      <div><span class="p-num">01</span><h4>Cut to your opening</h4><p>No standard sizes. Every panel is made to your exact measurements.</p></div>
+      <div><span class="p-num">02</span><h4>Built in our factory</h4><p>12,000m&sup2; of production in Foshan — 25-day build window.</p></div>
+      <div><span class="p-num">03</span><h4>Shipped worldwide</h4><p>Sea freight ~45 days, DDP to 150+ countries. Quoted to your door.</p></div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow center">The Collection</span>
+        <h2 class="section-title">Four systems. <em>Every opening.</em></h2>
+        <p class="section-sub">From pet-proof folding doors to invisible retractable screens — there is an MBORMC system for every door and window.</p>
+      </div>
+      <div class="prod-grid">
+        {products.map((p) => (
+          <a href={`/products/${p.data.code.toLowerCase()}`} class="prod-card">
+            <div class="prod-img"><img src={p.data.heroImage} alt={`${p.data.code} ${p.data.name}`} loading="lazy" /></div>
+            <div class="prod-meta">
+              <span class="prod-code">{p.data.code}</span>
+              <h3>{p.data.name}</h3>
+              <p>{p.data.tagline}</p>
+              <span class="prod-more">Discover <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOBAL STATS / DARK -->
+  <section class="section navy">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow center">Global Reach</span>
+        <h2 class="section-title">One factory. <em>The whole world.</em></h2>
+        <p class="section-sub" style="color:#b9c8d5;">From a single window in Singapore to a villa in Saudi Arabia — we build and deliver to more than 150 countries.</p>
+      </div>
+      <div class="stat-grid">
+        <div><b>150+</b><span>Countries served</span></div>
+        <div><b>40+</b><span>Markets in Asia, EU & Gulf</span></div>
+        <div><b>25</b><span>Days production</span></div>
+        <div><b>45</b><span>Days sea freight</span></div>
+      </div>
+      <div class="center" style="margin-top:48px;"><a href="/countries" class="btn btn-gold">Explore our global network <i class="fas fa-arrow-right"></i></a></div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section mist">
+    <div class="wrap why-grid">
+      <div class="why-copy">
+        <span class="eyebrow">Why MBORMC</span>
+        <h2 class="section-title">Made to order,<br /><em>not made to stock.</em></h2>
+        <p class="lead">Every screen begins with your four measurements. We engineer the fixing, choose the mesh and cut the panel for your exact opening — then build, inspect and ship it directly to you.</p>
+        <a href="/about" class="btn btn-outline" style="margin-top:28px;">Our story <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="why-list">
+        <div><span class="chapter-num">01</span><div><h3>Measure with confidence</h3><p>Free guidance before production. Send four numbers and two photos on WhatsApp.</p></div></div>
+        <div><span class="chapter-num">02</span><div><h3>Engineered to fit</h3><p>Single or double leaf, screw-fixed or DIY — specified for your climate and opening.</p></div></div>
+        <div><span class="chapter-num">03</span><div><h3>Delivered all-in</h3><p>DDP pricing to your address. No hidden duty, no surprise freight.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="wrap center">
+      <span class="eyebrow center">Start today</span>
+      <h2>Tell us your opening.<br /><em>We'll build the screen.</em></h2>
+      <p>Four measurements, two photos and your city — an all-in quote within 24 hours.</p>
+      <a href={SITE.whatsapp} target="_blank" rel="noopener" class="btn btn-wa" style="margin-top:28px;"><i class="fab fa-whatsapp"></i> Chat with our team</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:clamp(70px,9vw,130px) 0 clamp(60px,8vw,110px);}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(circle at 78% 30%,rgba(201,169,97,.16),transparent 45%),linear-gradient(135deg,#0B1F33,#132E49);}
+  .hero-inner{position:relative;display:flex;align-items:center;gap:clamp(40px,6vw,90px);flex-wrap:wrap;}
+  .hero-copy{flex:1 1 480px;}
+  .hero h1{font-size:clamp(48px,6.5vw,88px);line-height:1.02;margin:22px 0 24px;}
+  .hero h1 em{font-style:italic;color:var(--gold);}
+  .hero .lead{color:#c5d3df;max-width:560px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px;}
+  .hero-trust{display:flex;gap:clamp(18px,3vw,40px);flex-wrap:wrap;margin-top:44px;padding-top:28px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:#9fb2c2;}
+  .hero-trust b{display:block;font-family:var(--font-display);font-size:24px;color:#fff;font-weight:600;}
+  .hero-visual{flex:1 1 380px;position:relative;}
+  .hero-frame{background:linear-gradient(135deg,#fff,#eef2f5);border-radius:4px;padding:26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);}
+  .hero-frame img{width:100%;border-radius:2px;}
+  .hero-seal{position:absolute;right:-14px;bottom:-22px;width:120px;height:120px;background:var(--gold);color:var(--navy);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-12deg);box-shadow:0 12px 30px rgba(0,0,0,.3);}
+  .hero-seal span{font-size:9px;letter-spacing:.2em;}
+  .hero-seal strong{font-family:var(--font-display);font-size:18px;line-height:1.05;}
+  .promise{border-bottom:1px solid var(--line);}
+  .promise-grid{display:grid;grid-template-columns:repeat(3,1fr);}
+  .promise-grid>div{padding:clamp(32px,4vw,52px) 28px;border-right:1px solid var(--line);}
+  .promise-grid>div:last-child{border-right:0;}
+  .p-num{font-family:var(--font-display);font-style:italic;font-size:26px;color:var(--gold);}
+  .promise h4{font-size:22px;color:var(--navy);margin:8px 0 10px;}
+  .promise p{color:var(--muted);font-size:14.5px;}
+  .section-head{margin-bottom:clamp(44px,6vw,72px);}
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .prod-card{display:block;border:1px solid var(--line);background:#fff;transition:all .35s;}
+  .prod-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px -20px rgba(11,31,51,.25);border-color:var(--gold);}
+  .prod-img{aspect-ratio:4/3;background:var(--mist);overflow:hidden;}
+  .prod-img img{width:100%;height:100%;object-fit:contain;padding:14px;transition:transform .4s;}
+  .prod-card:hover .prod-img img{transform:scale(1.05);}
+  .prod-meta{padding:22px;}
+  .prod-code{font-size:11px;letter-spacing:.18em;color:var(--gold);font-weight:700;}
+  .prod-meta h3{font-size:23px;color:var(--navy);margin:8px 0 6px;}
+  .prod-meta p{font-size:13px;color:var(--muted);min-height:36px;}
+  .prod-more{display:inline-block;margin-top:16px;font-size:13px;font-weight:600;color:var(--navy);}
+  .prod-more i{color:var(--gold);margin-left:6px;}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);}
+  .stat-grid>div{background:var(--navy);padding:clamp(28px,4vw,44px) 20px;text-align:center;}
+  .stat-grid b{display:block;font-family:var(--font-display);font-size:clamp(42px,5vw,64px);color:var(--gold);font-weight:600;line-height:1;}
+  .stat-grid span{display:block;font-size:13px;color:#a9bdcc;margin-top:10px;}
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,100px);align-items:center;}
+  .why-list>div{display:flex;gap:22px;padding:22px 0;border-bottom:1px solid var(--line);}
+  .why-list>div:last-child{border-bottom:0;}
+  .why-list .chapter-num{min-width:70px;}
+  .why-list h3{font-size:22px;color:var(--navy);}
+  .why-list p{color:var(--muted);font-size:14.5px;margin-top:6px;}
+  .cta-band{background:linear-gradient(135deg,#0B1F33,#1C3B5A);color:#fff;padding:clamp(70px,9vw,120px) 0;position:relative;overflow:hidden;}
+  .cta-band::before{content:'';position:absolute;left:50%;top:50%;width:600px;height:600px;transform:translate(-50%,-50%);border:1px solid rgba(201,169,97,.15);border-radius:50%;}
+  .cta-band .wrap{position:relative;}
+  .cta-band h2{font-size:clamp(38px,5vw,64px);margin:18px 0;}
+  .cta-band h2 em{font-style:italic;color:var(--gold);}
+  .cta-band p{color:#bfd0dd;font-size:17px;}
+  @media(max-width:900px){
+    .prod-grid{grid-template-columns:repeat(2,1fr);}
+    .stat-grid{grid-template-columns:repeat(2,1fr);}
+    .promise-grid{grid-template-columns:1fr;}
+    .promise-grid>div{border-right:0;border-bottom:1px solid var(--line);}
+    .why-grid{grid-template-columns:1fr;}
+  }
+  @media(max-width:520px){.prod-grid{grid-template-columns:1fr;}}
+</style>

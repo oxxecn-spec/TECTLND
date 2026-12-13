@@ -1,0 +1,117 @@
+---
+/**
+ * 文章详情页 — 含面包屑、上下篇、相关产品、相关阅读内链闭环
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  const sorted = [...posts].sort((a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime());
+  return posts.map((p) => {
+    const idx = sorted.findIndex((s) => s.id === p.id);
+    return {
+      params: { id: p.id },
+      props: { post: p, prev: sorted[idx - 1] || null, next: sorted[idx + 1] || null, all: sorted },
+    };
+  });
+}
+const { post, prev, next, all } = Astro.props;
+const { Content } = await render(post);
+const allProducts = await getCollection('products');
+const related = (post.data.products || [])
+  .map((code: string) => allProducts.find((p) => p.data.code.toLowerCase() === code.toLowerCase()))
+  .filter(Boolean);
+const more = all.filter((p) => p.id !== post.id && p.data.category === post.data.category).slice(0, 3);
+const dateStr = new Date(post.data.pubDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<BaseLayout
+  title={`${post.data.title} | MBORMC`}
+  description={post.data.description}
+  canonical={`${SITE.domain}/articles/${post.id}`}
+  ogImage={post.data.heroImage}
+  ogType="article"
+  schema={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: post.data.title, description: post.data.description, datePublished: String(post.data.pubDate), dateModified: String(post.data.updatedDate || post.data.pubDate), publisher: { '@type': 'Organization', name: 'MBORMC' } },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.domain + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Articles', item: `${SITE.domain}/articles` },
+      { '@type': 'ListItem', position: 3, name: post.data.title },
+    ]},
+  ]}
+>
+  <nav class="crumb wrap"><a href="/">Home</a><span>/</span><a href="/articles">Articles</a><span>/</span>{post.data.category}</nav>
+
+  <article>
+    <header class="art-head wrap-narrow">
+      <span class="eyebrow center">{post.data.category}</span>
+      <h1>{post.data.title}</h1>
+      <p class="deck">{post.data.description}</p>
+      <time>{dateStr} · By the MBORMC engineering team</time>
+    </header>
+
+    {post.data.heroImage && <div class="wrap art-cover"><img src={post.data.heroImage} alt={post.data.title} /></div>}
+
+    <div class="wrap art-layout">
+      <div class="prose"><Content /></div>
+      <aside class="art-side">
+        <div class="side-box">
+          <h4>Get a quote in 24h</h4>
+          <p>Send four measurements and two photos on WhatsApp. We'll spec the right screen and quote it all-in.</p>
+          <a href={SITE.whatsapp} target="_blank" rel="noopener" class="btn btn-wa"><i class="fab fa-whatsapp"></i> Chat now</a>
+        </div>
+        {related.length > 0 && <div class="side-box">
+          <h4>Products mentioned</h4>
+          {related.map((p: any) => <a href={`/products/${p.data.code.toLowerCase()}`} class="rel-prod"><img src={p.data.heroImage} alt="" /><span>{p.data.code} {p.data.name}</span></a>)}
+        </div>}
+      </aside>
+    </div>
+
+    <div class="wrap article-nav">
+      <div>{prev && <a href={`/articles/${prev.id}`}><i class="fas fa-arrow-left"></i><span><small>Previous</small>{prev.data.title}</span></a>}</div>
+      <div>{next && <a href={`/articles/${next.id}`}><span><small>Next</small>{next.data.title}</span><i class="fas fa-arrow-right"></i></a>}</div>
+    </div>
+
+    {more.length > 0 && <section class="section mist">
+      <div class="wrap">
+        <div class="section-head center"><span class="eyebrow center">Keep reading</span><h2 class="section-title">Related <em>guides.</em></h2></div>
+        <div class="more-grid">
+          {more.map((p) => <a href={`/articles/${p.id}`} class="more-card"><span>{p.data.category}</span><h3>{p.data.title}</h3></a>)}
+        </div>
+      </div>
+    </section>}
+  </article>
+</BaseLayout>
+
+<style>
+  .crumb{padding-top:22px;padding-bottom:22px;font-size:13px;color:var(--muted);}
+  .crumb a:hover{color:var(--gold);}
+  .crumb span{margin:0 9px;color:var(--line-2);}
+  .art-head{padding:clamp(40px,6vw,72px) 0 36px;text-align:center;}
+  .art-head h1{font-size:clamp(36px,4.5vw,62px);color:var(--navy);margin:18px 0;}
+  .deck{font-size:clamp(16px,1.4vw,19px);color:var(--muted);line-height:1.8;}
+  .art-head time{display:block;font-size:13px;color:var(--line-2);margin-top:22px;text-transform:uppercase;letter-spacing:.08em;}
+  .art-cover{margin-bottom:20px;}
+  .art-cover img{width:100%;height:clamp(280px,36vw,480px);object-fit:cover;border-radius:4px;}
+  .art-layout{display:grid;grid-template-columns:1fr 300px;gap:clamp(40px,6vw,80px);padding-top:40px;}
+  .prose h2{font-size:clamp(26px,2.5vw,36px);color:var(--navy);margin:36px 0 12px;}
+  .prose p{color:#42596b;font-size:16.5px;line-height:1.95;margin-bottom:20px;}
+  .art-side{align-self:start;position:sticky;top:110px;}
+  .side-box{background:var(--mist);border:1px solid var(--line);padding:26px;margin-bottom:20px;}
+  .side-box h4{font-family:var(--font-body);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+  .side-box p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:18px;}
+  .rel-prod{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px;color:var(--navy);}
+  .rel-prod img{width:52px;height:52px;object-fit:contain;background:#fff;}
+  .article-nav{display:flex;justify-content:space-between;gap:20px;padding-top:50px;margin-top:40px;border-top:1px solid var(--line);}
+  .article-nav a{display:flex;gap:14px;align-items:center;color:var(--navy);font-size:15px;max-width:45%;}
+  .article-nav small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+  .article-nav i{color:var(--gold);}
+  .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .more-card{display:block;padding:28px;background:#fff;border:1px solid var(--line);transition:all .3s;}
+  .more-card:hover{border-color:var(--gold);transform:translateY(-4px);}
+  .more-card span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);}
+  .more-card h3{font-size:22px;color:var(--navy);margin-top:12px;}
+  @media(max-width:900px){.art-layout{grid-template-columns:1fr;}.art-side{position:static;}.more-grid{grid-template-columns:1fr;}.article-nav{flex-direction:column;}.article-nav a{max-width:100%;}}
+</style>

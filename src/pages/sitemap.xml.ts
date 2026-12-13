@@ -1,0 +1,53 @@
+import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+import countries from '../data/countries.json';
+
+const BASE = 'https://www.mbormc.com';
+
+/**
+ * 全站 sitemap — 静态页 + 产品 + 文章 + 149国，无后缀规范 URL
+ * Cloudflare Pages 会把 /xxx.html 308 到 /xxx，故 sitemap 一律写无后缀。
+ */
+export const GET: APIRoute = async () => {
+  const [posts, products] = await Promise.all([
+    getCollection('posts'),
+    getCollection('products'),
+  ]);
+  posts.sort((a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime());
+  products.sort((a, b) => a.data.order - b.data.order);
+
+  const statics: Array<[string, string, string]> = [
+    ['/', '1.0', 'weekly'],
+    ['/products', '0.9', 'weekly'],
+    ['/countries', '0.9', 'weekly'],
+    ['/solutions', '0.8', 'monthly'],
+    ['/oem', '0.8', 'monthly'],
+    ['/how-it-works', '0.8', 'monthly'],
+    ['/articles', '0.7', 'weekly'],
+    ['/about', '0.7', 'monthly'],
+    ['/faq', '0.7', 'monthly'],
+    ['/contact', '0.7', 'monthly'],
+    ['/shipping', '0.6', 'yearly'],
+    ['/privacy', '0.3', 'yearly'],
+    ['/terms', '0.3', 'yearly'],
+  ];
+
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const entries: string[] = [];
+
+  for (const [path, pr, cf] of statics) {
+    entries.push(`  <url>\n    <loc>${BASE}${path}</loc>\n    <changefreq>${cf}</changefreq>\n    <priority>${pr}</priority>\n  </url>`);
+  }
+  for (const p of products) {
+    entries.push(`  <url>\n    <loc>${BASE}/products/${p.data.code.toLowerCase()}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`);
+  }
+  for (const p of posts) {
+    entries.push(`  <url>\n    <loc>${BASE}/articles/${p.id}</loc>\n    <lastmod>${new Date(p.data.pubDate).toISOString().slice(0, 10)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>`);
+  }
+  for (const c of countries as any[]) {
+    entries.push(`  <url>\n    <loc>${BASE}/${c.code}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>`);
+  }
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>`;
+  return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
+};

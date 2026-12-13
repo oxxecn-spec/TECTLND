@@ -1,0 +1,38 @@
+---
+/**
+ * 底部分离组件 — 全站唯一来源
+ * 修改底部四列/版权/联系只需改本文件（数据来自 src/data/site.ts）
+ */
+import { SITE, FOOTER_COLS } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer" id="siteFooter">
+  <div class="wrap">
+    <div class="grid">
+      <div class="fbrand">
+        <div class="name">{SITE.name}<b>.</b></div>
+        <p>{SITE.tagline}. Custom mosquito, pollen & pet protection screens, engineered in {SITE.hq} and shipped to over 150 countries.</p>
+        <a href={SITE.whatsapp} target="_blank" rel="noopener" class="btn btn-wa" style="margin-top:22px;">
+          <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+        </a>
+      </div>
+
+      {FOOTER_COLS.map((col) => (
+        <div class="fcol">
+          <h4>{col.title}</h4>
+          {col.links.map((l) => <a href={l.href}>{l.label}</a>)}
+        </div>
+      ))}
+    </div>
+
+    <div class="bottom">
+      <span>&copy; {year} {SITE.name}. All rights reserved. — Custom screens, made to measure, shipped worldwide.</span>
+      <span>
+        <a href="/privacy">Privacy</a> ·
+        <a href="/terms">Terms</a> ·
+        <a href={SITE.email ? `mailto:${SITE.email}` : '#'}>{SITE.email}</a>
+      </span>
+    </div>
+  </div>
+</footer>

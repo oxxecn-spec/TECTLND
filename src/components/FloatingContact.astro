@@ -1,0 +1,36 @@
+---
+/** 悬浮联系组件 — 全站唯一来源：右下角 WhatsApp + 微信弹窗 */
+import { SITE } from '../data/site';
+---
+
+<div class="floating-contact" id="floatingContact">
+  <button class="fbtn f-wx" id="wechatBtn" aria-label="WeChat" title={`WeChat: ${SITE.wechat}`}>
+    <i class="fab fa-weixin"></i>
+  </button>
+  <a href={SITE.whatsapp} target="_blank" rel="noopener" class="fbtn f-wa" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div>
+
+<div class="modal" id="wechatModal" role="dialog" aria-modal="true" aria-label="Add our WeChat">
+  <div class="modal-c">
+    <button class="modal-x" id="wechatClose" aria-label="Close">&times;</button>
+    <h3><i class="fab fa-weixin" style="color:#07C160;margin-right:8px;"></i> Add Our WeChat</h3>
+    <div class="wx-id">
+      <strong>{SITE.wechat}</strong>
+      <p style="color:#5A6B7B;font-size:14px;margin-top:8px;">Search this ID on WeChat to chat with our sales team</p>
+    </div>
+    <button class="btn btn-outline" id="wechatClose2">Close</button>
+  </div>
+</div>
+
+<script>
+  const m = document.getElementById('wechatModal');
+  const open = () => { if (m) { m.classList.add('show'); document.body.style.overflow = 'hidden'; } };
+  const close = () => { if (m) { m.classList.remove('show'); document.body.style.overflow = ''; } };
+  document.getElementById('wechatBtn')?.addEventListener('click', open);
+  document.getElementById('wechatClose')?.addEventListener('click', close);
+  document.getElementById('wechatClose2')?.addEventListener('click', close);
+  m?.addEventListener('click', (e) => { if (e.target === m) close(); });
+  document.addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === 'Escape') close(); });
+</script>

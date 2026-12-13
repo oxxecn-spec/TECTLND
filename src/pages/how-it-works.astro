@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="How It Works — From Measurement to Your Door"
+  description="Four simple steps: send measurements, get a 24-hour DDP quote, we build in 25 days and ship to your door in ~45 days."
+  canonical={`${SITE.domain}/how-it-works`}
+  schema={[]}
+>
+  <section class="info-hero"><div class="wrap"><span class="eyebrow">How it works</span><h1>Four steps.<br /><em>One perfect fit.</em></h1><p class="lead">Ordering a custom screen is simpler than you think. Here is exactly what happens from first message to delivery.</p></div></section>
+  <section class="section"><div class="wrap"><div class="section-head center"><span class="eyebrow center">The process</span><h2 class="section-title">From hello to <em>your door.</em></h2><p class="section-sub">Clear at every stage, with a real person on WhatsApp.</p></div><div class="step-grid"><div class="step"><span class="sn">01</span><h3>Send your opening</h3><p>Four measurements and two photos on WhatsApp. Free guidance — no visit, no obligation.</p></div><div class="step"><span class="sn">02</span><h3>Quote in 24 hours</h3><p>We confirm the model, mesh and fixing, then send an all-in DDP price to your address.</p></div><div class="step"><span class="sn">03</span><h3>We build in 25 days</h3><p>Made to your exact measurements in our Foshan factory, with quality checks at every stage.</p></div><div class="step"><span class="sn">04</span><h3>Delivered all-in</h3><p>Sea freight ~45 days (air on request), DDP to your door with duty and freight included.</p></div></div></div></section><section class="section-sm"><div class="wrap info-narrow prose"><p>Every MBORMC screen starts with your opening — not a catalogue size. That single decision is why our screens fit the first time and stay fitting for years.</p><p>Throughout the process you speak to the same team on WhatsApp. Send a photo of your track, ask about mesh, or check your order status — we reply in your language.</p></div></section>
+  <section class="cta-band"><div class="wrap center"><span class="eyebrow center">Start today</span><h2>Tell us your opening.<br /><em>We'll build the screen.</em></h2><p>Four measurements, two photos and your city — an all-in quote within 24 hours.</p><div class="cta-actions"><a href="https://wa.me/8613536600067" target="_blank" rel="noopener" class="btn btn-wa"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a></div></div></section>
+</BaseLayout>
+
+
+<style>
+.info-hero{background:linear-gradient(135deg,#0B1F33,#1C3B5A);color:#fff;padding:clamp(70px,9vw,120px) 0 clamp(60px,8vw,100px);}
+.info-hero h1{font-size:clamp(44px,6vw,80px);line-height:1.04;margin:20px 0 24px;}
+.info-hero h1 em{font-style:italic;color:var(--gold);}
+.info-hero .lead{color:#c5d3df;max-width:700px;}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.info-card{background:#fff;border:1px solid var(--line);padding:clamp(26px,3vw,36px);transition:all .3s;}
+.info-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 20px 44px -22px rgba(11,31,51,.25);}
+.info-card .ci{width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--mist);color:var(--gold);border-radius:50%;font-size:20px;margin-bottom:18px;}
+.info-card h3{font-size:22px;color:var(--navy);margin-bottom:10px;}
+.info-card p{color:var(--muted);font-size:14.5px;line-height:1.8;}
+.step-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.step{background:#fff;padding:clamp(26px,3vw,38px);position:relative;}
+.step .sn{font-family:var(--font-display);font-style:italic;font-size:52px;color:var(--gold);line-height:1;}
+.step h3{font-size:21px;color:var(--navy);margin:12px 0 10px;}
+.step p{color:var(--muted);font-size:14px;line-height:1.75;}
+.faq-item{border-bottom:1px solid var(--line);padding:22px 0;}
+.faq-item h3{font-family:var(--font-body);font-size:17px;color:var(--navy);margin-bottom:8px;}
+.faq-item p{color:var(--muted);font-size:15px;line-height:1.8;}
+.faq-cat{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:34px 0 4px;}
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+.contact-card{background:#fff;border:1px solid var(--line);padding:32px;text-align:center;}
+.contact-card .ci{width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:var(--navy);color:var(--gold);border-radius:50%;font-size:24px;margin:0 auto 18px;}
+.contact-card h3{font-size:22px;color:var(--navy);margin-bottom:8px;}
+.contact-card p{color:var(--muted);font-size:15px;line-height:1.7;word-break:break-word;}
+.contact-card a{color:var(--navy);font-weight:600;}
+.legal h2{font-size:26px;color:var(--navy);margin:34px 0 12px;}
+.legal p,.legal li{color:var(--muted);font-size:15px;line-height:1.9;margin-bottom:12px;}
+.legal ul{padding-left:20px;list-style:disc;}
+@media(max-width:900px){.card-grid,.contact-grid{grid-template-columns:1fr 1fr;}.step-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.card-grid,.contact-grid,.step-grid{grid-template-columns:1fr;}}
+</style>

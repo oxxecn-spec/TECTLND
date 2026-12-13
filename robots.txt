@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Disallow CMS admin from indexing
+Disallow: /admin/
+
+Sitemap: https://www.mbormc.com/sitemap.xml

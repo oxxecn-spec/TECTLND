@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ToolkitCover from '../../components/ToolkitCover.astro';
 import { TOOLKITS, COMPARISON } from '../../data/toolkits';
 import { SITE } from '../../data/site';
 
@@ -46,7 +45,7 @@ const cell = (v: boolean) => v ? '<i class="fas fa-check yes"></i>' : '<i class=
       <div class="tk-grid">
         {TOOLKITS.map((t) => (
           <a href={`/toolkits/${t.slug}`} class="tk-card">
-            <div class="tk-card-cover"><ToolkitCover code={t.code} label={t.coverLabel} accent={t.accent} /></div>
+            <div class="tk-card-cover"><img class="tk-cover" src={t.hero} alt={t.name + " cover"} loading="lazy" /></div>
             <div class="tk-card-body">
               <div class="tk-card-code">{t.code} · {t.formCount}</div>
               <h3>{t.name}</h3>
@@ -139,6 +138,7 @@ const cell = (v: boolean) => v ? '<i class="fas fa-check yes"></i>' : '<i class=
   .tk-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);background:#fff;transition:all .35s;}
   .tk-card:hover{transform:translateY(-6px);box-shadow:0 26px 54px -22px rgba(11,31,51,.28);border-color:var(--gold);}
   .tk-card-cover{padding:20px;background:var(--mist);}
+  .tk-card-cover .tk-cover{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;}
   .tk-card-body{padding:22px;display:flex;flex-direction:column;flex:1;}
   .tk-card-code{font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:700;}
   .tk-card h3{font-size:22px;color:var(--navy);margin:10px 0 8px;}

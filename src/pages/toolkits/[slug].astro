@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ToolkitCover from '../../components/ToolkitCover.astro';
 import { TOOLKITS, getToolkit } from '../../data/toolkits';
 import { SITE } from '../../data/site';
 
@@ -54,7 +53,7 @@ const webPageSchema = {
         <p class="tk-secure"><i class="fas fa-lock"></i> Secure checkout via Payhip · instant download · global VAT/GST handled</p>
       </div>
       <div class="tk-detail-visual">
-        <ToolkitCover code={kit.code} label={kit.coverLabel} accent={kit.accent} />
+        <img class="tk-cover" src={kit.hero} alt={kit.name + " cover"} loading="eager" />
       </div>
     </div>
   </section>
@@ -295,6 +294,7 @@ const webPageSchema = {
   .tk-secure{font-size:12px;color:var(--muted);margin-top:16px;}
   .tk-secure i{color:#1a9c5b;margin-right:6px;}
   .tk-detail-visual{max-width:460px;margin:0 auto;width:100%;}
+  .tk-cover{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 22px 48px -18px rgba(11,31,51,.35);}
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,100px);}
   .tk-checklist{margin-top:28px;display:flex;flex-direction:column;gap:16px;}
   .tk-checklist li{padding-left:30px;position:relative;color:var(--muted);font-size:15px;line-height:1.6;}

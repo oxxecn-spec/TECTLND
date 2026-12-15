@@ -70,16 +70,16 @@ export const TOOLKITS: Toolkit[] = [
   {
     slug: 'shop-operation-kit',
     code: 'SKU 01',
-    name: 'Dealer & Installer Management Suite',
+    name: 'Shop Operations Kit',
     shortName: '经销商与安装管理包',
-    coverLabel: 'Dealer Suite',
+    coverLabel: 'Shop Kit',
     price: 97,
     priceLabel: '$97',
     tagline: 'All-in-one document templates for window & door traders, dealers and installation teams — no factory QC forms.',
     badge: 'Start here',
     audience: 'Window & door traders, dealers, local installation teams, resellers',
     formCount: '8 forms',
-    hero: '/images/toolkits/kit.svg',
+    hero: '/images/toolkits/shop-operation-kit.webp',
     accent: '#3b82f6',
     intro: 'Built for window & door trading merchants, dealers and local installation teams — not factories. It focuses on the work a sales-and-install business actually does: inquiry, quotation, site measurement, installation scheduling, acceptance and after-sales. No complex production inspection forms. Perfect for trading companies and installation contractors who do not run a manufacturing workshop.',
     problem: [
@@ -154,7 +154,7 @@ export const TOOLKITS: Toolkit[] = [
     badge: 'ISO quality',
     audience: 'General manufacturing, hardware, aluminium, building-material & OEM factories',
     formCount: '23 forms + 1 license',
-    hero: '/images/toolkits/kit.svg',
+    hero: '/images/toolkits/factory-qc-kit.webp',
     accent: '#22c55e',
     intro: 'A standard ISO closed-loop production and quality-control template set — general-purpose for metal, hardware, aluminium, building-material and custom manufacturing factories. It covers order review, incoming inspection, first article, IPQC patrol, final inspection, nonconformity handling, ECN, 8D, supplier audit, equipment calibration and RMA. No industry-specific window forms and no export documents — those live in SKU 03.',
     problem: [
@@ -260,7 +260,7 @@ export const TOOLKITS: Toolkit[] = [
     badge: 'For export',
     audience: 'Self-operated window & screen export factories, folding-door & fence manufacturers',
     formCount: '41 documents',
-    hero: '/images/toolkits/kit.svg',
+    hero: '/images/toolkits/large-scale-factory-suite.webp',
     accent: '#eab308',
     intro: 'A full-process management suite for self-operated custom window, screen, door and fence export factories. It includes ALL forms from SKU 02 Universal Factory ISO QC Toolkit, plus window-specific technical sheets and a complete export document set for FOB / CIF / DDP global shipment — from inquiry, dimension confirmation and glass BOM to sample sign-off, production scheduling, PSI, container loading, certificate of origin and shipment tracking.',
     problem: [
@@ -352,7 +352,7 @@ export const TOOLKITS: Toolkit[] = [
     badge: 'Best value',
     audience: 'Export sales teams, factory sales departments, overseas marketing operators',
     formCount: '41 documents + 10 templates',
-    hero: '/images/toolkits/kit.svg',
+    hero: '/images/toolkits/master-bundle.webp',
     accent: '#ec4899',
     intro: 'An advanced flagship package for window export businesses. It includes the entire SKU 03 factory full-process suite, plus customer development, inquiry handling, marketing, follow-up, CRM and sales SOP templates. Built for export sales teams who want to boost inquiry conversion, manage leads, track ads and standardize customer negotiation.',
     problem: [
@@ -427,7 +427,7 @@ export const TOOLKITS: Toolkit[] = [
     badge: 'For homeowners',
     audience: 'End homeowners, renters, DIY buyers, local retail customers',
     formCount: '6 forms',
-    hero: '/images/toolkits/kit.svg',
+    hero: '/images/toolkits/homeowner-diy-kit.webp',
     accent: '#8b5cf6',
     intro: 'A simple DIY guide and checklist set for end homeowners, renters and self-install buyers — for people purchasing custom pet screen, no-drill window screen and DIY door screen. It includes a measurement guide, installation checklist, care instructions and a troubleshooting sheet. No factory documents and no trade forms — just the practical help a homeowner needs.',
     problem: [
@@ -496,7 +496,7 @@ export const TOOLKITS: Toolkit[] = [
     badge: 'Best value',
     audience: 'Full-service dealers, factory + trade businesses, export companies, teams standardizing every stage',
     formCount: '5 kits · 65 documents',
-    hero: '/images/toolkits/kit.svg',
+    hero: '/images/toolkits/complete-archive.webp',
     accent: '#b8860b',
     intro: 'All five MBORMC toolkits collected into one complete archive — from the shop front desk, through the factory floor, to the export desk and the homeowner. Buy once and own the whole system. Nested kits are de-duplicated (SKU 02 is inside 03, both inside 04), so every file appears once.',
     problem: [

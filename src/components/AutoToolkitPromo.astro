@@ -6,9 +6,9 @@
  * 覆盖所有继承 BaseLayout 的页面（含一级 / 二级国家页、指南、FAQ 等）。
  *
  * 路由规则：
- *   banner : 首页 / 产品列表（全景六封面）
- *   slim   : B端 — 产品详情、国家落地页、FAQ/方案/关于等信息页
- *   inline : C端 — 文章、指南、国家二级本地文章页
+ *   banner : 首页 / 产品列表 / 一级+二级国家页（全景六封面完整版块）
+ *   slim   : B端 — 产品详情、FAQ/方案/关于等信息页
+ *   inline : C端 — 文章、指南
  *   跳过   : /toolkits* 数字产品自身页面；以及显式 promo="none" 的页面
  *
  * 下线方式：删除 BaseLayout 中的一行注入即可，不留残余；不动后台。
@@ -35,8 +35,8 @@ if (top === 'toolkits') {
 } else if (top === 'articles' || top === 'guides') {
   variant = 'inline';
 } else if (/^[a-z]{2}$/.test(top)) {
-  // 国家页：一级落地页走 B端 slim；二级本地文章页走 C端 inline
-  variant = segs.length === 1 ? 'slim' : 'inline';
+  // 国家页：一级落地页 + 二级本地文章页，统一用首页同款六封面 banner 完整版块
+  variant = 'banner';
 } else {
   // about / contact / faq / solutions / how-it-works / countries /
   // privacy / terms / shipping / 404 等信息页：统一 B端 slim

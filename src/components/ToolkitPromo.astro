@@ -1,0 +1,137 @@
+---
+/**
+ * ToolkitPromo — 全站数字产品入口组件（可复用 · 三种变体）
+ *
+ * 用法：
+ *   <ToolkitPromo variant="banner" />   首页 / 产品列表页：横向大横幅，6张封面
+ *   <ToolkitPromo variant="slim" />     产品详情页：B端细长提示条
+ *   <ToolkitPromo variant="inline" />   文章/内容页：C端紧凑内联卡片
+ *
+ * B/C 端文案分流：banner / slim 面向行业用户（经销商·工厂·外贸），
+ *                 inline 面向大众与业主（DIY·决策）。
+ * 下线方式：删除页面中对应引用即可，不留残余；不动后台。
+ */
+interface Props {
+  variant?: 'banner' | 'slim' | 'inline';
+}
+const { variant = 'banner' } = Astro.props;
+
+// 6张封面图（与 /toolkits 详情页共用同一批 WebP）
+const covers = [
+  { slug: 'shop-operation-kit', code: '01' },
+  { slug: 'factory-qc-kit', code: '02' },
+  { slug: 'large-scale-factory-suite', code: '03' },
+  { slug: 'master-bundle', code: '04' },
+  { slug: 'homeowner-diy-kit', code: '05' },
+  { slug: 'complete-archive', code: '06' },
+];
+const coverSrc = (slug: string) => `/images/toolkits/${slug}.webp`;
+---
+
+{variant === 'banner' && (
+  <section class="tkp-banner" aria-label="Business toolkits">
+    <div class="wrap tkp-banner-inner">
+      <div class="tkp-banner-copy">
+        <span class="tkp-eyebrow">For the trade &amp; beyond</span>
+        <h2>Run the business <em>behind the screen.</em></h2>
+        <p>The field-tested forms our Foshan factory uses every day — now available as ready-to-fill PDFs. From the front desk to the factory floor to the export desk, and a simple DIY kit for homeowners.</p>
+        <div class="tkp-banner-actions">
+          <a href="/toolkits" class="tkp-btn-gold">Explore all 6 toolkits <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+          <a href="/toolkits/complete-archive" class="tkp-btn-ghost">See the Complete Archive <i class="fas fa-layer-group" aria-hidden="true"></i></a>
+        </div>
+        <span class="tkp-note">60+ forms · A4 + US Letter · instant download · lifetime updates</span>
+      </div>
+      <div class="tkp-banner-covers" aria-hidden="true">
+        {covers.map((c) => (
+          <a href={`/toolkits/${c.slug}`} class="tkp-cover"><img src={coverSrc(c.slug)} alt="" loading="lazy" /></a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+{variant === 'slim' && (
+  <aside class="tkp-slim" aria-label="Toolkits for trade buyers">
+    <div class="wrap tkp-slim-inner">
+      <div class="tkp-slim-icon"><i class="fas fa-file-invoice" aria-hidden="true"></i></div>
+      <div class="tkp-slim-text">
+        <strong>Installing, dealing or running a window shop?</strong>
+        <span>Get the field-tested forms behind a day's work — inquiries, measurement, quotes, install, QC and after-sales. Built by a Foshan factory, used daily.</span>
+      </div>
+      <a href="/toolkits" class="tkp-slim-cta">Browse the toolkits <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+  </aside>
+)}
+
+{variant === 'inline' && (
+  <aside class="tkp-inline" aria-label="Recommended toolkit">
+    <div class="tkp-inline-cover"><img src={coverSrc('homeowner-diy-kit')} alt="Homeowner DIY Kit cover" loading="lazy" /></div>
+    <div class="tkp-inline-body">
+      <span class="tkp-eyebrow">Put it to work</span>
+      <h3>Taking on a window or screen job yourself?</h3>
+      <p>Our Homeowner DIY Kit has the measuring, installation and care sheets to get it right the first time — and if you're in the trade, the full 60+ form library is one click away.</p>
+      <div class="tkp-inline-actions">
+        <a href="/toolkits/homeowner-diy-kit" class="tkp-btn-gold">Homeowner DIY Kit $27 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        <a href="/toolkits" class="tkp-inline-link">See all toolkits →</a>
+      </div>
+    </div>
+  </aside>
+)}
+
+<style>
+  .tkp-eyebrow{display:inline-block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;}
+  .tkp-btn-gold{display:inline-flex;align-items:center;gap:9px;background:var(--gold);color:#0B1F33;text-decoration:none;font-weight:700;font-size:14px;padding:14px 24px;border-radius:6px;transition:transform .25s,background .25s;}
+  .tkp-btn-gold:hover{background:var(--gold-2);transform:translateY(-2px);}
+
+  /* ===== banner: 首页 / 列表页 ===== */
+  .tkp-banner{background:linear-gradient(135deg,#0B1F33,#163455);color:#fff;padding:clamp(52px,6vw,84px) 0;}
+  .tkp-banner-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center;}
+  .tkp-banner-copy h2{font-family:var(--font-display);font-size:clamp(32px,4vw,54px);line-height:1.08;margin:14px 0 18px;color:#fff;}
+  .tkp-banner-copy h2 em{font-style:italic;color:var(--gold);}
+  .tkp-banner-copy p{color:#c9d4e0;font-size:clamp(14px,1.3vw,16.5px);line-height:1.8;max-width:560px;}
+  .tkp-banner-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;}
+  .tkp-btn-ghost{display:inline-flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:14px 22px;border:1px solid rgba(255,255,255,.4);border-radius:6px;transition:border-color .25s,background .25s;}
+  .tkp-btn-ghost:hover{border-color:var(--gold);background:rgba(255,255,255,.06);}
+  .tkp-note{display:block;margin-top:20px;font-size:12px;color:#8fa3b8;letter-spacing:.02em;}
+  .tkp-banner-covers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .tkp-cover{display:block;border-radius:8px;overflow:hidden;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transition:transform .3s;}
+  .tkp-cover:hover{transform:translateY(-5px);}
+  .tkp-cover img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;}
+
+  /* ===== slim: 产品详情页（B端）===== */
+  .tkp-slim{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .tkp-slim-inner{display:flex;align-items:center;gap:20px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap;}
+  .tkp-slim-icon{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:22px;}
+  .tkp-slim-text{flex:1 1 380px;}
+  .tkp-slim-text strong{display:block;color:var(--navy);font-size:16px;margin-bottom:4px;}
+  .tkp-slim-text span{display:block;color:var(--muted);font-size:13.5px;line-height:1.65;}
+  .tkp-slim-cta{display:inline-flex;align-items:center;gap:8px;color:var(--navy);font-weight:700;font-size:13.5px;text-decoration:none;border:1px solid var(--gold);padding:12px 18px;border-radius:6px;transition:background .25s,color .25s;}
+  .tkp-slim-cta:hover{background:var(--gold);color:#0B1F33;}
+
+  /* ===== inline: 文章/内容页（C端）===== */
+  .tkp-inline{display:flex;gap:24px;background:linear-gradient(135deg,#F5F7F9,#EAF0F6);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:22px;align-items:center;margin-top:36px;}
+  .tkp-inline-cover{flex:0 0 150px;}
+  .tkp-inline-cover img{display:block;width:100%;border-radius:8px;box-shadow:0 10px 24px -8px rgba(11,31,51,.3);}
+  .tkp-inline-body{flex:1 1 320px;}
+  .tkp-inline-body h3{font-family:var(--font-display);font-size:clamp(21px,2.4vw,28px);color:var(--navy);margin:8px 0 10px;}
+  .tkp-inline-body p{color:var(--muted);font-size:14px;line-height:1.7;}
+  .tkp-inline-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:16px;}
+  .tkp-inline-actions .tkp-btn-gold{font-size:13px;padding:11px 18px;}
+  .tkp-inline-link{color:var(--navy);font-weight:600;font-size:13px;text-decoration:none;}
+  .tkp-inline-link:hover{color:var(--gold);}
+
+  @media(max-width:900px){
+    .tkp-banner-inner{grid-template-columns:1fr;}
+    .tkp-banner-covers{max-width:520px;}
+  }
+  @media(max-width:680px){
+    .tkp-banner-actions .tkp-btn-gold,
+    .tkp-banner-actions .tkp-btn-ghost{flex:1 1 100%;justify-content:center;}
+    .tkp-banner-covers{gap:8px;}
+    .tkp-slim-icon{width:44px;height:44px;font-size:18px;}
+    .tkp-slim-cta{flex:1 1 100%;justify-content:center;}
+    .tkp-inline{flex-direction:column;align-items:flex-start;padding:18px;}
+    .tkp-inline-cover{flex:none;width:100%;max-width:180px;}
+    .tkp-inline-actions .tkp-btn-gold{flex:1 1 100%;justify-content:center;}
+  }
+</style>

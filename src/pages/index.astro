@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../data/site';
+import ToolkitPromo from '../components/ToolkitPromo.astro';
 
 const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
 const webPageSchema = {
@@ -44,6 +45,8 @@ const webPageSchema = {
       </div>
     </div>
   </section>
+
+  <ToolkitPromo variant="banner" />
 
   <!-- MARQUEE / PROMISE -->
   <section class="promise">

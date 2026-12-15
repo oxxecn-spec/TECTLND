@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
 import { SITE } from '../../data/site';
+import ToolkitPromo from '../../components/ToolkitPromo.astro';
 
 export async function getStaticPaths() {
   const products = await getCollection('products');
@@ -113,6 +114,8 @@ const waLink = `${SITE.whatsapp}?text=${encodeURIComponent(`Hello MBORMC, I'm in
   </section>
 
   <!-- MORE PRODUCTS -->
+  <ToolkitPromo variant="slim" />
+
   <section class="section navy">
     <div class="wrap">
       <div class="section-head center"><span class="eyebrow center">More systems</span><h2 class="section-title">Explore the <em>range.</em></h2></div>

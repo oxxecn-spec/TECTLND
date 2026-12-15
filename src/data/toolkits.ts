@@ -84,7 +84,7 @@ const PAYHIP_KEYS: Record<string, string> = {
   '03': 'rYKV0', // SKU 03 Large-Scale Window Factory Full-Process Management Suite · $247
   '04': 'lyNP6', // SKU 04 Global Window & Screen Industry Master Bundle · $347
   '05': 'PiEtl', // SKU 05 Homeowner Window & Screen DIY Planning Kit · $27
-  '06': '', // SKU 06 Complete Archive · $497
+  '06': 'mw13Z', // SKU 06 Complete Archive — All 5 Toolkits · $497
 };
 const PAYHIP_STORE = 'https://payhip.com'; // 留空 key 时的兜底商店首页
 

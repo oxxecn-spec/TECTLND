@@ -13,8 +13,10 @@
  *   SKU05 Homeowner DIY Window & Screen Kit ......... $27  (6 forms)
  *   SKU06 Complete Archive (all 5 bundled) .......... $497 (de-duplicated, save $368 / 42%)
  *
- * 【Payhip 链接】buyUrl 为 Payhip 托管结账地址（MoR 代收 VAT/GST + 自动交付 ZIP）。
- * 上线前请将每个 SKU 的 buyUrl 替换为真实的 Payhip 商品链接。
+ * 【Payhip 链接】buyUrl 走 Payhip 托管结账（MoR 代收 VAT/GST + 自动交付 ZIP）。
+ * 采用 Direct Checkout Link：https://payhip.com/buy?link=<产品key>，点击 Buy 直达结账。
+ * 只需在下方 PAYHIP_KEYS 填入 6 个产品 key，全站 Buy 按钮自动生效；
+ * 支持填纯 key / 产品页链接 / 结账链接三种格式。未填时兜底跳商店首页，不出坏链。
  */
 
 export interface FormDetail {
@@ -65,8 +67,40 @@ export interface Toolkit {
   related?: Array<{ slug: string; relation: string; note: string }>;
 }
 
-// Payhip 占位域名，上线前替换为真实商品链接
-const PAYHIP = 'https://payhip.com/b/REPLACE-ME';
+/**
+ * Payhip 结账配置（唯一需要改的地方）
+ * ------------------------------------------------------------------
+ * 每个 SKU 在 Payhip 建好产品后，拿到它的产品 key（例：https://payhip.com/b/ean3D
+ * 里的 "ean3D"，或编辑产品页地址栏里的 key），填到下面对应位置即可。
+ * 三种写法都支持：
+ *   'ean3D'                          → 纯 key（推荐）
+ *   'https://payhip.com/b/ean3D'     → 产品页链接，自动转成直达结账
+ *   'https://payhip.com/buy?link=ean3D' → 已是结账链接，原样使用
+ * 留空 '' 时 Buy 按钮跳 Payhip 商店首页，不会出现 404 坏链。
+ */
+const PAYHIP_KEYS: Record<string, string> = {
+  '01': '', // SKU 01 Shop Operations Kit · $97
+  '02': '', // SKU 02 Universal Factory ISO QC Toolkit · $167
+  '03': '', // SKU 03 Large-Scale Window Factory Full-Process Suite · $247
+  '04': '', // SKU 04 Window Export Business Growth Suite · $327
+  '05': '', // SKU 05 Homeowner DIY Kit · $27
+  '06': '', // SKU 06 Complete Archive · $497
+};
+const PAYHIP_STORE = 'https://payhip.com'; // 留空 key 时的兜底商店首页
+
+function payhipCheckout(sku: string): string {
+  const raw = (PAYHIP_KEYS[sku] || '').trim();
+  if (!raw) return PAYHIP_STORE;
+  // 已是完整结账链接
+  if (/^https?:\/\//i.test(raw)) {
+    if (/[?&]link=/i.test(raw)) return raw;
+    // 产品页链接 https://payhip.com/b/ean3D → 取末尾 key
+    const key = raw.match(/\/b\/([^/?#]+)/i)?.[1];
+    return key ? `${PAYHIP_STORE}/buy?link=${key}` : raw;
+  }
+  // 纯 key
+  return `${PAYHIP_STORE}/buy?link=${raw}`;
+}
 
 export const TOOLKITS: Toolkit[] = [
   {
@@ -141,7 +175,7 @@ export const TOOLKITS: Toolkit[] = [
       { q: 'What do I receive after purchase?', a: 'A ZIP with each form as a Fillable PDF and a Print-Ready PDF, in both A4 and US Letter.' },
       { q: 'Can I put my own brand on the forms?', a: 'Yes. Every form uses a [Your Business Name] placeholder with a neutral header — no MBORMC branding inside.' },
     ],
-    buyUrl: `${PAYHIP}?sku=01`,
+    buyUrl: payhipCheckout('01'),
     upsell: 'A standalone kit for dealers and installers. Need factory QC or export documents? See SKU 02–04.',
     related: [
       { slug: 'complete-archive', relation: 'Best value · save 42%', note: 'Run the shop and own the factory, export, sales and homeowner kits too — all five in one download.' },
@@ -251,7 +285,7 @@ export const TOOLKITS: Toolkit[] = [
       { q: 'Does it include window or export documents?', a: 'No. Window-specific technical sheets and export documents are in SKU 03. Sales templates are in SKU 04.' },
       { q: 'What do I receive after purchase?', a: 'Each of the 23 forms (plus the license/disclaimer) as a Fillable PDF and a Print-Ready PDF, in A4 and US Letter.' },
     ],
-    buyUrl: `${PAYHIP}?sku=02`,
+    buyUrl: payhipCheckout('02'),
     upsell: 'SKU 03 adds window-specific technical sheets and full export documents on top of this ISO core.',
     related: [
       { slug: 'large-scale-factory-suite', relation: 'Next step up', note: 'SKU 03 keeps all 24 ISO documents here and adds window technical sheets plus full export paperwork.' },
@@ -347,7 +381,7 @@ export const TOOLKITS: Toolkit[] = [
       { q: 'Which trade terms are covered?', a: 'The export set supports FOB, CIF and DDP global shipment scenarios.' },
       { q: 'Does it include sales and marketing templates?', a: 'No. Lead management, CRM and ad-tracking templates are in SKU 04 Window Export Business Growth Suite.' },
     ],
-    buyUrl: `${PAYHIP}?sku=03`,
+    buyUrl: payhipCheckout('03'),
     upsell: 'SKU 04 adds the sales & marketing system — CRM, ad tracking and lead follow-up — on top of this suite.',
     related: [
       { slug: 'master-bundle', relation: 'Next step up', note: 'SKU 04 keeps this entire 41-document suite and adds the sales growth layer — CRM, ads and follow-up.' },
@@ -426,7 +460,7 @@ export const TOOLKITS: Toolkit[] = [
       { q: 'Is this only about sales, or does it include production forms?', a: 'Both. It starts from the complete SKU 03 production-and-export suite, then adds the sales growth layer on top.' },
       { q: 'Are the templates fillable?', a: 'Yes — every document ships as a Fillable PDF and a Print-Ready PDF, in A4 and US Letter.' },
     ],
-    buyUrl: `${PAYHIP}?sku=04`,
+    buyUrl: payhipCheckout('04'),
     upsell: 'This is our most complete package — factory, export and sales growth in one.',
     related: [
       { slug: 'complete-archive', relation: 'Complete the set · save 42%', note: 'SKU 04 covers factory, export and sales. The archive adds the shop operations and homeowner kits.' },
@@ -499,7 +533,7 @@ export const TOOLKITS: Toolkit[] = [
       { q: 'What do I receive after purchase?', a: 'Each of the 6 guides/checklists as a Fillable PDF and a Print-Ready PDF, in A4 and US Letter.' },
       { q: 'Does it cover pet screens?', a: 'Yes — it includes a pet-screen care guide and covers custom pet mesh installation.' },
     ],
-    buyUrl: `${PAYHIP}?sku=05`,
+    buyUrl: payhipCheckout('05'),
     upsell: 'Buying for a business? See SKU 01–04 for dealer, factory and export toolkits.',
     related: [
       { slug: 'complete-archive', relation: 'Best value · save 42%', note: 'Need the business kits as well? Get all five toolkits in one de-duplicated archive.' },
@@ -572,7 +606,7 @@ export const TOOLKITS: Toolkit[] = [
       { q: 'Do I get future updates?', a: 'Yes. Lifetime access to updates across all five toolkits. Re-download any time from your Payhip account.' },
       { q: 'What do I receive after purchase?', a: 'A de-duplicated set of every document as a Fillable PDF and a Print-Ready PDF, in A4 and US Letter.' },
     ],
-    buyUrl: `${PAYHIP}?sku=06`,
+    buyUrl: payhipCheckout('06'),
     upsell: 'Already own one kit? The archive still pays for itself — compare the $497 bundle price to what you already spent.',
   },
 ];

@@ -185,3 +185,6 @@ button{font-family:inherit;}
 .promo-bar a{color:#fff;border-bottom:1px solid var(--gold);padding-bottom:1px;font-weight:600;}
 .promo-bar a:hover{color:var(--gold);}
 .promo-bar .promo-tag{background:var(--gold);color:var(--navy);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;}
+
+/* 全站版权声明加长：文字独占一行，链接行在其下方 */
+.site-footer .bottom span:first-child{flex:1 1 100%;line-height:1.7;}

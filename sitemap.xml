@@ -21,11 +21,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mbormc.com/oem</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.mbormc.com/how-it-works</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

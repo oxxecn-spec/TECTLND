@@ -23,7 +23,6 @@ export const GET: APIRoute = async () => {
     ['/products', '0.9', 'weekly'],
     ['/countries', '0.9', 'weekly'],
     ['/solutions', '0.8', 'monthly'],
-    ['/oem', '0.8', 'monthly'],
     ['/how-it-works', '0.8', 'monthly'],
     ['/articles', '0.7', 'weekly'],
     ['/guides', '0.7', 'weekly'],

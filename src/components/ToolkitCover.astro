@@ -1,0 +1,49 @@
+---
+/**
+ * ToolkitCover — 数字包封面预览（纯 SVG，无外部图片依赖）
+ * 用于总览卡片与详情页内页预览占位；上线后可替换为真实 PDF 截图。
+ */
+interface Props {
+  code?: string;
+  label?: string;
+  accent?: string;
+}
+const { code = 'SKU', label = 'Form Pack', accent = '#C9A961' } = Astro.props;
+---
+
+<div class="tk-cover" style={`--accent:${accent};`} role="img" aria-label={`${code} ${label} preview`}>
+  <div class="tk-cover-top">
+    <span class="tk-code">{code}</span>
+    <span class="tk-dots"><i></i><i></i><i></i></span>
+  </div>
+  <div class="tk-doc">
+    <div class="tk-line w70"></div>
+    <div class="tk-line w40"></div>
+    <div class="tk-rows">
+      <div class="tk-row"><span></span><span></span></div>
+      <div class="tk-row"><span></span><span></span></div>
+      <div class="tk-row"><span></span><span></span></div>
+      <div class="tk-row"><span></span><span></span></div>
+    </div>
+    <div class="tk-stamp">[Your Business Name]</div>
+  </div>
+  <div class="tk-cover-foot">{label}</div>
+</div>
+
+<style>
+  .tk-cover{position:relative;background:#fff;border:1px solid var(--line);border-radius:3px;padding:14px;aspect-ratio:4/3;display:flex;flex-direction:column;overflow:hidden;}
+  .tk-cover-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:2px solid var(--accent);}
+  .tk-code{font-family:var(--font-body);font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--navy);}
+  .tk-dots{display:flex;gap:3px;}
+  .tk-dots i{width:5px;height:5px;border-radius:50%;background:var(--line-2);}
+  .tk-doc{flex:1;padding:12px 4px;display:flex;flex-direction:column;gap:6px;}
+  .tk-line{height:6px;border-radius:2px;background:var(--line);}
+  .tk-line.w70{width:70%;height:9px;background:var(--accent);opacity:.5;}
+  .tk-line.w40{width:40%;}
+  .tk-rows{margin-top:6px;display:flex;flex-direction:column;gap:5px;flex:1;}
+  .tk-row{display:flex;gap:6px;flex:1;}
+  .tk-row span{flex:1;border:1px solid var(--line);border-radius:1px;background:linear-gradient(90deg,#fafbfc,#f2f5f7);}
+  .tk-row span:first-child{flex:1.4;}
+  .tk-stamp{font-size:7px;color:var(--muted);text-align:right;letter-spacing:.04em;opacity:.7;margin-top:4px;}
+  .tk-cover-foot{font-family:var(--font-display);font-size:14px;font-weight:600;color:var(--navy);text-align:center;padding-top:8px;border-top:1px solid var(--line);}
+</style>

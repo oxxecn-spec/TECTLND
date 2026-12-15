@@ -169,3 +169,19 @@ button{font-family:inherit;}
 .prose p{color:var(--muted);font-size:16.5px;line-height:1.95;margin-bottom:18px;}
 .prose h2,.prose h3{color:var(--navy);margin-top:30px;}
 .info-narrow{max-width:820px;margin:0 auto;}
+
+/* ============================================================
+   Toolkits 增补 —— 页脚由 3 列扩为 4 列（追加覆盖，不改上方原规则）
+   ============================================================ */
+.site-footer .grid{grid-template-columns:1.6fr repeat(4,1fr);}
+@media(max-width:1180px){.site-footer .grid{grid-template-columns:1.4fr repeat(2,1fr);}}
+@media(max-width:920px){.site-footer .grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.site-footer .grid{grid-template-columns:1fr;}}
+
+/* 全站顶部推广公告条 */
+.promo-bar{background:var(--navy);color:#fff;font-size:13px;letter-spacing:.02em;}
+.promo-bar .wrap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:38px;padding-top:6px;padding-bottom:6px;flex-wrap:wrap;text-align:center;}
+.promo-bar b{color:var(--gold);font-weight:700;}
+.promo-bar a{color:#fff;border-bottom:1px solid var(--gold);padding-bottom:1px;font-weight:600;}
+.promo-bar a:hover{color:var(--gold);}
+.promo-bar .promo-tag{background:var(--gold);color:var(--navy);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;}

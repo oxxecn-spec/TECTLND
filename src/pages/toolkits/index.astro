@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolkitCover from '../../components/ToolkitCover.astro';
+import { TOOLKITS, COMPARISON } from '../../data/toolkits';
+import { SITE } from '../../data/site';
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  url: SITE.domain + '/toolkits',
+  name: 'MBORMC Business Toolkits — Window & Screen Form Packs',
+  description: 'Downloadable business form toolkits for window & screen shops, factories and exporters. 26 ready-to-use fillable PDF forms.',
+};
+const cell = (v: boolean) => v ? '<i class="fas fa-check yes"></i>' : '<i class="fas fa-minus no"></i>';
+---
+
+<BaseLayout
+  title="Business Toolkits — 26 Ready-to-Use Window & Screen Form Packs | MBORMC"
+  description="Practical, fillable PDF form toolkits for window & screen shops, factories and exporters — from inquiry to QC to container loading. A4 + US Letter, Fillable + Print-Ready."
+  canonical={SITE.domain + '/toolkits'}
+  schema={webPageSchema}
+>
+
+  <!-- HERO -->
+  <section class="tk-hero">
+    <div class="wrap">
+      <span class="eyebrow center">For the trade · Downloadable</span>
+      <h1 class="tk-h1">The forms behind<br /><em>a smoother business.</em></h1>
+      <p class="tk-lede">The MBORMC Business Toolkits turn 20 years of window &amp; screen operations into ready-to-use PDF forms — for shops, factories and exporters. Fill them in digitally or print them. A4 + US Letter, mm + inch.</p>
+      <div class="tk-hero-actions">
+        <a href="#catalog" class="btn btn-gold">Explore the toolkits <i class="fas fa-arrow-down"></i></a>
+        <a href={SITE.whatsapp} target="_blank" rel="noopener" class="btn btn-outline">Questions? Ask us <i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section class="section" id="catalog">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow center">The Collection</span>
+        <h2 class="section-title">Five toolkits. <em>One for every stage.</em></h2>
+        <p class="section-sub" style="margin:0 auto;">Each toolkit builds on the last — start with the shop forms, grow into factory QC, export, and the complete master bundle.</p>
+      </div>
+
+      <div class="tk-grid">
+        {TOOLKITS.map((t) => (
+          <a href={`/toolkits/${t.slug}`} class="tk-card">
+            <div class="tk-card-cover"><ToolkitCover code={t.code} label={t.coverLabel} accent={t.accent} /></div>
+            <div class="tk-card-body">
+              <div class="tk-card-code">{t.code} · {t.formCount}</div>
+              <h3>{t.name}</h3>
+              <p>{t.tagline}</p>
+              <div class="tk-card-foot">
+                <span class="tk-price">{t.priceLabel}</span>
+                <span class="tk-more">View details <i class="fas fa-arrow-right"></i></span>
+              </div>
+            </div>
+            {t.code === 'SKU 04' && <span class="tk-badge">Best value</span>}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section class="section mist">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow center">What's included</span>
+        <h2 class="section-title">Compare <em>at a glance.</em></h2>
+      </div>
+      <div class="tk-table-wrap">
+        <table class="tk-table">
+          <thead>
+            <tr>
+              <th>Form group</th>
+              <th>SKU 01<br><small>$97</small></th>
+              <th>SKU 02<br><small>$167</small></th>
+              <th>SKU 03<br><small>$247</small></th>
+              <th>SKU 04<br><small>$347</small></th>
+              <th>SKU 05<br><small>$27</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            {COMPARISON.map((row) => (
+              <tr>
+                <td>{row.feature}</td>
+                <td set:html={cell(row.s1)} />
+                <td set:html={cell(row.s2)} />
+                <td set:html={cell(row.s3)} />
+                <td set:html={cell(row.s4)} />
+                <td set:html={cell(row.s5)} />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="tk-note">SKU 01 ⊂ 02 ⊂ 03 ⊂ 04 — each tier fully includes the previous. SKU 05 is a standalone homeowner kit.</p>
+    </div>
+  </section>
+
+  <!-- WHY / FORMAT -->
+  <section class="section">
+    <div class="wrap why-grid">
+      <div>
+        <span class="eyebrow">Built to be used</span>
+        <h2 class="section-title">Practical,<br /><em>not theoretical.</em></h2>
+        <p class="lead">These are the actual forms a window &amp; screen business needs day to day — clean, neutral and ready to stamp with your own company name. No MBORMC branding inside the PDFs.</p>
+      </div>
+      <div class="why-list">
+        <div><span class="chapter-num">01</span><div><h3>Fillable + printable</h3><p>Each form ships as an interactive Fillable PDF and a static Print-Ready PDF.</p></div></div>
+        <div><span class="chapter-num">02</span><div><h3>A4 + US Letter</h3><p>Both paper sizes included — works in Europe, Asia, North America and Australia.</p></div></div>
+        <div><span class="chapter-num">03</span><div><h3>Your brand, your forms</h3><p>Neutral headers with a [Your Business Name] placeholder. mm/inch dual units.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="wrap center">
+      <span class="eyebrow center">Start small, grow big</span>
+      <h2>Pick the toolkit<br /><em>that fits today.</em></h2>
+      <p>Instant download after checkout. Secure payment via Payhip — we handle global VAT/GST and delivery.</p>
+      <a href="#catalog" class="btn btn-gold" style="margin-top:28px;">Browse all toolkits <i class="fas fa-arrow-up"></i></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tk-hero{background:linear-gradient(180deg,#fff,var(--mist));padding:clamp(70px,9vw,120px) 0 clamp(60px,8vw,100px);text-align:center;border-bottom:1px solid var(--line);}
+  .tk-h1{font-size:clamp(46px,6.5vw,86px);color:var(--navy);margin:22px 0 26px;}
+  .tk-h1 em{font-style:italic;color:var(--gold);}
+  .tk-lede{max-width:760px;margin:0 auto;color:var(--muted);font-size:clamp(16px,1.5vw,19px);line-height:1.85;}
+  .tk-hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px;}
+  .tk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .tk-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);background:#fff;transition:all .35s;}
+  .tk-card:hover{transform:translateY(-6px);box-shadow:0 26px 54px -22px rgba(11,31,51,.28);border-color:var(--gold);}
+  .tk-card-cover{padding:20px;background:var(--mist);}
+  .tk-card-body{padding:22px;display:flex;flex-direction:column;flex:1;}
+  .tk-card-code{font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:700;}
+  .tk-card h3{font-size:22px;color:var(--navy);margin:10px 0 8px;}
+  .tk-card p{font-size:13.5px;color:var(--muted);line-height:1.7;flex:1;}
+  .tk-card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);}
+  .tk-price{font-family:var(--font-display);font-size:30px;font-weight:600;color:var(--navy);}
+  .tk-more{font-size:12.5px;font-weight:600;color:var(--navy);}
+  .tk-more i{color:var(--gold);margin-left:5px;}
+  .tk-badge{position:absolute;top:14px;right:14px;background:var(--navy);color:var(--gold);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;}
+  .tk-table-wrap{overflow-x:auto;border:1px solid var(--line);background:#fff;}
+  .tk-table{width:100%;border-collapse:collapse;min-width:680px;}
+  .tk-table th,.tk-table td{padding:18px 14px;text-align:center;border-bottom:1px solid var(--line);font-size:14px;}
+  .tk-table th{background:var(--navy);color:#fff;font-size:13px;line-height:1.4;}
+  .tk-table th small{color:var(--gold);font-weight:600;}
+  .tk-table td:first-child,.tk-table th:first-child{text-align:left;font-weight:600;color:var(--navy);}
+  .tk-table tbody tr:last-child td{border-bottom:0;}
+  .tk-table .yes{color:#1a9c5b;font-size:16px;}
+  .tk-table .no{color:var(--line-2);font-size:14px;}
+  .tk-note{text-align:center;color:var(--muted);font-size:13px;margin-top:20px;}
+  .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,100px);align-items:center;}
+  .why-list>div{display:flex;gap:22px;padding:22px 0;border-bottom:1px solid var(--line);}
+  .why-list>div:last-child{border-bottom:0;}
+  .why-list .chapter-num{min-width:70px;}
+  .why-list h3{font-size:22px;color:var(--navy);}
+  .why-list p{color:var(--muted);font-size:14.5px;margin-top:6px;}
+  .cta-band{background:linear-gradient(180deg,#fff,var(--mist));padding:clamp(70px,9vw,120px) 0;text-align:center;border-top:1px solid var(--line);}
+  .cta-band h2{font-size:clamp(38px,5vw,64px);color:var(--navy);margin:18px 0;}
+  .cta-band h2 em{font-style:italic;color:var(--gold);}
+  .cta-band p{color:var(--muted);font-size:17px;}
+  @media(max-width:980px){.tk-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:680px){.tk-grid{grid-template-columns:1fr;}.why-grid{grid-template-columns:1fr;}}
+</style>

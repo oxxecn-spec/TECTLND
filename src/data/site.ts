@@ -13,13 +13,13 @@ export const SITE = {
   hq: 'Foshan, Guangdong, China',
 };
 
-/** 头部主导航（10项，全站统一） */
+/** 头部主导航（9项，全站统一） */
 export const NAV = [
   { label: 'Home', href: '/' },
   { label: 'Products', href: '/products' },
   { label: 'Solutions', href: '/solutions' },
   { label: 'Global Network', href: '/countries' },
-  { label: 'OEM / ODM', href: '/oem' },
+  { label: 'Toolkits', href: '/toolkits' },
   { label: 'About', href: '/about' },
   { label: 'Articles', href: '/articles' },
   { label: 'FAQ', href: '/faq' },
@@ -42,7 +42,6 @@ export const FOOTER_COLS = [
     title: 'Company',
     links: [
       { label: 'About MBORMC', href: '/about' },
-      { label: 'OEM / ODM', href: '/oem' },
       { label: 'Global Network', href: '/countries' },
       { label: 'Articles', href: '/articles' },
       { label: 'Guides & How-Tos', href: '/guides' },
@@ -55,6 +54,16 @@ export const FOOTER_COLS = [
       { label: 'How it works', href: '/how-it-works' },
       { label: 'Shipping', href: '/shipping' },
       { label: 'Contact', href: '/contact' },
+    ],
+  },
+  {
+    title: 'Toolkits',
+    links: [
+      { label: 'All Toolkits', href: '/toolkits' },
+      { label: 'Shop Operation Kit', href: '/toolkits/shop-operation-kit' },
+      { label: 'Factory QC Toolkit', href: '/toolkits/factory-qc-kit' },
+      { label: 'Master Bundle', href: '/toolkits/master-bundle' },
+      { label: 'Homeowner DIY Kit', href: '/toolkits/homeowner-diy-kit' },
     ],
   },
 ];

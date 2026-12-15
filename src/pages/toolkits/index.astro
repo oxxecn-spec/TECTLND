@@ -55,7 +55,7 @@ const cell = (v: boolean) => v ? '<i class="fas fa-check yes"></i>' : '<i class=
                 <span class="tk-more">View details <i class="fas fa-arrow-right"></i></span>
               </div>
             </div>
-            {t.code === 'SKU 04' && <span class="tk-badge">Best value</span>}
+            {(t.code === 'SKU 04' || t.code === 'SKU 06') && <span class="tk-badge">{t.code === 'SKU 06' ? 'All 5 · save 42%' : 'Best value'}</span>}
           </a>
         ))}
       </div>

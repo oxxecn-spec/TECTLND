@@ -61,6 +61,8 @@ export interface Toolkit {
   faqs: Array<{ q: string; a: string }>;
   buyUrl: string;
   upsell?: string;
+  /** 相邻 SKU 交叉推荐（升级阶梯 / 补全全家桶），顶级 SKU 留空 */
+  related?: Array<{ slug: string; relation: string; note: string }>;
 }
 
 // Payhip 占位域名，上线前替换为真实商品链接
@@ -141,6 +143,10 @@ export const TOOLKITS: Toolkit[] = [
     ],
     buyUrl: `${PAYHIP}?sku=01`,
     upsell: 'A standalone kit for dealers and installers. Need factory QC or export documents? See SKU 02–04.',
+    related: [
+      { slug: 'complete-archive', relation: 'Best value · save 42%', note: 'Run the shop and own the factory, export, sales and homeowner kits too — all five in one download.' },
+      { slug: 'factory-qc-kit', relation: 'Add factory QC', note: 'Also run a workshop? SKU 02 adds the ISO quality closed loop this kit leaves out.' },
+    ],
   },
   {
     slug: 'factory-qc-kit',
@@ -247,6 +253,10 @@ export const TOOLKITS: Toolkit[] = [
     ],
     buyUrl: `${PAYHIP}?sku=02`,
     upsell: 'SKU 03 adds window-specific technical sheets and full export documents on top of this ISO core.',
+    related: [
+      { slug: 'large-scale-factory-suite', relation: 'Next step up', note: 'SKU 03 keeps all 24 ISO documents here and adds window technical sheets plus full export paperwork.' },
+      { slug: 'complete-archive', relation: 'Best value · save 42%', note: 'Add the shop, sales and homeowner kits as well — the complete archive, de-duplicated.' },
+    ],
   },
   {
     slug: 'large-scale-factory-suite',
@@ -339,6 +349,10 @@ export const TOOLKITS: Toolkit[] = [
     ],
     buyUrl: `${PAYHIP}?sku=03`,
     upsell: 'SKU 04 adds the sales & marketing system — CRM, ad tracking and lead follow-up — on top of this suite.',
+    related: [
+      { slug: 'master-bundle', relation: 'Next step up', note: 'SKU 04 keeps this entire 41-document suite and adds the sales growth layer — CRM, ads and follow-up.' },
+      { slug: 'complete-archive', relation: 'Best value · save 42%', note: 'You already have the factory core. Add the shop and homeowner kits in the complete archive.' },
+    ],
   },
   {
     slug: 'master-bundle',
@@ -403,7 +417,7 @@ export const TOOLKITS: Toolkit[] = [
       'Independent foreign-trade founders',
     ],
     useCases: [
-      'Build a repeatable inquiryresponse and follow-up SOP',
+      'Build a repeatable inquiry response and follow-up SOP',
       'Manage leads, negotiations and price revisions in one system',
       'Track ad spend, competitors and sales performance',
     ],
@@ -414,6 +428,10 @@ export const TOOLKITS: Toolkit[] = [
     ],
     buyUrl: `${PAYHIP}?sku=04`,
     upsell: 'This is our most complete package — factory, export and sales growth in one.',
+    related: [
+      { slug: 'complete-archive', relation: 'Complete the set · save 42%', note: 'SKU 04 covers factory, export and sales. The archive adds the shop operations and homeowner kits.' },
+      { slug: 'shop-operation-kit', relation: 'For the front desk', note: 'Running dealers or installers too? SKU 01 covers inquiries, quotes and after-sales.' },
+    ],
   },
   {
     slug: 'homeowner-diy-kit',
@@ -483,6 +501,10 @@ export const TOOLKITS: Toolkit[] = [
     ],
     buyUrl: `${PAYHIP}?sku=05`,
     upsell: 'Buying for a business? See SKU 01–04 for dealer, factory and export toolkits.',
+    related: [
+      { slug: 'complete-archive', relation: 'Best value · save 42%', note: 'Need the business kits as well? Get all five toolkits in one de-duplicated archive.' },
+      { slug: 'shop-operation-kit', relation: 'For the trade', note: 'Installing for clients? SKU 01 covers quotes, scheduling, acceptance and after-sales.' },
+    ],
   },
   {
     slug: 'complete-archive',
@@ -493,7 +515,7 @@ export const TOOLKITS: Toolkit[] = [
     price: 497,
     priceLabel: '$497',
     tagline: 'Every toolkit in one bundle — shop operations, factory QC, full-process export, sales growth and homeowner DIY. Save 42%.',
-    badge: 'Best value',
+    badge: 'All 5 · save 42%',
     audience: 'Full-service dealers, factory + trade businesses, export companies, teams standardizing every stage',
     formCount: '5 kits · 65 documents',
     hero: '/images/toolkits/complete-archive.webp',

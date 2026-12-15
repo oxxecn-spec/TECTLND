@@ -9,6 +9,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingContact from '../components/FloatingContact.astro';
 import PromoBanner from '../components/PromoBanner.astro';
+import AutoToolkitPromo from '../components/AutoToolkitPromo.astro';
 import { SITE } from '../data/site';
 
 interface Props {
@@ -21,6 +22,7 @@ interface Props {
   hreflang?: Array<{ lang: string; href: string }>;
   lang?: string;
   robots?: string;
+  skipAutoPromo?: boolean;
 }
 const {
   title,
@@ -32,6 +34,7 @@ const {
   hreflang,
   lang = 'en',
   robots = 'index, follow',
+  skipAutoPromo = false,
 } = Astro.props;
 
 const canonicalUrl = canonical || SITE.domain + Astro.url.pathname.replace(/\/$/, '');
@@ -90,6 +93,7 @@ const schemas = schema ? (Array.isArray(schema) ? [orgSchema, ...schema] : [orgS
   <Header />
   <main>
     <slot />
+    {!skipAutoPromo && <AutoToolkitPromo />}
   </main>
   <Footer />
   <FloatingContact />

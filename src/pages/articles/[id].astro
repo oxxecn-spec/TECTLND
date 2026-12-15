@@ -42,6 +42,7 @@ const dateStr = new Date(post.data.pubDate).toLocaleDateString('en-US', { year: 
       { '@type': 'ListItem', position: 3, name: post.data.title },
     ]},
   ]}
+  skipAutoPromo
 >
   <nav class="crumb wrap"><a href="/">Home</a><span>/</span><a href="/articles">Articles</a><span>/</span>{post.data.category}</nav>
 

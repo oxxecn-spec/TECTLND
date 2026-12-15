@@ -97,8 +97,8 @@ const dateStr = new Date(post.data.pubDate).toLocaleDateString('en-US', { year: 
   .art-head h1{font-size:clamp(36px,4.5vw,62px);color:var(--navy);margin:18px 0;}
   .deck{font-size:clamp(16px,1.4vw,19px);color:var(--muted);line-height:1.8;}
   .art-head time{display:block;font-size:13px;color:var(--line-2);margin-top:22px;text-transform:uppercase;letter-spacing:.08em;}
-  .art-cover{margin-bottom:20px;}
-  .art-cover img{width:100%;height:clamp(280px,36vw,480px);object-fit:cover;border-radius:4px;}
+  .art-cover{margin-bottom:20px;display:flex;justify-content:center;}
+  .art-cover img{width:auto;max-width:100%;height:auto;max-height:clamp(320px,52vw,620px);object-fit:contain;border-radius:4px;}
   .art-layout{display:grid;grid-template-columns:1fr 300px;gap:clamp(40px,6vw,80px);padding-top:40px;}
   .prose h2{font-size:clamp(26px,2.5vw,36px);color:var(--navy);margin:36px 0 12px;}
   .prose p{color:#42596b;font-size:16.5px;line-height:1.95;margin-bottom:20px;}

@@ -79,11 +79,11 @@ export interface Toolkit {
  * 留空 '' 时 Buy 按钮跳 Payhip 商店首页，不会出现 404 坏链。
  */
 const PAYHIP_KEYS: Record<string, string> = {
-  '01': '', // SKU 01 Shop Operations Kit · $97
-  '02': '', // SKU 02 Universal Factory ISO QC Toolkit · $167
+  '01': 'ASu9w', // SKU 01 Local Window & Screen Shop Operation Kit · $97
+  '02': '', // SKU 02 Small-Medium Factory Production QC Toolkit · $167
   '03': '', // SKU 03 Large-Scale Window Factory Full-Process Suite · $247
-  '04': '', // SKU 04 Window Export Business Growth Suite · $327
-  '05': '', // SKU 05 Homeowner DIY Kit · $27
+  '04': '', // SKU 04 Global Window & Screen Industry Master Bundle · $347
+  '05': '', // SKU 05 Homeowner Window & Screen DIY Planning Kit · $27
   '06': '', // SKU 06 Complete Archive · $497
 };
 const PAYHIP_STORE = 'https://payhip.com'; // 留空 key 时的兜底商店首页

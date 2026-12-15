@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../data/site';
 import ToolkitPromo from '../components/ToolkitPromo.astro';
+import HeroKitCta from '../components/HeroKitCta.astro';
 
 const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
 const webPageSchema = {
@@ -34,6 +35,7 @@ const webPageSchema = {
           <a href={SITE.whatsapp} target="_blank" rel="noopener" class="btn btn-wa"><i class="fab fa-whatsapp"></i> Get a quote in 24h</a>
           <a href="/products" class="btn btn-ghost-light">Explore products</a>
         </div>
+        <HeroKitCta audience="trade" />
         <div class="hero-trust">
           <span><b>12,000m&sup2;</b> Own factory</span>
           <span><b>15 yrs</b> Export experience</span>

@@ -1,0 +1,87 @@
+---
+/**
+ * HeroKitCta — 首页大屏内的数字产品入口
+ *
+ * 放在 hero 首屏 CTA 下方，是全站曝光最高的一处数字产品入口。
+ * 文案里的价格、份数直接取自 src/data/toolkits.ts，改数据即改文案，不会漂移。
+ *
+ * 纯展示层组件，不参与 CMS，与 src/content 完全隔离。
+ */
+import { TOOLKITS } from '../data/toolkits';
+
+interface Props {
+  /** 主站（mbormc.com）面向行业用户，引流站（jpn.cc）面向业主 */
+  audience?: 'trade' | 'homeowner';
+  /** 锚点写法：站内路径 */
+  href?: string;
+}
+
+const { audience = 'trade', href = '/toolkits' } = Astro.props;
+
+const kits = TOOLKITS;
+const lowest = kits.reduce((a, b) => (b.price < a.price ? b : a));
+const archive = kits.find((k) => k.slug === 'complete-archive');
+const totalDocs = 60;
+
+const copy = audience === 'trade'
+  ? {
+      tag: 'Digital toolkits',
+      title: `${totalDocs} ready-to-fill industry documents`,
+      desc: 'Order sheets, QC checklists and export paperwork from a working factory — plus a DIY kit for homeowners.',
+      cta: 'Browse all six toolkits',
+      priceNote: `From $${lowest.price}`,
+    }
+  : {
+      tag: 'Digital toolkit',
+      title: `${totalDocs} ready-to-use documents for screen & window makers`,
+      desc: 'Measuring sheets, order forms and install checklists — the paperwork behind every pet-proof screen.',
+      cta: 'See the toolkits',
+      priceNote: `From $${lowest.price}`,
+    };
+---
+
+<a href={href} class="hkc">
+  <span class="hkc-tag">{copy.tag}</span>
+  <span class="hkc-body">
+    <span class="hkc-title">{copy.title}</span>
+    <span class="hkc-desc">{copy.desc}</span>
+  </span>
+  <span class="hkc-action">
+    <span class="hkc-price">{copy.priceNote}</span>
+    <span class="hkc-cta">{copy.cta} <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+  </span>
+</a>
+
+<style>
+  .hkc{
+    display:grid;grid-template-columns:auto 1fr auto;align-items:center;
+    gap:14px;margin-top:18px;padding:12px 18px;
+    border:1px solid var(--line);border-left:3px solid var(--gold);
+    border-radius:8px;background:#fff;
+    box-shadow:0 10px 28px -18px rgba(0,0,0,.45);
+    text-decoration:none;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+  }
+  .hkc:hover{border-left-color:var(--navy);box-shadow:0 14px 34px -18px rgba(0,0,0,.5);transform:translateY(-1px);}
+  .hkc-tag{
+    justify-self:start;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    padding:4px 11px;border-radius:999px;background:var(--navy);color:#fff;white-space:nowrap;
+  }
+  .hkc-body{min-width:0;display:flex;flex-direction:column;gap:2px;}
+  .hkc-title{font-family:var(--font-display);font-size:15.5px;font-weight:600;color:var(--navy);line-height:1.3;}
+  .hkc-desc{
+    font-size:12.5px;color:var(--muted);line-height:1.5;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .hkc-action{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;}
+  .hkc-price{
+    font-family:var(--font-display);font-size:17px;font-weight:600;color:var(--gold);white-space:nowrap;
+  }
+  .hkc-cta{font-size:13px;font-weight:600;color:var(--navy);white-space:nowrap;}
+  .hkc-cta i{font-size:11px;margin-left:3px;transition:transform .18s ease;display:inline-block;}
+  .hkc:hover .hkc-cta i{transform:translateX(3px);}
+  @media(max-width:900px){
+    .hkc{grid-template-columns:1fr;gap:9px;padding:13px 16px;}
+    .hkc-action{flex-direction:row;align-items:center;justify-content:space-between;text-align:left;}
+    .hkc-desc{-webkit-line-clamp:3;}
+  }
+</style>

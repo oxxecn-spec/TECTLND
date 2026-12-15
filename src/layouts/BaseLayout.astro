@@ -10,6 +10,7 @@ import Footer from '../components/Footer.astro';
 import FloatingContact from '../components/FloatingContact.astro';
 import PromoBanner from '../components/PromoBanner.astro';
 import AutoToolkitPromo from '../components/AutoToolkitPromo.astro';
+import { matchByGuide } from '../data/promo';
 import { SITE } from '../data/site';
 
 interface Props {
@@ -38,6 +39,14 @@ const {
 } = Astro.props;
 
 const canonicalUrl = canonical || SITE.domain + Astro.url.pathname.replace(/\/$/, '');
+
+/**
+ * 指南文章（/guides/*）按标题与描述判定偏业主还是偏行业，
+ * 让文章页内联卡的文案与主推 SKU 对得上内容。
+ */
+const guideMatch = /\/guides\//.test(Astro.url.pathname)
+  ? matchByGuide(title.replace(/\s*\|\s*MBORMC\s*$/, ''), description)
+  : null;
 const fullTitle = title.includes('MBORMC') ? title : `${title} | MBORMC`;
 
 // Organization 全站通用
@@ -93,7 +102,7 @@ const schemas = schema ? (Array.isArray(schema) ? [orgSchema, ...schema] : [orgS
   <Header />
   <main>
     <slot />
-    {!skipAutoPromo && <AutoToolkitPromo />}
+    {!skipAutoPromo && <AutoToolkitPromo guideMatch={guideMatch} />}
   </main>
   <Footer />
   <FloatingContact />

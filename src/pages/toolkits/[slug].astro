@@ -4,7 +4,7 @@ import { TOOLKITS, getToolkit } from '../../data/toolkits';
 import { SITE } from '../../data/site';
 
 /** 反向互联：jpn.cc 宠物防护纱窗站的场景导购页（带 UTM） */
-const LEAD_SITE = 'https://www.jpn.cc/toolkits?utm_source=mbormc.com&utm_medium=toolkit&utm_campaign=detail';
+const LEAD_SITE = 'https://www.jpn.cc/toolkits';
 
 export function getStaticPaths() {
   return TOOLKITS.map((t) => ({ params: { slug: t.slug }, props: { kit: t } }));

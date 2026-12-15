@@ -13,8 +13,18 @@
  */
 interface Props {
   variant?: 'banner' | 'slim' | 'inline';
+  /** 主推 SKU 的 slug —— 用于在版块中置顶并高亮该卡片 */
+  primary?: string;
+  /** 场景化文案：覆盖 banner 的默认标题与描述 */
+  heading?: string;
+  emphasis?: string;
+  desc?: string;
+  /** 主推卡片上的角标文字 */
+  badge?: string;
+  /** 主推 CTA 指向的路径，默认 /toolkits */
+  primaryHref?: string;
 }
-const { variant = 'banner' } = Astro.props;
+const { variant = 'banner', primary, heading, emphasis, desc, badge, primaryHref } = Astro.props;
 
 // 6张封面图（与 /toolkits 详情页共用同一批 WebP）
 const covers = [
@@ -26,6 +36,18 @@ const covers = [
   { slug: 'complete-archive', code: '06' },
 ];
 const coverSrc = (slug: string) => `/images/toolkits/${slug}.webp`;
+
+// 主推卡片置顶，其余保持数据源原序
+const primaryKit = primary ? covers.find((c) => c.slug === primary) : undefined;
+
+/** 标题整体构造：JSX 会吞掉表达式相邻的空白，这里用模板字符串保证空格正确 */
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const titleHtml = heading
+  ? `${esc(heading)}${emphasis ? ` <em>${esc(emphasis)}</em>` : ''}`
+  : '';
+const orderedCovers = primaryKit
+  ? [primaryKit, ...covers.filter((c) => c.slug !== primary.slug)]
+  : covers;
 ---
 
 {variant === 'banner' && (
@@ -33,17 +55,28 @@ const coverSrc = (slug: string) => `/images/toolkits/${slug}.webp`;
     <div class="wrap tkp-banner-inner">
       <div class="tkp-banner-copy">
         <span class="tkp-eyebrow">For the trade &amp; beyond</span>
-        <h2>Run the business <em>behind the screen.</em></h2>
-        <p>The field-tested forms our Foshan factory uses every day — now available as ready-to-fill PDFs. From the front desk to the factory floor to the export desk, and a simple DIY kit for homeowners.</p>
+        {heading ? (
+          <h2 set:html={titleHtml} />
+        ) : (
+          <h2>Run the business <em>behind the screen.</em></h2>
+        )}
+        <p>{desc || 'The field-tested forms our Foshan factory uses every day — now available as ready-to-fill PDFs. From the front desk to the factory floor to the export desk, and a simple DIY kit for homeowners.'}</p>
         <div class="tkp-banner-actions">
-          <a href="/toolkits" class="tkp-btn-gold">Explore all 6 toolkits <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+          <a href={primaryHref || '/toolkits'} class="tkp-btn-gold">Explore all 6 toolkits <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
           <a href="/toolkits/complete-archive" class="tkp-btn-ghost">See the Complete Archive <i class="fas fa-layer-group" aria-hidden="true"></i></a>
         </div>
         <span class="tkp-note">60 documents · A4 + US Letter · instant download · lifetime updates</span>
       </div>
-      <div class="tkp-banner-covers" aria-hidden="true">
-        {covers.map((c) => (
-          <a href={`/toolkits/${c.slug}`} class="tkp-cover"><img src={coverSrc(c.slug)} alt="" loading="lazy" /></a>
+      <div class="tkp-banner-covers">
+        {orderedCovers.map((c) => (
+          <a
+            href={`/toolkits/${c.slug}`}
+            class:list={['tkp-cover', c.slug === primary && 'tkp-cover-primary']}
+            aria-label={c.slug === primary ? `Recommended toolkit ${c.code}` : undefined}
+          >
+            <img src={coverSrc(c.slug)} alt="" loading="lazy" />
+            {c.slug === primary && badge && <span class="tkp-cover-badge">{badge}</span>}
+          </a>
         ))}
       </div>
     </div>
@@ -65,13 +98,17 @@ const coverSrc = (slug: string) => `/images/toolkits/${slug}.webp`;
 
 {variant === 'inline' && (
   <aside class="tkp-inline" aria-label="Recommended toolkit">
-    <div class="tkp-inline-cover"><img src={coverSrc('homeowner-diy-kit')} alt="Homeowner Window &amp; Screen DIY Planning Kit cover" loading="lazy" /></div>
+    <div class="tkp-inline-cover"><img src={coverSrc(primary || 'homeowner-diy-kit')} alt="" loading="lazy" /></div>
     <div class="tkp-inline-body">
       <span class="tkp-eyebrow">Put it to work</span>
-      <h3>Taking on a window or screen job yourself?</h3>
-      <p>Our Homeowner Planning Kit has the twelve worksheets to get a house project right — inventory, measurement, material selection, quote comparison, budget, contract review, delivery and installation acceptance, and the warranty log. If you are in the trade, the full 60-document library is one click away.</p>
+      {heading ? (
+        <h3 set:html={titleHtml} />
+      ) : (
+        <h3>Taking on a window or screen job yourself?</h3>
+      )}
+      <p>{desc || 'Our Homeowner Planning Kit has the twelve worksheets to get a house project right — inventory, measurement, material selection, quote comparison, budget, contract review, delivery and installation acceptance, and the warranty log. If you are in the trade, the full 60-document library is one click away.'}</p>
       <div class="tkp-inline-actions">
-        <a href="/toolkits/homeowner-diy-kit" class="tkp-btn-gold">Homeowner Planning Kit $27 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        <a href={primaryHref || `/toolkits/${primary || 'homeowner-diy-kit'}`} class="tkp-btn-gold">See the recommended toolkit <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         <a href="/toolkits" class="tkp-inline-link">See all toolkits →</a>
       </div>
     </div>
@@ -97,6 +134,12 @@ const coverSrc = (slug: string) => `/images/toolkits/${slug}.webp`;
   .tkp-cover{display:block;border-radius:8px;overflow:hidden;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transition:transform .3s;}
   .tkp-cover:hover{transform:translateY(-5px);}
   .tkp-cover img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;}
+  .tkp-cover-primary{position:relative;outline:2px solid var(--gold);outline-offset:2px;}
+  .tkp-cover-badge{
+    position:absolute;left:0;top:0;background:var(--gold);color:#0B1F33;
+    font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    padding:5px 9px;border-bottom-right-radius:6px;
+  }
 
   /* ===== slim: 产品详情页（B端）===== */
   .tkp-slim{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
@@ -114,6 +157,7 @@ const coverSrc = (slug: string) => `/images/toolkits/${slug}.webp`;
   .tkp-inline-cover img{display:block;width:100%;border-radius:8px;box-shadow:0 10px 24px -8px rgba(11,31,51,.3);}
   .tkp-inline-body{flex:1 1 320px;}
   .tkp-inline-body h3{font-family:var(--font-display);font-size:clamp(21px,2.4vw,28px);color:var(--navy);margin:8px 0 10px;}
+  .tkp-inline-body h3 em{font-style:italic;color:var(--gold);}
   .tkp-inline-body p{color:var(--muted);font-size:14px;line-height:1.7;}
   .tkp-inline-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:16px;}
   .tkp-inline-actions .tkp-btn-gold{font-size:13px;padding:11px 18px;}

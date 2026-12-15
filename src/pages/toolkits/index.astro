@@ -3,6 +3,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { TOOLKITS, COMPARISON } from '../../data/toolkits';
 import { SITE } from '../../data/site';
 
+/**
+ * 反向互联：jpn.cc 是 MBORMC 旗下的宠物防护纱窗站，那里的访客更偏业主场景。
+ * 主站是完整目录页，jpn.cc 是场景导购页，互相指向，分工而非重复。
+ */
+const LEAD_SITE = 'https://www.jpn.cc/toolkits?utm_source=mbormc.com&utm_medium=toolkit&utm_campaign=catalog';
+
 const webPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -124,6 +130,21 @@ const cell = (v: boolean) => v ? '<i class="fas fa-check yes"></i>' : '<i class=
       <h2>Pick the toolkit<br /><em>that fits today.</em></h2>
       <p>Instant download after checkout. Secure payment via Payhip — we handle global VAT/GST and delivery.</p>
       <a href="#catalog" class="btn btn-gold" style="margin-top:28px;">Browse all toolkits <i class="fas fa-arrow-up"></i></a>
+    </div>
+  </section>
+
+  <!-- 跨站互联：jpn.cc 是宠物防护纱窗站，那里有场景导购与业主向选型 -->
+  <section class="section">
+    <div class="wrap tk-xlink">
+      <div>
+        <span class="eyebrow">Pet-proof screens</span>
+        <h2 class="section-title" style="font-size:clamp(22px,2.6vw,30px);margin:12px 0 14px;">Not sure which pack? Start from your situation.</h2>
+        <p style="color:var(--muted);font-size:15px;max-width:600px;margin-bottom:22px;">
+          On the MBORMC pet-proof screen site we walk through the same toolkits by situation — a cat household, a
+          renter, a dealer, a factory — and point at the one pack that fits. This page stays the full catalogue.
+        </p>
+        <a href={LEAD_SITE} target="_blank" rel="noopener" class="btn btn-outline">Pick by situation <i class="fas fa-arrow-right"></i></a>
+      </div>
     </div>
   </section>
 </BaseLayout>

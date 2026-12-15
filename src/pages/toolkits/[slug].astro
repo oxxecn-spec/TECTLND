@@ -3,6 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { TOOLKITS, getToolkit } from '../../data/toolkits';
 import { SITE } from '../../data/site';
 
+/** 反向互联：jpn.cc 宠物防护纱窗站的场景导购页（带 UTM） */
+const LEAD_SITE = 'https://www.jpn.cc/toolkits?utm_source=mbormc.com&utm_medium=toolkit&utm_campaign=detail';
+
 export function getStaticPaths() {
   return TOOLKITS.map((t) => ({ params: { slug: t.slug }, props: { kit: t } }));
 }
@@ -293,6 +296,19 @@ export function getStaticPaths() {
       <a href={kit.buyUrl} target="_blank" rel="noopener" class="btn btn-gold" style="margin-top:28px;">Buy {kit.name} — {kit.priceLabel} <i class="fas fa-shopping-cart"></i></a>
     </div>
   </section>
+
+  <!-- 跨站互联：jpn.cc 场景导购 -->
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="tk-xlink-box">
+        <div>
+          <h4>Choosing by situation instead of by document</h4>
+          <p>On the MBORMC pet-proof screen site, the same six toolkits are laid out by who you are — a cat household, a renter, a dealer, a factory — with a direct recommendation.</p>
+        </div>
+        <a href={LEAD_SITE} target="_blank" rel="noopener" class="btn btn-outline" style="white-space:nowrap;">Pick by situation <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <script>
@@ -389,6 +405,9 @@ export function getStaticPaths() {
   .tk-notlist{margin-top:28px;display:flex;flex-direction:column;gap:14px;}
   .tk-notlist li{padding-left:28px;position:relative;color:var(--muted);font-size:14.5px;line-height:1.6;}
   .tk-notlist i{position:absolute;left:0;top:4px;color:var(--line-2);}
+  .tk-xlink-box{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:26px 30px;border:1px solid var(--line);border-radius:14px;background:#fff;}
+  .tk-xlink-box h4{font-family:var(--font-body);font-size:16px;color:var(--navy);margin-bottom:6px;}
+  .tk-xlink-box p{font-size:13.5px;color:var(--muted);max-width:560px;line-height:1.65;}
   .tk-upsell{margin-top:36px;padding:26px;border:1px solid var(--line);background:#fff;}
   .tk-upsell h4{font-family:var(--font-body);font-size:15px;color:var(--navy);letter-spacing:.02em;}
   .tk-upsell p{font-size:13.5px;color:var(--muted);margin:8px 0 18px;}

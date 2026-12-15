@@ -88,6 +88,9 @@ const PAYHIP_KEYS: Record<string, string> = {
 };
 const PAYHIP_STORE = 'https://payhip.com'; // 留空 key 时的兜底商店首页
 
+/** 本站在 Payhip 结账链接上带的追踪参数，用于分辨导流来源与转化归因 */
+const TRACK = 'utm_source=mbormc.com&utm_medium=toolkit';
+
 function payhipCheckout(sku: string): string {
   const raw = (PAYHIP_KEYS[sku] || '').trim();
   if (!raw) return PAYHIP_STORE;
@@ -99,7 +102,8 @@ function payhipCheckout(sku: string): string {
     return key ? `${PAYHIP_STORE}/buy?link=${key}` : raw;
   }
   // 纯 key
-  return `${PAYHIP_STORE}/buy?link=${raw}`;
+  // 带 campaign 便于在 Payhip 后台看清是哪个 SKU 从本站带来的成交
+  return `${PAYHIP_STORE}/buy?link=${raw}&${TRACK}&utm_campaign=sku${sku}`;
 }
 
 export const TOOLKITS: Toolkit[] = [

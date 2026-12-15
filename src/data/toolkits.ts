@@ -81,7 +81,7 @@ export interface Toolkit {
 const PAYHIP_KEYS: Record<string, string> = {
   '01': 'ASu9w', // SKU 01 Local Window & Screen Shop Operation Kit · $97
   '02': 'K1qh2', // SKU 02 Small-Medium Factory Production & QC Toolkit · $167
-  '03': '', // SKU 03 Large-Scale Window Factory Full-Process Suite · $247
+  '03': 'rYKV0', // SKU 03 Large-Scale Window Factory Full-Process Management Suite · $247
   '04': '', // SKU 04 Global Window & Screen Industry Master Bundle · $347
   '05': '', // SKU 05 Homeowner Window & Screen DIY Planning Kit · $27
   '06': '', // SKU 06 Complete Archive · $497

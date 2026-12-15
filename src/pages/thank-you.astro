@@ -1,0 +1,130 @@
+---
+/**
+ * /thank-you — Payhip 付款成功后的交付引导页（纯展示层）
+ *
+ * 【架构边界】本页不记订单、不验支付、不生成下载链接、不碰后台。
+ *   收款 + 交付 + 订单数据全部在 Payhip：客户付款后 Payhip 自动发邮件
+ *   （内含专属下载链接），本页只负责告诉客户"去邮箱取文件"并给出售后指引。
+ *   mbormc.com 只做展示。
+ *
+ * 【用法】在 Payhip → Settings → Checkout / 产品的 "After payment, redirect
+ *   to custom URL" 填入：https://www.mbormc.com/thank-you
+ *
+ * 【下线】删除本文件即可，不留残余。
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolkitPromo from '../components/ToolkitPromo.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Thank you — Your download is on its way"
+  description="Your MBORMC toolkit purchase is complete. Find your download link in your inbox, check spam if needed, and keep your ZIP in a safe place."
+  canonical={`${SITE.domain}/thank-you`}
+  robots="noindex, nofollow"
+  schema={[]}
+  skipAutoPromo
+>
+  <!-- SUCCESS HERO -->
+  <section class="ty-hero">
+    <div class="wrap ty-hero-inner">
+      <div class="ty-check"><i class="fas fa-check" aria-hidden="true"></i></div>
+      <span class="ty-eyebrow">Order complete</span>
+      <h1>Thank you for your <em>purchase.</em></h1>
+      <p class="ty-lead">Your download link has been sent to your email address. Check your inbox — and your spam or promotions folder if it isn't there yet.</p>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head center"><span class="eyebrow center">What happens next</span><h2 class="section-title">Three steps to <em>your files.</em></h2></div>
+      <div class="ty-steps">
+        <div class="ty-step">
+          <span class="ty-num">01</span>
+          <div class="ty-ico"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+          <h3>Check your inbox</h3>
+          <p>Your personal download link arrived by email right after payment. Not there? Check spam, promotions, or the "Updates" tab.</p>
+        </div>
+        <div class="ty-step">
+          <span class="ty-num">02</span>
+          <div class="ty-ico"><i class="fas fa-download" aria-hidden="true"></i></div>
+          <h3>Download your ZIP</h3>
+          <p>Open the link and save the ZIP file. It contains every form in both A4 and US Letter, as fillable and print-ready PDFs.</p>
+        </div>
+        <div class="ty-step">
+          <span class="ty-num">03</span>
+          <div class="ty-ico"><i class="fas fa-folder-open" aria-hidden="true"></i></div>
+          <h3>Keep it safe</h3>
+          <p>Unzip and save the folder somewhere secure. Your download link has a limited number of uses, so keep your copy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOOD TO KNOW -->
+  <section class="section mist">
+    <div class="wrap">
+      <div class="section-head center"><span class="eyebrow center">Good to know</span><h2 class="section-title">A few <em>quick notes.</em></h2></div>
+      <div class="ty-notes">
+        <div><i class="fas fa-check-circle" aria-hidden="true"></i><span><strong>Digital download only.</strong> No physical goods are shipped — your files are ready immediately.</span></div>
+        <div><i class="fas fa-check-circle" aria-hidden="true"></i><span><strong>For your own use.</strong> The license covers your business or personal use; resale and redistribution of the source files are not included.</span></div>
+        <div><i class="fas fa-check-circle" aria-hidden="true"></i><span><strong>Limited downloads.</strong> Your link works a limited number of times. Save your ZIP locally to avoid needing a fresh link.</span></div>
+        <div><i class="fas fa-check-circle" aria-hidden="true"></i><span><strong>Lifetime updates.</strong> Re-download any time from your Payhip account if we release an updated version.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + SUPPORT -->
+  <section class="section">
+    <div class="wrap ty-faq-wrap">
+      <div>
+        <span class="eyebrow">Need help?</span>
+        <h2 class="section-title">Download <em>questions.</em></h2>
+        <div class="ty-faq">
+          <div class="ty-faq-item"><h3>No email yet?</h3><p>Check your spam, promotions and "Updates" folders. Delivery is instant, so it is usually there within a minute.</p></div>
+          <div class="ty-faq-item"><h3>Link expired or used up?</h3><p>Reply to your receipt email with your order ID and we will send a fresh download link.</p></div>
+          <div class="ty-faq-item"><h3>File won't open?</h3><p>Make sure you extracted the ZIP first, then open the PDFs in a current PDF reader. Still stuck? Contact us with your order ID.</p></div>
+        </div>
+      </div>
+      <aside class="ty-support">
+        <div class="ty-ico"><i class="fas fa-headset" aria-hidden="true"></i></div>
+        <h3>Still need a hand?</h3>
+        <p>Message us on WhatsApp with your order ID and we'll sort out your download quickly.</p>
+        <a href="https://wa.me/8613536600067" target="_blank" rel="noopener" class="btn btn-wa"><i class="fab fa-whatsapp"></i> Contact support</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- MORE TOOLKITS (display only) -->
+  <ToolkitPromo variant="banner" />
+</BaseLayout>
+
+<style>
+  .ty-hero{background:linear-gradient(135deg,#0B1F33,#163455);color:#fff;padding:clamp(64px,8vw,104px) 0;text-align:center;}
+  .ty-hero-inner{max-width:720px;margin:0 auto;}
+  .ty-check{width:74px;height:74px;border-radius:50%;background:var(--gold);color:#0B1F33;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 24px;}
+  .ty-eyebrow{display:inline-block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;}
+  .ty-hero h1{font-family:var(--font-display);font-size:clamp(38px,5vw,64px);line-height:1.08;margin:14px 0 20px;color:#fff;}
+  .ty-hero h1 em{font-style:italic;color:var(--gold);}
+  .ty-lead{color:#c9d4e0;font-size:clamp(15px,1.4vw,18px);line-height:1.8;}
+  .ty-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .ty-step{position:relative;background:#fff;border:1px solid var(--line);padding:clamp(26px,3vw,38px);}
+  .ty-num{position:absolute;top:20px;right:24px;font-family:var(--font-display);font-style:italic;font-size:40px;color:var(--gold);opacity:.5;}
+  .ty-ico{width:50px;height:50px;border-radius:50%;background:var(--mist);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:18px;}
+  .ty-step h3{font-size:21px;color:var(--navy);margin-bottom:10px;}
+  .ty-step p{color:var(--muted);font-size:14.5px;line-height:1.8;}
+  .ty-notes{display:grid;grid-template-columns:1fr 1fr;gap:8px 40px;}
+  .ty-notes>div{display:flex;gap:14px;padding:14px 0;color:var(--muted);font-size:14.5px;line-height:1.75;border-bottom:1px solid var(--line);}
+  .ty-notes i{color:var(--gold);font-size:18px;flex:0 0 auto;margin-top:2px;}
+  .ty-notes strong{color:var(--navy);}
+  .ty-faq-wrap{display:grid;grid-template-columns:1.5fr .9fr;gap:clamp(32px,5vw,72px);align-items:start;}
+  .ty-faq-item{border-bottom:1px solid var(--line);padding:18px 0;}
+  .ty-faq-item h3{font-family:var(--font-body);font-size:17px;color:var(--navy);margin-bottom:8px;}
+  .ty-faq-item p{color:var(--muted);font-size:14.5px;line-height:1.8;}
+  .ty-support{background:var(--mist);border:1px solid var(--line);border-top:4px solid var(--gold);padding:clamp(26px,3vw,36px);text-align:center;}
+  .ty-support .ty-ico{width:56px;height:56px;background:var(--navy);color:var(--gold);margin:0 auto 16px;font-size:24px;}
+  .ty-support h3{font-size:22px;color:var(--navy);margin-bottom:10px;}
+  .ty-support p{color:var(--muted);font-size:14.5px;line-height:1.75;margin-bottom:22px;}
+  @media(max-width:900px){.ty-steps{grid-template-columns:1fr;}.ty-notes{grid-template-columns:1fr;}.ty-faq-wrap{grid-template-columns:1fr;}}
+</style>

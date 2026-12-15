@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import countries from '../data/countries.json';
 import countryArticles from '../data/country-articles.json';
 import longtail from '../data/longtail.json';
+import { TOOLKITS } from '../data/toolkits';
 
 const BASE = 'https://www.mbormc.com';
 
@@ -26,6 +27,7 @@ export const GET: APIRoute = async () => {
     ['/how-it-works', '0.8', 'monthly'],
     ['/articles', '0.7', 'weekly'],
     ['/guides', '0.7', 'weekly'],
+    ['/toolkits', '0.9', 'weekly'],
     ['/about', '0.7', 'monthly'],
     ['/faq', '0.7', 'monthly'],
     ['/contact', '0.7', 'monthly'],
@@ -39,6 +41,10 @@ export const GET: APIRoute = async () => {
 
   for (const [path, pr, cf] of statics) {
     entries.push(`  <url>\n    <loc>${BASE}${path}</loc>\n    <changefreq>${cf}</changefreq>\n    <priority>${pr}</priority>\n  </url>`);
+  }
+  // 数字工具包：列表页 + 6 个详情页（从 TOOLKITS 导出，slug 单一来源）
+  for (const k of TOOLKITS) {
+    entries.push(`  <url>\n    <loc>${BASE}/toolkits/${k.slug}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n  </url>`);
   }
   for (const p of products) {
     entries.push(`  <url>\n    <loc>${BASE}/products/${p.data.code.toLowerCase()}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`);

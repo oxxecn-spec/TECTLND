@@ -60,9 +60,10 @@ export const FOOTER_COLS = [
     title: 'Toolkits',
     links: [
       { label: 'All Toolkits', href: '/toolkits' },
-      { label: 'Shop Operation Kit', href: '/toolkits/shop-operation-kit' },
-      { label: 'Factory QC Toolkit', href: '/toolkits/factory-qc-kit' },
-      { label: 'Master Bundle', href: '/toolkits/master-bundle' },
+      { label: 'Dealer & Installer Suite', href: '/toolkits/shop-operation-kit' },
+      { label: 'Universal ISO QC Toolkit', href: '/toolkits/factory-qc-kit' },
+      { label: 'Window Factory Full-Process', href: '/toolkits/large-scale-factory-suite' },
+      { label: 'Export Growth Suite', href: '/toolkits/master-bundle' },
       { label: 'Homeowner DIY Kit', href: '/toolkits/homeowner-diy-kit' },
     ],
   },

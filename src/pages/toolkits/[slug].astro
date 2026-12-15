@@ -121,7 +121,7 @@ const webPageSchema = {
     <div class="wrap">
       <div class="section-head center">
         <span class="eyebrow center">Reference Guides</span>
-        <h2 class="section-title">Five handbooks. <em>Read, then do.</em></h2>
+        <h2 class="section-title">Strategy guides. <em>Read, then do.</em></h2>
         <p class="section-sub" style="margin:0 auto;">Reading-type strategy documents (not fillable forms) — the know-how behind the paperwork.</p>
       </div>
       <div class="tk-guide-list">
@@ -183,7 +183,7 @@ const webPageSchema = {
       </div>
       {kit.excludedDocs && (
         <div class="tk-excluded">
-          <h4><i class="fas fa-info-circle"></i> Not included in SKU 03 — available in SKU 04 Master Bundle</h4>
+          <h4><i class="fas fa-info-circle"></i> Not included in this toolkit — available in a higher tier</h4>
           <ul>{kit.excludedDocs.map((d) => <li><i class="fas fa-minus-circle"></i> {d}</li>)}</ul>
         </div>
       )}
@@ -214,7 +214,7 @@ const webPageSchema = {
         )}
         <div class="tk-upsell">
           <h4>Need more?</h4>
-          <p>All tiers include the previous ones. Move up any time.</p>
+          <p>{kit.upsell || 'Explore the other toolkits to find the right fit.'}</p>
           <a href="/toolkits" class="btn btn-outline">Compare all toolkits <i class="fas fa-arrow-right"></i></a>
         </div>
       </div>

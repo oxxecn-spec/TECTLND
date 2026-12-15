@@ -46,7 +46,7 @@ const titleHtml = heading
   ? `${esc(heading)}${emphasis ? ` <em>${esc(emphasis)}</em>` : ''}`
   : '';
 const orderedCovers = primaryKit
-  ? [primaryKit, ...covers.filter((c) => c.slug !== primary.slug)]
+  ? [primaryKit, ...covers.filter((c) => c.slug !== primaryKit.slug)]
   : covers;
 ---
 

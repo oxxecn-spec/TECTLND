@@ -9,7 +9,7 @@ const webPageSchema = {
   '@type': 'WebPage',
   url: SITE.domain + '/toolkits',
   name: 'MBORMC Business Toolkits — Window & Screen Form Packs',
-  description: 'Downloadable business form toolkits for dealers, factories and export sales teams. 60+ ready-to-use fillable PDF forms across 5 packages.',
+  description: 'Downloadable business form toolkits for dealers, factories and export sales teams. 60+ ready-to-use fillable PDF forms across 6 packages (including the complete archive).',
 };
 const cell = (v: boolean) => v ? '<i class="fas fa-check yes"></i>' : '<i class="fas fa-minus no"></i>';
 ---
@@ -39,8 +39,8 @@ const cell = (v: boolean) => v ? '<i class="fas fa-check yes"></i>' : '<i class=
     <div class="wrap">
       <div class="section-head center">
         <span class="eyebrow center">The Collection</span>
-        <h2 class="section-title">Five toolkits. <em>One for every stage.</em></h2>
-        <p class="section-sub" style="margin:0 auto;">A universal ISO QC core that grows into a full window factory and export suite — plus dedicated kits for dealers and homeowners.</p>
+        <h2 class="section-title">Six toolkits. <em>One for every stage.</em></h2>
+        <p class="section-sub" style="margin:0 auto;">A universal ISO QC core that grows into a full window factory and export suite — plus dedicated kits for dealers and homeowners, and one complete archive that bundles them all.</p>
       </div>
 
       <div class="tk-grid">
@@ -80,6 +80,7 @@ const cell = (v: boolean) => v ? '<i class="fas fa-check yes"></i>' : '<i class=
               <th>SKU 03<br><small>$247</small></th>
               <th>SKU 04<br><small>$327</small></th>
               <th>SKU 05<br><small>$27</small></th>
+              <th style="background:#faf6ea">SKU 06<br><small>$497</small></th>
             </tr>
           </thead>
           <tbody>
@@ -91,12 +92,13 @@ const cell = (v: boolean) => v ? '<i class="fas fa-check yes"></i>' : '<i class=
                 <td set:html={cell(row.s3)} />
                 <td set:html={cell(row.s4)} />
                 <td set:html={cell(row.s5)} />
+                <td style="background:#faf6ea" set:html={cell(row.s6)} />
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p class="tk-note">SKU 02 ⊂ 03 ⊂ 04 — one upgrade path, each tier fully includes the one below. SKU 01 (dealers/installers) and SKU 05 (homeowners) are standalone kits.</p>
+      <p class="tk-note">SKU 02 ⊂ 03 ⊂ 04 — one upgrade path, each tier fully includes the one below. SKU 01 (dealers/installers) and SKU 05 (homeowners) are standalone kits. SKU 06 is the complete archive — all five bundled and de-duplicated for $497 (save 42%).</p>
     </div>
   </section>
 
@@ -147,7 +149,7 @@ const cell = (v: boolean) => v ? '<i class="fas fa-check yes"></i>' : '<i class=
   .tk-more i{color:var(--gold);margin-left:5px;}
   .tk-badge{position:absolute;top:14px;right:14px;background:var(--navy);color:var(--gold);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;}
   .tk-table-wrap{overflow-x:auto;border:1px solid var(--line);background:#fff;}
-  .tk-table{width:100%;border-collapse:collapse;min-width:680px;}
+  .tk-table{width:100%;border-collapse:collapse;min-width:800px;}
   .tk-table th,.tk-table td{padding:18px 14px;text-align:center;border-bottom:1px solid var(--line);font-size:14px;}
   .tk-table th{background:var(--navy);color:#fff;font-size:13px;line-height:1.4;}
   .tk-table th small{color:var(--gold);font-weight:600;}

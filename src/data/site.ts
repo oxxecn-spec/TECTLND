@@ -60,6 +60,7 @@ export const FOOTER_COLS = [
     title: 'Toolkits',
     links: [
       { label: 'All Toolkits', href: '/toolkits' },
+      { label: 'Complete Archive — all 5', href: '/toolkits/complete-archive' },
       { label: 'Dealer & Installer Suite', href: '/toolkits/shop-operation-kit' },
       { label: 'Universal ISO QC Toolkit', href: '/toolkits/factory-qc-kit' },
       { label: 'Window Factory Full-Process', href: '/toolkits/large-scale-factory-suite' },

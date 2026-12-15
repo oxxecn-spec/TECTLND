@@ -11,6 +11,7 @@
  *   SKU03 Large-Scale Window Factory Full-Process ... $247 (inherits SKU02 + W01-W08 + E01-E09 = 41)
  *   SKU04 Window Export Business Growth Suite ....... $327 (inherits SKU03 + 10 biz/marketing templates)
  *   SKU05 Homeowner DIY Window & Screen Kit ......... $27  (6 forms)
+ *   SKU06 Complete Archive (all 5 bundled) .......... $497 (de-duplicated, save $368 / 42%)
  *
  * 【Payhip 链接】buyUrl 为 Payhip 托管结账地址（MoR 代收 VAT/GST + 自动交付 ZIP）。
  * 上线前请将每个 SKU 的 buyUrl 替换为真实的 Payhip 商品链接。
@@ -483,20 +484,90 @@ export const TOOLKITS: Toolkit[] = [
     buyUrl: `${PAYHIP}?sku=05`,
     upsell: 'Buying for a business? See SKU 01–04 for dealer, factory and export toolkits.',
   },
+  {
+    slug: 'complete-archive',
+    code: 'SKU 06',
+    name: 'Complete Archive — All 5 Toolkits',
+    shortName: '全家桶合集',
+    coverLabel: 'Complete Archive',
+    price: 497,
+    priceLabel: '$497',
+    tagline: 'Every toolkit in one bundle — shop operations, factory QC, full-process export, sales growth and homeowner DIY. Save 42%.',
+    badge: 'Best value',
+    audience: 'Full-service dealers, factory + trade businesses, export companies, teams standardizing every stage',
+    formCount: '5 kits · 65 documents',
+    hero: '/images/toolkits/kit.svg',
+    accent: '#b8860b',
+    intro: 'All five MBORMC toolkits collected into one complete archive — from the shop front desk, through the factory floor, to the export desk and the homeowner. Buy once and own the whole system. Nested kits are de-duplicated (SKU 02 is inside 03, both inside 04), so every file appears once.',
+    problem: [
+      'Your business touches every stage — front desk, factory, export and after-sales — but the records are scattered across different tools.',
+      'Buying kits one by one means paying full price for each, and discovering later that you needed the others too.',
+      'Nested kits overlap, so a naive bundle ships duplicate files and looks unprofessional.',
+    ],
+    features: [
+      'All five toolkits in a single download',
+      'Save $368 — 42% off the $865 separate price',
+      'De-duplicated — nested files appear only once',
+      'Lifetime updates across every toolkit',
+      'Covers shop, factory, export, sales and homeowner',
+    ],
+    included: [
+      'SKU 01 Shop Operations Kit (8 core forms)',
+      'SKU 02 Universal Factory ISO QC Toolkit (23 forms + license)',
+      'SKU 03 Large-Scale Window Factory Suite (41 documents, incl. 02)',
+      'SKU 04 Window Export Business Growth Suite (41 docs + 10 templates, incl. 02 & 03)',
+      'SKU 05 Homeowner DIY Kit (6 forms)',
+    ],
+    notIncluded: [
+      'No physical products — this is a digital download only',
+    ],
+    formDetails: [
+      { code: '01', name: 'Shop Operations Kit', desc: 'The daily forms a window & screen shop runs on: inquiry, survey, measurement, quote, order, install, acceptance, warranty, after-sales, plus 4 homeowner sheets.' },
+      { code: '02', name: 'Universal Factory ISO QC Toolkit', desc: 'A complete ISO quality closed loop for any workshop — IQC, FAI, IPQC, FQC, NCR, 8D, CAPA, supplier audit and calibration.' },
+      { code: '03', name: 'Large-Scale Window Factory Suite', desc: 'Everything in SKU 02 plus window technical sheets and full export documents — PSI, packing, certificate of origin, container loading and tracking.' },
+      { code: '04', name: 'Window Export Business Growth Suite', desc: 'Everything in SKU 03 plus the sales layer — inquiry SOP, CRM log, negotiation records, ad tracking and a performance dashboard.' },
+      { code: '05', name: 'Homeowner DIY Kit', desc: 'Friendly guides for end homeowners — measuring, installation, no-drill steps, pet-screen care and troubleshooting.' },
+    ],
+    outcome: [
+      'One archive covers every stage — front desk, factory, export, sales and customer.',
+      'Save $368 versus buying all five kits separately.',
+      'Room to grow: start with one stage and already own the rest.',
+    ],
+    whoFor: [
+      'Full-service window & screen dealers',
+      'Factory-plus-trade and export businesses',
+      'Teams standardizing the whole workflow at once',
+    ],
+    useCases: [
+      'Standardize the entire business on one document set',
+      'Get every kit now and grow into them over time',
+      'Avoid duplicate files from overlapping kits',
+    ],
+    faqs: [
+      { q: 'Is this really all five toolkits?', a: 'Yes. You get SKU 01 through SKU 05 in full. Where kits overlap (02 is inside 03, both inside 04), files are included once — nothing is duplicated.' },
+      { q: 'How is this different from SKU 04 alone?', a: 'SKU 04 covers factory, export and sales. The archive additionally includes the shop operations kit (01) and the homeowner DIY kit (05) — the front desk and the end customer too.' },
+      { q: 'How much do I save?', a: 'Bought separately the five kits cost $865. The archive is $497 — you save $368, or 42%.' },
+      { q: 'Do I get future updates?', a: 'Yes. Lifetime access to updates across all five toolkits. Re-download any time from your Payhip account.' },
+      { q: 'What do I receive after purchase?', a: 'A de-duplicated set of every document as a Fillable PDF and a Print-Ready PDF, in A4 and US Letter.' },
+    ],
+    buyUrl: `${PAYHIP}?sku=06`,
+    upsell: 'Already own one kit? The archive still pays for itself — compare the $497 bundle price to what you already spent.',
+  },
 ];
 
 /**
  * 阶梯包含关系（用于总览页对比表与升级引导）
  * 新矩阵：SKU02 ⊂ SKU03 ⊂ SKU04 为一条升级阶梯；
- *         SKU01（经销商/安装）与 SKU05（业主 DIY）为两条独立产品线。
+ *         SKU01（经销商/安装）与 SKU05（业主 DIY）为两条独立产品线；
+ *         SKU06 全家桶包含全部五套（去重）。
  */
 export const COMPARISON = [
-  { feature: 'Dealer & installer forms (8)', s1: true,  s2: false, s3: false, s4: false, s5: false },
-  { feature: 'Universal ISO QC forms (23 + license)', s1: false, s2: true,  s3: true,  s4: true,  s5: false },
-  { feature: 'Window technical sheets (W01–W08)', s1: false, s2: false, s3: true,  s4: true,  s5: false },
-  { feature: 'Export documents (E01–E09)', s1: false, s2: false, s3: true,  s4: true,  s5: false },
-  { feature: 'Sales & marketing templates (10)', s1: false, s2: false, s3: false, s4: true,  s5: false },
-  { feature: 'Homeowner DIY kit (6)', s1: false, s2: false, s3: false, s4: false, s5: true  },
+  { feature: 'Dealer & installer forms (8)', s1: true,  s2: false, s3: false, s4: false, s5: false, s6: true },
+  { feature: 'Universal ISO QC forms (23 + license)', s1: false, s2: true,  s3: true,  s4: true,  s5: false, s6: true },
+  { feature: 'Window technical sheets (W01–W08)', s1: false, s2: false, s3: true,  s4: true,  s5: false, s6: true },
+  { feature: 'Export documents (E01–E09)', s1: false, s2: false, s3: true,  s4: true,  s5: false, s6: true },
+  { feature: 'Sales & marketing templates (10)', s1: false, s2: false, s3: false, s4: true,  s5: false, s6: true },
+  { feature: 'Homeowner DIY kit (6)', s1: false, s2: false, s3: false, s4: false, s5: true,  s6: true },
 ];
 
 export function getToolkit(slug: string) {

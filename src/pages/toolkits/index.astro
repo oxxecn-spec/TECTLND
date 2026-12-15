@@ -129,7 +129,9 @@ const cell = (v: boolean) => v ? '<i class="fas fa-check yes"></i>' : '<i class=
 </BaseLayout>
 
 <style>
-  .tk-hero{background:linear-gradient(180deg,#fff,var(--mist));padding:clamp(70px,9vw,120px) 0 clamp(60px,8vw,100px);text-align:center;border-bottom:1px solid var(--line);}
+  .tk-hero{background:linear-gradient(180deg,#fff,var(--mist));padding:clamp(44px,5vw,68px) 0 clamp(34px,4vw,52px);text-align:center;border-bottom:1px solid var(--line);}
+  /* 收紧 hero 与 The Collection 之间的叠加空隙（覆盖全局 .section 顶部 padding） */
+  #catalog{padding-top:clamp(40px,5vw,60px);}
   .tk-h1{font-size:clamp(46px,6.5vw,86px);color:var(--navy);margin:22px 0 26px;}
   .tk-h1 em{font-style:italic;color:var(--gold);}
   .tk-lede{max-width:760px;margin:0 auto;color:var(--muted);font-size:clamp(16px,1.5vw,19px);line-height:1.85;}
@@ -169,5 +171,16 @@ const cell = (v: boolean) => v ? '<i class="fas fa-check yes"></i>' : '<i class=
   .cta-band h2 em{font-style:italic;color:var(--gold);}
   .cta-band p{color:var(--muted);font-size:17px;}
   @media(max-width:980px){.tk-grid{grid-template-columns:repeat(2,1fr);}}
-  @media(max-width:680px){.tk-grid{grid-template-columns:1fr;}.why-grid{grid-template-columns:1fr;}}
+  @media(max-width:680px){
+    .tk-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    /* 手机端：进一步收紧顶部与两节之间空隙 */
+    .tk-hero{padding:30px 0 24px;}
+    .tk-h1{margin:16px 0 18px;}
+    .tk-hero-actions{margin-top:26px;gap:10px;}
+    .tk-hero-actions .btn{flex:1 1 100%;}
+    #catalog{padding-top:32px;}
+    .tk-card-cover{padding:12px;}
+    .tk-card-body{padding:18px;}
+  }
 </style>

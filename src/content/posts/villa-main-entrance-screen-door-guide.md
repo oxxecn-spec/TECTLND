@@ -18,13 +18,14 @@ updatedDate: ""
 heroImage: /images/uploads/34rr (2).png
 category: guide
 products:
-  - fd01
+
+- fd01
 keywords:
-  - screen door for villa entrance
-  - large opening insect screen door
-  - pet-proof screen door for main entrance
-  - folding mosquito screen door
-  - custom made to measure screen door
+- screen door for villa entrance
+- large opening insect screen door
+- pet-proof screen door for main entrance
+- folding mosquito screen door
+- custom made to measure screen door
 featured: false
 ---
 
@@ -212,4 +213,4 @@ MBORMC ships DDP to 150+ countries. The all-in quote includes freight and duty t
 
 **Need a screen door for your entrance?** Send four measurements and two photos to our team on WhatsApp. We will confirm the system and mesh for your opening and return an all-in DDP quote within 24 hours — no guesswork, no obligation.
 
-> （注：部分内容由豆包 AI 生成）
+>

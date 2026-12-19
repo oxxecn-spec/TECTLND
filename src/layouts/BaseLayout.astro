@@ -29,7 +29,7 @@ const {
   title,
   description,
   canonical,
-  ogImage = `${SITE.domain}/images/og-image.webp`,
+  ogImage = `${SITE.domain}/images/og-image.jpg`,
   ogType = 'website',
   schema,
   hreflang,
@@ -39,6 +39,16 @@ const {
 } = Astro.props;
 
 const canonicalUrl = canonical || SITE.domain + Astro.url.pathname.replace(/\/$/, '');
+
+/**
+ * 社交分享图（og:image / twitter:image）
+ * Facebook、WhatsApp、LinkedIn、X 均不支持 WebP，传 .webp 会导致预览图空白，
+ * 因此这里统一转成绝对地址，并把 .webp 换成同名 .jpg（public/images 下已放好同名 JPG）。
+ */
+const ogAbsolute = ogImage.startsWith('http') ? ogImage : SITE.domain + ogImage;
+const socialImage = ogAbsolute.replace(/\.webp(\?.*)?$/i, '.jpg');
+const ogExt = (socialImage.split('?')[0].match(/\.([a-z0-9]+)$/i)?.[1] || 'jpg').toLowerCase();
+const ogMime = ogExt === 'png' ? 'image/png' : ogExt === 'gif' ? 'image/gif' : 'image/jpeg';
 
 /**
  * 指南文章（/guides/*）按标题与描述判定偏业主还是偏行业，
@@ -83,11 +93,14 @@ const schemas = schema ? (Array.isArray(schema) ? [orgSchema, ...schema] : [orgS
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonicalUrl} />
-  <meta property="og:image" content={ogImage} />
+  <meta property="og:image" content={socialImage} />
+  <meta property="og:image:type" content={ogMime} />
+  <meta property="og:image:alt" content={fullTitle} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={fullTitle} />
   <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={ogImage} />
+  <meta name="twitter:image" content={socialImage} />
+  <meta name="twitter:image:alt" content={fullTitle} />
   <meta name="theme-color" content="#0B1F33" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />

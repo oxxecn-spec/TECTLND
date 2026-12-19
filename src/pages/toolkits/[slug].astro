@@ -23,6 +23,9 @@ export function getStaticPaths() {
   '@type': 'Product',
   name: kit.name,
   description: kit.tagline,
+  image: SITE.domain + '/images/og/tk-' + kit.slug + '.jpg',
+  sku: kit.code.replace(/\s+/g, ''),
+  brand: { '@type': 'Brand', name: 'MBORMC' },
   offers: {
     '@type': 'Offer',
     price: kit.price,
@@ -37,6 +40,7 @@ export function getStaticPaths() {
   title={`${kit.name} — ${kit.priceLabel} | MBORMC Toolkits`}
   description={kit.tagline}
   canonical={SITE.domain + '/toolkits/' + kit.slug}
+  ogImage={`${SITE.domain}/images/og/tk-${kit.slug}.jpg`}
   schema={webPageSchema}
 >
 

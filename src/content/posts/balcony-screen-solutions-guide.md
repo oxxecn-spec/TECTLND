@@ -191,4 +191,4 @@ MBORMC ships DDP to 150+ countries. The all-in quote includes freight and duty t
 
 **Need a screen for your balcony?** Send four measurements and two photos to our team on WhatsApp. We will confirm the system and mesh for your opening and return an all-in DDP quote within 24 hours — no guesswork, no obligation.
 
-> （注：部分内容由豆包 AI 生成）
+>

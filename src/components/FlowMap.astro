@@ -1,0 +1,237 @@
+---
+/**
+ * FlowMap — 43 张表单三泳道流程地图（原生 HTML，不用图片）
+ * variant: full（落地页）| compact（产品页）
+ */
+import data from '../data/form-matrix.json';
+
+interface Props {
+  variant?: 'full' | 'compact';
+}
+const { variant = 'full' } = Astro.props;
+
+const lanes = data.lanes;
+const hos = [
+  {
+    n: 1,
+    text: 'the customer signs <b>03-05</b>, the factory signs <b>03-27</b>. Nothing is cut before both.',
+  },
+  { n: 2, text: '<b>03-31</b> signed, then the container door opens.' },
+];
+---
+
+<div class:list={['fm', `fm--${variant}`]}>
+  {lanes.map((lane, li) => (
+    <>
+      {li > 0 && (
+        <div class="fm-ho">
+          <span class="fm-ho-n">{hos[li - 1].n}</span>
+          <p set:html={hos[li - 1].text} />
+        </div>
+      )}
+      <div class="fm-lane">
+        <div class="fm-lane-head">
+          <span class="fm-lane-n">{lane.n}</span>
+          <span class="fm-lane-name">{lane.name}</span>
+          {variant === 'full' && <span class="fm-lane-sub">{lane.sub}</span>}
+        </div>
+        <div class="fm-track" data-count={lane.nodes.length}>
+          {lane.nodes.map((nd) => (
+            <div class="fm-node">
+              <span class="fm-code">{nd[2]}</span>
+              <span class="fm-title">{nd[1]}</span>
+              <span class="fm-who">{nd[3]}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  ))}
+
+  {variant === 'full' && (
+    <p class="fm-support">
+      <b>The support layer — 12 of the 43 never sit on the main line.</b>
+      <span>NCR (32), hold (33), 8D (34), CAPA (35), ECN (36), material in/out/extra (37–39),
+      traceability card (40), supplier audit (41), scorecard (42), calibration (43). Pulled when
+      something happens — or once a month.</span>
+    </p>
+  )}
+</div>
+
+<style>
+  .fm {
+    --gold: #c9a227;
+    --ink: #0e1b2c;
+    --muted: #7a8798;
+    --line: #dfe4ea;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  /* ---- lane ---- */
+  .fm-lane + .fm-lane {
+    margin-top: 0;
+  }
+  .fm-lane-head {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin: 18px 0 9px;
+  }
+  .fm-lane-n {
+    font-family: var(--serif, Georgia, serif);
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .fm-lane-name {
+    font-family: var(--sans, system-ui, sans-serif);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .fm-lane-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  /* ---- track / nodes ---- */
+  .fm-track {
+    display: grid;
+    column-gap: 12px;
+    row-gap: 12px;
+  }
+  .fm-track[data-count='6'] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .fm-track[data-count='8'] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .fm-track[data-count='3'] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+
+  .fm-node {
+    position: relative;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--gold);
+    padding: 9px 10px 8px;
+    min-height: 88px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: box-shadow 0.18s ease, transform 0.18s ease;
+  }
+  .fm-node:hover {
+    box-shadow: 0 8px 20px rgba(14, 27, 44, 0.1);
+    transform: translateY(-1px);
+  }
+  .fm-node + .fm-node::before {
+    content: '';
+    position: absolute;
+    left: -9px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-left: 5px solid var(--gold);
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+  }
+  .fm-code {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--gold);
+    margin-bottom: 3px;
+  }
+  .fm-title {
+    overflow-wrap: anywhere;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.28;
+  }
+  .fm-who {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+
+  /* ---- handover ---- */
+  .fm-ho {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 4px 0 0 2px;
+    padding: 3px 0 3px 14px;
+    border-left: 2px dashed var(--gold);
+  }
+  .fm-ho-n {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    margin-top: 1px;
+  }
+  .fm-ho p {
+    margin: 0;
+    font-size: 11.5px;
+    color: #4a5764;
+    line-height: 1.5;
+  }
+  .fm-ho b {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* ---- support ---- */
+  .fm-support {
+    margin: 20px 0 0;
+    padding: 12px 14px;
+    background: #f0f3f7;
+    border-left: 3px solid var(--ink);
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: #4a5764;
+  }
+  .fm-support b {
+    display: block;
+    color: var(--ink);
+    margin-bottom: 3px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ---- compact ---- */
+  .fm--compact .fm-lane-head { margin: 12px 0 7px; }
+  .fm--compact .fm-lane-n { font-size: 17px; }
+  .fm--compact .fm-node { min-height: 66px; padding: 7px 8px; border-top-width: 2px; }
+  .fm--compact .fm-title { font-size: 11.5px; }
+  .fm--compact .fm-who { padding-top: 5px; font-size: 9.5px; }
+  .fm--compact .fm-ho { margin-top: 2px; }
+
+  /* ---- responsive ---- */
+  @media (max-width: 1080px) {
+    .fm-track[data-count='8'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .fm-track[data-count='6'],
+    .fm-track[data-count='8'],
+    .fm-track[data-count='3'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fm-node + .fm-node::before { display: none; }
+    .fm-node { min-height: 0; }
+  }
+  @media (max-width: 420px) {
+    .fm-track[data-count='6'],
+    .fm-track[data-count='8'],
+    .fm-track[data-count='3'] { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

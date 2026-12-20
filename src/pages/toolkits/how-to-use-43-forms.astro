@@ -6,9 +6,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE } from '../../data/site';
 import { getToolkit } from '../../data/toolkits';
+import FlowMap from '../../components/FlowMap.astro';
+import flowData from '../../data/form-matrix.json';
 
 const kit = getToolkit('large-scale-factory-suite')!;
 const buyUrl = kit.buyUrl;
+const matrix = flowData.matrix;
 
 const breaks = [
   {
@@ -124,45 +127,12 @@ const lanes = [
           only places where two departments must agree before anything moves.
         </p>
       </div>
-      <figure class="ug-figure">
-        <img src="/images/guides/ug03-flow.webp" alt="Flow map of the 43 MBORMC forms in three lanes: front desk 13 forms, factory floor 27 forms, export desk 3 forms" loading="lazy" />
-        <figcaption>UG-03 page 1 — the three lanes, two handovers, and the support layer.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- LANES -->
-  <section class="ug-section mist">
-    <div class="wrap">
-      <div class="section-head center">
-        <span class="eyebrow center">What sits in each lane</span>
-        <h2 class="section-title">Thirteen, twenty-seven, <em>three.</em></h2>
+      <div class="ug-flow">
+        <FlowMap />
       </div>
-      <div class="ug-lanes">
-        {lanes.map((l) => (
-          <div class="ug-lane">
-            <span class="ug-lane-n">{l.n}</span>
-            <h3>{l.name}</h3>
-            <p>{l.desc}</p>
-            <span class="ug-lane-forms">{l.forms}</span>
-          </div>
-        ))}
-      </div>
-      <div class="ug-handover">
-        <div class="ug-ho-item">
-          <span class="ug-ho-tag">Handover 1</span>
-          <p>The customer signs <strong>03-05</strong>, the factory signs <strong>03-27</strong>. Nothing is cut before both.</p>
-        </div>
-        <div class="ug-ho-item">
-          <span class="ug-ho-tag">Handover 2</span>
-          <p><strong>03-31</strong> signed, then the container door opens. No signature, no loading.</p>
-        </div>
-      </div>
-      <p class="ug-support">
-        <strong>The support layer — 12 of the 43 never sit on the main line.</strong>
-        NCR, hold, 8D, CAPA, ECN, material in/out, traceability card, supplier audit, scorecard,
-        calibration. They are pulled when something happens, or once a month. A normal order touches
-        about fourteen sheets, not forty-three.
+      <p class="ug-flow-note">
+        Built from the use guide that ships inside the kit. Gold dashes are handovers — the only
+        places where two departments must agree before anything moves.
       </p>
     </div>
   </section>
@@ -212,10 +182,27 @@ const lanes = [
           sheets, three months, then add what the customer asks for.
         </p>
       </div>
-      <figure class="ug-figure">
-        <img src="/images/guides/ug03-matrix.webp" alt="Responsibility matrix showing who fills each of the 43 forms, when, where it goes and how long it is kept" loading="lazy" />
-        <figcaption>UG-03 page 2 — the first seventeen rows of the 43-row matrix. The rest are in the file.</figcaption>
-      </figure>
+      <p class="ug-table-note">On a phone we show the four columns that decide the work — form, who fills it, when, goes to. The retention period is printed on every sheet.</p>
+      <div class="ug-table-wrap">
+        <table class="ug-table">
+          <thead>
+            <tr><th>#</th><th>Form</th><th>Filled by</th><th>When</th><th>Goes to</th><th>Keep</th></tr>
+          </thead>
+          <tbody>
+            {matrix.map((r) => (
+              <tr>
+                <td class="c">{r.code}</td>
+                <td class="n">{r.name}</td>
+                <td>{r.by}</td>
+                <td>{r.when}</td>
+                <td>{r.goes}</td>
+                <td>{r.keep}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="ug-flow-note">All 43 rows, in process order. The last three are 24, 25, 26 — they only happen once the goods exist.</p>
     </div>
   </section>
 
@@ -445,6 +432,23 @@ const lanes = [
   .ug-final p { color: #b9c5d2; font-size: 15.5px; line-height: 1.72; max-width: 660px; margin: 0 auto; }
   .ug-final .ug-cta-row { justify-content: center; }
 
+  .ug-table-note { display: none; }
+  @media (max-width: 760px) {
+    .ug-table-note {
+      display: block;
+      margin: 22px 0 -12px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #6b7a8c;
+    }
+    .ug-table th:nth-child(6),
+    .ug-table td:nth-child(6) { display: none; }
+    .ug-flow { padding: 18px 14px 16px; }
+    .ug-table { font-size: 12px; }
+    .ug-table thead th { padding: 8px; font-size: 9.5px; }
+    .ug-table td { padding: 7px 8px; }
+    .ug-sheet-grid .ug-figure { max-width: 100%; }
+  }
   @media (max-width: 900px) {
     .ug-lanes, .ug-breaks { grid-template-columns: 1fr; }
     .ug-handover { grid-template-columns: 1fr; }
@@ -452,4 +456,53 @@ const lanes = [
     .ug-section { padding: 52px 0; }
     .ug-hero { padding: 52px 0 46px; }
   }
+  /* ---- native flow map ---- */
+  .ug-flow {
+    margin-top: 34px;
+    background: #fff;
+    border: 1px solid #e2e6eb;
+    padding: 26px 26px 22px;
+    box-shadow: 0 14px 32px rgba(14, 27, 44, 0.07);
+  }
+  .ug-flow-note {
+    margin: 14px 0 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #6b7a8c;
+    text-align: center;
+  }
+  .ug-table-wrap {
+    margin-top: 28px;
+    max-height: 560px;
+    overflow: auto;
+    border: 1px solid #e2e6eb;
+    background: #fff;
+  }
+  .ug-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .ug-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #0e1b2c;
+    color: #fff;
+    text-align: left;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 9px 10px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .ug-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #eef1f5;
+    color: #4a5764;
+    vertical-align: top;
+    line-height: 1.45;
+  }
+  .ug-table tbody tr:nth-child(even) { background: #fafbfc; }
+  .ug-table tbody tr:hover { background: #f2f5f9; }
+  .ug-table td.c { color: #c9a227; font-weight: 700; width: 46px; white-space: nowrap; }
+  .ug-table td.n { color: #0e1b2c; font-weight: 600; }
+  .ug-sheet-grid .ug-figure { max-width: 470px; margin: 0 auto; }
 </style>

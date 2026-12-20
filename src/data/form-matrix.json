@@ -1,0 +1,479 @@
+{
+ "lanes": [
+  {
+   "key": "front",
+   "n": 13,
+   "name": "Front desk",
+   "sub": "a dealer or installer takes the order",
+   "desc": "Where the order and the promise are made.",
+   "nodes": [
+    [
+     "01",
+     "Enquiry",
+     "03-01",
+     "Sales"
+    ],
+    [
+     "02/03",
+     "Survey & measure",
+     "03-02 · 03-03",
+     "Sales + measurer"
+    ],
+    [
+     "04",
+     "Quote",
+     "03-04",
+     "Sales"
+    ],
+    [
+     "05",
+     "Order confirmed",
+     "03-05",
+     "Sales + customer"
+    ],
+    [
+     "06/07",
+     "Install & accept",
+     "03-06 · 03-07",
+     "Crew + customer"
+    ],
+    [
+     "08/09",
+     "Warranty & service",
+     "03-08 · 03-09",
+     "Office"
+    ]
+   ]
+  },
+  {
+   "key": "factory",
+   "n": 27,
+   "name": "Factory floor",
+   "sub": "order review, seven window operations, four QC gates",
+   "desc": "Where the product and the evidence are made.",
+   "nodes": [
+    [
+     "27",
+     "Order review",
+     "03-27",
+     "Sales + production"
+    ],
+    [
+     "15",
+     "Work order",
+     "03-15",
+     "Planner"
+    ],
+    [
+     "14",
+     "Goods-in",
+     "03-14",
+     "QC"
+    ],
+    [
+     "16",
+     "Cutting",
+     "03-16",
+     "Saw operator"
+    ],
+    [
+     "17-19",
+     "Assembly",
+     "03-17 · 18 · 19",
+     "Assembly lead"
+    ],
+    [
+     "28/29",
+     "First piece & patrol",
+     "03-28 · 03-29",
+     "QC"
+    ],
+    [
+     "20/30",
+     "Final & pack",
+     "03-20 · 03-30",
+     "QC"
+    ],
+    [
+     "31",
+     "Dispatch",
+     "03-31",
+     "QC + shipping"
+    ]
+   ]
+  },
+  {
+   "key": "export",
+   "n": 3,
+   "name": "Export desk",
+   "sub": "sample, container, claim",
+   "desc": "Where the money is collected or lost.",
+   "nodes": [
+    [
+     "22",
+     "Sample signed",
+     "03-22",
+     "Sales + QC"
+    ],
+    [
+     "24",
+     "Container loading",
+     "03-24",
+     "Shipping"
+    ],
+    [
+     "25/26",
+     "Claim & projects",
+     "03-25 · 03-26",
+     "QC + export mgr"
+    ]
+   ]
+  }
+ ],
+ "matrix": [
+  {
+   "code": "01",
+   "name": "Customer Inquiry Log",
+   "by": "Sales",
+   "when": "On every enquiry",
+   "goes": "Sales file",
+   "keep": "3 yr"
+  },
+  {
+   "code": "02",
+   "name": "Site Survey Inspection Form",
+   "by": "Sales / installer",
+   "when": "Before quoting",
+   "goes": "Sales file",
+   "keep": "3 yr"
+  },
+  {
+   "code": "03",
+   "name": "On-site Measurement Record",
+   "by": "Measurer",
+   "when": "Before release to factory",
+   "goes": "Production file",
+   "keep": "5 yr"
+  },
+  {
+   "code": "04",
+   "name": "Quotation Form",
+   "by": "Sales",
+   "when": "When quoting",
+   "goes": "Customer + file",
+   "keep": "3 yr"
+  },
+  {
+   "code": "05",
+   "name": "Customer Order Confirmation",
+   "by": "Sales + customer",
+   "when": "Before release to factory",
+   "goes": "Factory + finance",
+   "keep": "5 yr"
+  },
+  {
+   "code": "06",
+   "name": "Installation Appointment Log",
+   "by": "Install coordinator",
+   "when": "On every job",
+   "goes": "Crew",
+   "keep": "2 yr"
+  },
+  {
+   "code": "07",
+   "name": "Site Delivery Acceptance Form",
+   "by": "Installer + customer",
+   "when": "On completion",
+   "goes": "Customer + office",
+   "keep": "5 yr"
+  },
+  {
+   "code": "08",
+   "name": "Warranty Registration Form",
+   "by": "Office",
+   "when": "On handover",
+   "goes": "Warranty file",
+   "keep": "Warranty +2"
+  },
+  {
+   "code": "09",
+   "name": "After-sales Support Ticket",
+   "by": "Office",
+   "when": "On every call",
+   "goes": "Service file",
+   "keep": "3 yr"
+  },
+  {
+   "code": "10",
+   "name": "Homeowner Self Audit Form",
+   "by": "Customer",
+   "when": "Handed out with quote",
+   "goes": "Customer",
+   "keep": "n/a"
+  },
+  {
+   "code": "11",
+   "name": "Homeowner DIY Measurement",
+   "by": "Customer",
+   "when": "Before ordering",
+   "goes": "Customer",
+   "keep": "n/a"
+  },
+  {
+   "code": "12",
+   "name": "Homeowner Risk & Priority",
+   "by": "Customer",
+   "when": "Before ordering",
+   "goes": "Customer",
+   "keep": "n/a"
+  },
+  {
+   "code": "13",
+   "name": "Homeowner Project Action Plan",
+   "by": "Customer",
+   "when": "Before ordering",
+   "goes": "Customer",
+   "keep": "n/a"
+  },
+  {
+   "code": "14",
+   "name": "IQC Incoming Inspection Record",
+   "by": "QC",
+   "when": "At goods-in, every lot",
+   "goes": "Store + QC",
+   "keep": "3 yr"
+  },
+  {
+   "code": "15",
+   "name": "Production Work Order",
+   "by": "Planner",
+   "when": "On release",
+   "goes": "Line leader",
+   "keep": "3 yr"
+  },
+  {
+   "code": "16",
+   "name": "Cutting Process Record",
+   "by": "Saw operator",
+   "when": "Every profile batch",
+   "goes": "Line leader",
+   "keep": "3 yr"
+  },
+  {
+   "code": "17",
+   "name": "Window Assembly Checklist",
+   "by": "Assembly lead",
+   "when": "Every unit",
+   "goes": "QC",
+   "keep": "3 yr"
+  },
+  {
+   "code": "18",
+   "name": "Pet Screen Mesh Inspection Log",
+   "by": "Mesh operator",
+   "when": "Every screen batch",
+   "goes": "QC",
+   "keep": "3 yr"
+  },
+  {
+   "code": "19",
+   "name": "Hardware Parts Check List",
+   "by": "Assembly lead",
+   "when": "Every unit",
+   "goes": "QC",
+   "keep": "3 yr"
+  },
+  {
+   "code": "20",
+   "name": "Finished Goods Final QC",
+   "by": "QC",
+   "when": "Before packing",
+   "goes": "Warehouse",
+   "keep": "3 yr"
+  },
+  {
+   "code": "21",
+   "name": "Batch Production Tracking Log",
+   "by": "Line leader",
+   "when": "At batch start",
+   "goes": "QC + shipping",
+   "keep": "5 yr"
+  },
+  {
+   "code": "22",
+   "name": "Sample Confirmation Form",
+   "by": "Sales + QC",
+   "when": "Before mass production",
+   "goes": "Factory + customer",
+   "keep": "5 yr"
+  },
+  {
+   "code": "23",
+   "name": "RMA Customer Return Record",
+   "by": "Sales + QC",
+   "when": "On every return",
+   "goes": "QC + finance",
+   "keep": "5 yr"
+  },
+  {
+   "code": "27",
+   "name": "Order Review Form",
+   "by": "Sales + production",
+   "when": "Before accepting",
+   "goes": "Production file",
+   "keep": "3 yr"
+  },
+  {
+   "code": "28",
+   "name": "FAI First Article Report",
+   "by": "QC + line leader",
+   "when": "First piece of every run",
+   "goes": "QC file",
+   "keep": "3 yr"
+  },
+  {
+   "code": "29",
+   "name": "IPQC In-Process Patrol",
+   "by": "QC",
+   "when": "Twice per shift",
+   "goes": "QC file",
+   "keep": "3 yr"
+  },
+  {
+   "code": "30",
+   "name": "FQC Final Inspection Report",
+   "by": "QC",
+   "when": "Before packing",
+   "goes": "Warehouse",
+   "keep": "3 yr"
+  },
+  {
+   "code": "31",
+   "name": "OQC Outgoing Inspection",
+   "by": "QC / shipping",
+   "when": "Before dispatch",
+   "goes": "Shipping file",
+   "keep": "3 yr"
+  },
+  {
+   "code": "32",
+   "name": "Non-conforming Report (NCR)",
+   "by": "Whoever finds it",
+   "when": "The same shift",
+   "goes": "QC manager",
+   "keep": "5 yr"
+  },
+  {
+   "code": "33",
+   "name": "Nonconforming Material Hold",
+   "by": "QC manager",
+   "when": "Within 24 h of NCR",
+   "goes": "Store",
+   "keep": "5 yr"
+  },
+  {
+   "code": "34",
+   "name": "8D Problem Solving Report",
+   "by": "QC + team",
+   "when": "Within 48 h of repeat",
+   "goes": "Customer + QC",
+   "keep": "5 yr"
+  },
+  {
+   "code": "35",
+   "name": "CAPA Request",
+   "by": "QC manager",
+   "when": "On audit or trend",
+   "goes": "Management",
+   "keep": "5 yr"
+  },
+  {
+   "code": "36",
+   "name": "ECN Engineering Change",
+   "by": "Engineering",
+   "when": "Before spec change",
+   "goes": "Every copy holder",
+   "keep": "Product life"
+  },
+  {
+   "code": "37",
+   "name": "Material Issuance Slip",
+   "by": "Storekeeper",
+   "when": "Each issue",
+   "goes": "Costing",
+   "keep": "3 yr"
+  },
+  {
+   "code": "38",
+   "name": "Material Return Slip",
+   "by": "Storekeeper",
+   "when": "Each return",
+   "goes": "Costing",
+   "keep": "3 yr"
+  },
+  {
+   "code": "39",
+   "name": "Supplementary Material",
+   "by": "Line leader",
+   "when": "When short",
+   "goes": "Store + costing",
+   "keep": "3 yr"
+  },
+  {
+   "code": "40",
+   "name": "Batch Traceability Card",
+   "by": "Line leader",
+   "when": "At batch start",
+   "goes": "QC + shipping",
+   "keep": "5 yr"
+  },
+  {
+   "code": "41",
+   "name": "SQA Supplier Audit",
+   "by": "Purchasing + QC",
+   "when": "New supplier / annual",
+   "goes": "Purchasing",
+   "keep": "5 yr"
+  },
+  {
+   "code": "42",
+   "name": "Supplier Performance Score",
+   "by": "Purchasing",
+   "when": "Quarterly",
+   "goes": "Management review",
+   "keep": "3 yr"
+  },
+  {
+   "code": "43",
+   "name": "Equipment Calibration",
+   "by": "QC / maintenance",
+   "when": "Per schedule",
+   "goes": "QC file",
+   "keep": "5 yr"
+  },
+  {
+   "code": "24",
+   "name": "Container Loading Checklist",
+   "by": "Shipping",
+   "when": "At the container door",
+   "goes": "Customer + file",
+   "keep": "5 yr"
+  },
+  {
+   "code": "25",
+   "name": "Claim & Rework Management",
+   "by": "QC + sales",
+   "when": "On every claim",
+   "goes": "Customer + QC",
+   "keep": "5 yr"
+  },
+  {
+   "code": "26",
+   "name": "Multi-project Order Summary",
+   "by": "Export manager",
+   "when": "Weekly",
+   "goes": "Management",
+   "keep": "2 yr"
+  }
+ ]
+}

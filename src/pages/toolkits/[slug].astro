@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import FlowMap from '../../components/FlowMap.astro';
 import { TOOLKITS, getToolkit } from '../../data/toolkits';
 import { SITE } from '../../data/site';
 
@@ -120,13 +121,13 @@ export function getStaticPaths() {
           fourteen, in what order — and the two handovers where the chain actually breaks.
         </p>
       </div>
-      <figure class="tk-fm-figure">
-        <img src="/images/guides/ug03-flow.webp" alt="Flow map of the 43 forms in three lanes: front desk, factory floor, export desk" loading="lazy" />
-        <figcaption>
-          <span>Page 1 of the 2-page use guide (UG-03) — ships inside this kit.</span>
-          <a href="/toolkits/how-to-use-43-forms">Read the full flow map <i class="fas fa-arrow-right"></i></a>
-        </figcaption>
-      </figure>
+      <div class="tk-fm-embed">
+        <FlowMap variant="compact" />
+      </div>
+      <div class="tk-fm-foot">
+        <span>The handovers and the 43-row responsibility matrix are in the use guide (UG-03) — ships inside this kit.</span>
+        <a href="/toolkits/how-to-use-43-forms">Open the full flow map <i class="fas fa-arrow-right"></i></a>
+      </div>
     </div>
   </section>
   )}
@@ -470,8 +471,7 @@ export function getStaticPaths() {
   @media(max-width:980px){.tk-problem-grid,.tk-outcome{grid-template-columns:1fr;}.tk-form-grid{grid-template-columns:1fr;}.tk-excluded ul{grid-template-columns:1fr;}.tk-related{grid-template-columns:1fr;}}
   @media(max-width:900px){.tk-detail-grid,.two-col,.tk-contrast{grid-template-columns:1fr;}}
   @media(max-width:560px){.tk-price{font-size:44px;}.tk-copybox p{padding-right:0;}.tk-copy-btn{position:static;margin-bottom:14px;}.tk-related-card{flex-direction:column;}.tk-related-cover{flex:none;width:100%;max-width:160px;}}
-  .tk-flowmap .tk-fm-figure{max-width:980px;margin:34px auto 0;}
-  .tk-flowmap img{width:100%;height:auto;display:block;border:1px solid var(--line);box-shadow:0 16px 36px rgba(14,27,44,.1);background:#fff;}
-  .tk-flowmap figcaption{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:12px;font-size:12.5px;color:#6b7a8c;}
-  .tk-flowmap figcaption a{color:#0e1b2c;font-weight:600;border-bottom:1px solid #c9a227;padding-bottom:1px;}
+  .tk-fm-embed{max-width:1020px;margin:32px auto 0;background:#fff;border:1px solid var(--line);padding:22px 22px 18px;box-shadow:0 14px 32px rgba(14,27,44,.07);}
+  .tk-fm-foot{max-width:1020px;margin:14px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-size:12.5px;color:#6b7a8c;}
+  .tk-fm-foot a{color:#0e1b2c;font-weight:600;border-bottom:1px solid #c9a227;padding-bottom:1px;white-space:nowrap;}
 </style>

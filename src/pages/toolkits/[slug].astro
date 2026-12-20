@@ -108,8 +108,8 @@ export function getStaticPaths() {
   </section>
 
   <!-- FORM DETAILS —— 逐表单深度说明 -->
-  <!-- FLOW MAP · 仅 43 张及以上（SKU 03 / 04 / 06） -->
-  {kit.formCount >= 40 && (
+  <!-- FLOW MAP · 仅含 43 张的套件（SKU 03 / 04 / 06） -->
+  {['large-scale-factory-suite', 'master-bundle', 'complete-archive'].includes(kit.slug) && (
   <section class="section-sm mist tk-flowmap">
     <div class="wrap">
       <div class="section-head center">

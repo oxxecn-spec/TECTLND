@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FlowMap from '../../components/FlowMap.astro';
+import kitFlows from '../../data/kit-flows.json';
 import { TOOLKITS, getToolkit } from '../../data/toolkits';
 import { SITE } from '../../data/site';
 
@@ -13,6 +14,7 @@ export function getStaticPaths() {
 
   const { kit } = Astro.props;
   // 解析相邻推荐，带出封面/价格/名称
+  const flow = (kitFlows as any)[kit.slug];
   const relatedKits = (kit.related || [])
     .map((r) => {
       const k = getToolkit(r.slug);
@@ -109,24 +111,23 @@ export function getStaticPaths() {
   </section>
 
   <!-- FORM DETAILS —— 逐表单深度说明 -->
-  <!-- FLOW MAP · 仅含 43 张的套件（SKU 03 / 04 / 06） -->
-  {['large-scale-factory-suite', 'master-bundle', 'complete-archive'].includes(kit.slug) && (
+  <!-- FLOW MAP · 六款各一张，原生 HTML -->
+  {flow && (
   <section class="section-sm mist tk-flowmap">
     <div class="wrap">
       <div class="section-head center">
-        <span class="eyebrow center">The flow map · UG-03</span>
-        <h2 class="section-title">Forty-three forms. <em>Three lanes.</em></h2>
-        <p class="section-sub" style="margin:0 auto;">
-          A normal order touches about fourteen sheets, not forty-three. This map shows which
-          fourteen, in what order — and the two handovers where the chain actually breaks.
-        </p>
+        <span class="eyebrow center">{flow.eyebrow}</span>
+        <h2 class="section-title">{flow.head} <em>{flow.headEm}</em></h2>
+        <p class="section-sub" style="margin:0 auto;">{flow.lead}</p>
       </div>
       <div class="tk-fm-embed">
-        <FlowMap variant="compact" />
+        <FlowMap kit={kit.slug} variant="compact" />
       </div>
       <div class="tk-fm-foot">
-        <span>The handovers and the 43-row responsibility matrix are in the use guide (UG-03) — ships inside this kit.</span>
-        <a href="/toolkits/how-to-use-43-forms">Open the full flow map <i class="fas fa-arrow-right"></i></a>
+        <span>Every sheet in this kit, with who fills it, when, and how long you keep it, is listed below.</span>
+        {['large-scale-factory-suite', 'master-bundle', 'complete-archive'].includes(kit.slug) && (
+          <a href="/toolkits/how-to-use-43-forms">Open the full flow map <i class="fas fa-arrow-right"></i></a>
+        )}
       </div>
     </div>
   </section>

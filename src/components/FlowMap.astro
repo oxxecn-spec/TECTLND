@@ -3,14 +3,19 @@
  * FlowMap — 43 张表单三泳道流程地图（原生 HTML，不用图片）
  * variant: full（落地页）| compact（产品页）
  */
-import data from '../data/form-matrix.json';
+import flows from '../data/kit-flows.json';
 
 interface Props {
+  kit?: string;
   variant?: 'full' | 'compact';
 }
-const { variant = 'full' } = Astro.props;
+const { kit = 'large-scale-factory-suite', variant = 'full' } = Astro.props;
 
-const lanes = data.lanes;
+const flow = (flows as any)[kit] ?? (flows as any)['large-scale-factory-suite'];
+const lanes = flow.lanes;
+// 同一张图里所有泳道用同一列数，上下节点才对得齐
+const maxN = Math.max(...lanes.map((l: any) => l.nodes.length));
+const THREE_LANE = ['large-scale-factory-suite', 'master-bundle', 'complete-archive'];
 const hos = [
   {
     n: 1,
@@ -23,7 +28,7 @@ const hos = [
 <div class:list={['fm', `fm--${variant}`]}>
   {lanes.map((lane, li) => (
     <>
-      {li > 0 && (
+      {li > 0 && THREE_LANE.includes(kit) && li <= 2 && (
         <div class="fm-ho">
           <span class="fm-ho-n">{hos[li - 1].n}</span>
           <p set:html={hos[li - 1].text} />
@@ -35,7 +40,7 @@ const hos = [
           <span class="fm-lane-name">{lane.name}</span>
           {variant === 'full' && <span class="fm-lane-sub">{lane.sub}</span>}
         </div>
-        <div class="fm-track" data-count={lane.nodes.length}>
+        <div class="fm-track" data-count={lane.nodes.length} style={`--n:${maxN}`}>
           {lane.nodes.map((nd) => (
             <div class="fm-node">
               <span class="fm-code">{nd[2]}</span>
@@ -48,12 +53,10 @@ const hos = [
     </>
   ))}
 
-  {variant === 'full' && (
+  {variant === 'full' && flow.support && (
     <p class="fm-support">
-      <b>The support layer — 12 of the 43 never sit on the main line.</b>
-      <span>NCR (32), hold (33), 8D (34), CAPA (35), ECN (36), material in/out/extra (37–39),
-      traceability card (40), supplier audit (41), scorecard (42), calibration (43). Pulled when
-      something happens — or once a month.</span>
+      <b>How the rest fit in</b>
+      <span>{flow.support}</span>
     </p>
   )}
 </div>
@@ -102,12 +105,10 @@ const hos = [
   /* ---- track / nodes ---- */
   .fm-track {
     display: grid;
+    grid-template-columns: repeat(var(--n, 8), minmax(0, 1fr));
     column-gap: 12px;
     row-gap: 12px;
   }
-  .fm-track[data-count='6'] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .fm-track[data-count='8'] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-  .fm-track[data-count='3'] { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 
   .fm-node {
     position: relative;
@@ -215,23 +216,21 @@ const hos = [
   .fm--compact .fm-lane-n { font-size: 17px; }
   .fm--compact .fm-node { min-height: 66px; padding: 7px 8px; border-top-width: 2px; }
   .fm--compact .fm-title { font-size: 11.5px; }
+  .fm-track[data-count='9'] .fm-title,
+  .fm-track[data-count='9'] .fm-who { font-size: 10.5px; }
   .fm--compact .fm-who { padding-top: 5px; font-size: 9.5px; }
   .fm--compact .fm-ho { margin-top: 2px; }
 
   /* ---- responsive ---- */
   @media (max-width: 1080px) {
-    .fm-track[data-count='8'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .fm-track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
   @media (max-width: 760px) {
-    .fm-track[data-count='6'],
-    .fm-track[data-count='8'],
-    .fm-track[data-count='3'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fm-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .fm-node + .fm-node::before { display: none; }
     .fm-node { min-height: 0; }
   }
   @media (max-width: 420px) {
-    .fm-track[data-count='6'],
-    .fm-track[data-count='8'],
-    .fm-track[data-count='3'] { grid-template-columns: minmax(0, 1fr); }
+    .fm-track { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

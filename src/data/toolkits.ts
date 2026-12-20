@@ -7,11 +7,11 @@
  *
  * 【文案来源】基于用户最新提供的 5 套数字产品包文案（2026-12）完整重写：
  *   SKU01 Local Window & Screen Shop Operation Kit ... $97  (13 forms)
- *   SKU02 Small-Medium Factory Production & QC .... $167 (20 forms)
+ *   SKU02 Small-Medium Factory Production & QC .... $147 (20 forms)
  *   SKU03 Large-Scale Window Factory Full-Process ... $247 (SKU01 + SKU02 + 13 = 43)
- *   SKU04 Global Window & Screen Industry Master .... $327 (SKU03 全部 + 5 本 Reference Guides)
+ *   SKU04 Global Window & Screen Industry Master .... $297 (SKU03 全部 + 5 本 Reference Guides)
  *   SKU05 Homeowner Window & Screen DIY Planning ... $27  (12 worksheets)
- *   SKU06 Complete Archive (all 5 bundled) .......... $497 (de-duplicated, save $368 / 42%)
+ *   SKU06 Complete Archive (all 5 bundled) .......... $347 (de-duplicated, 55 forms + 5 guides)
  *
  * 【Payhip 链接】buyUrl 走 Payhip 托管结账（MoR 代收 VAT/GST + 自动交付 ZIP）。
  * 采用 Direct Checkout Link：https://payhip.com/buy?link=<产品key>，点击 Buy 直达结账。
@@ -80,11 +80,11 @@ export interface Toolkit {
  */
 const PAYHIP_KEYS: Record<string, string> = {
   '01': 'ASu9w', // SKU 01 Local Window & Screen Shop Operation Kit · $97
-  '02': 'K1qh2', // SKU 02 Small-Medium Factory Production & QC Toolkit · $167
+  '02': 'K1qh2', // SKU 02 Small-Medium Factory Production & QC Toolkit · $147
   '03': 'rYKV0', // SKU 03 Large-Scale Window Factory Full-Process Management Suite · $247
-  '04': 'lyNP6', // SKU 04 Global Window & Screen Industry Master Bundle · $327
+  '04': 'lyNP6', // SKU 04 Global Window & Screen Industry Master Bundle · $297
   '05': 'PiEtl', // SKU 05 Homeowner Window & Screen DIY Planning Kit · $27
-  '06': 'mw13Z', // SKU 06 Complete Archive — All 5 Toolkits · $497
+  '06': 'mw13Z', // SKU 06 Complete Archive — All 5 Toolkits · $347
 };
 const PAYHIP_STORE = 'https://payhip.com'; // 留空 key 时的兜底商店首页
 
@@ -184,7 +184,7 @@ export const TOOLKITS: Toolkit[] = [
     buyUrl: payhipCheckout('01'),
     upsell: 'A standalone kit for dealers and installers. Need factory QC or export documents? See SKU 02–04.',
     related: [
-      { slug: 'complete-archive', relation: 'Best value · save 42%', note: 'Run the shop and own the factory, export, sales and homeowner kits too — all five in one download.' },
+      { slug: 'complete-archive', relation: 'All five toolkits', note: 'Run the shop and own the factory, export, sales and homeowner kits too — all five in one download.' },
       { slug: 'factory-qc-kit', relation: 'Add factory QC', note: 'Also run a workshop? SKU 02 adds the production and quality closed loop this kit leaves out.' },
     ],
   },
@@ -194,8 +194,8 @@ export const TOOLKITS: Toolkit[] = [
     name: 'Small-Medium Factory Production & QC Toolkit',
     shortName: '中小工厂生产品控包',
     coverLabel: 'Factory QC',
-    price: 167,
-    priceLabel: '$167',
+    price: 147,
+    priceLabel: '$147',
     tagline: 'A production and quality control form set for small and mid-sized manufacturing workshops — order review through IQC, FAI, IPQC, FQC/OQC, non-conformance, 8D, CAPA, ECN and traceability.',
     badge: 'ISO quality',
     audience: 'Small and mid-sized manufacturing factories — building materials, hardware, electronics, plastics, machining, OEM workshops',
@@ -213,7 +213,7 @@ export const TOOLKITS: Toolkit[] = [
       'Order review, work order, IQC, FAI, IPQC, FQC/OQC, NCR, 8D, CAPA, ECN',
       'Material issuance, return and supplementary slips',
       'Batch traceability, SQA supplier audit and supplier performance scorecard',
-      'Equipment calibration, RMA customer returns and daily output reporting',
+      'Equipment calibration and RMA customer returns',
     ],
     included: [
       'Order Review Form',
@@ -224,9 +224,7 @@ export const TOOLKITS: Toolkit[] = [
       'FQC Final Inspection Report',
       'OQC Outgoing Inspection Record',
       'Non-conforming Product Report (NCR)',
-      'Non-conformity Isolation Tag Record',
-      'Rework Order',
-      'Scrap Disposal Record',
+      'Nonconforming Material Hold & Disposition Record',
       'ECN Engineering Change Notice',
       '8D Problem Solving Report',
       'CAPA Corrective Action Request',
@@ -241,7 +239,7 @@ export const TOOLKITS: Toolkit[] = [
     ],
     notIncluded: [
       'Window-specific technical sheets & export documents — in SKU 03',
-      'Sales & marketing / lead-management templates — in SKU 04',
+      'The five strategy handbooks — in SKU 04',
       'Dealer & installer front-office forms — in SKU 01',
     ],
     formDetails: [
@@ -253,7 +251,7 @@ export const TOOLKITS: Toolkit[] = [
       { code: '06', name: 'FQC Final Inspection Report', desc: 'The last quality gate inside the factory: dimensions, appearance and function checked and signed before packing.' },
       { code: '07', name: 'OQC Outgoing Inspection Record', desc: 'Verify the packed shipment before it leaves, so only conforming goods are handed over to the customer or the carrier.' },
       { code: '08', name: 'Non-conforming Product Report (NCR)', desc: 'Raise a non-conformance, record its cause and its disposition, and keep the issue inside the correction loop.' },
-      { code: '09', name: 'Non-conformity Isolation & Disposition Record', desc: 'Tag, segregate and dispose of suspect material so rejected goods can never be mixed back into production.' },
+      { code: '09', name: 'Nonconforming Material Hold & Disposition Record', desc: 'Tag, segregate and dispose of suspect material so rejected goods can never be mixed back into production.' },
       { code: '10', name: '8D Problem Solving Report', desc: 'Structured 8-discipline root-cause analysis and permanent corrective action, not a guess at what went wrong.' },
       { code: '11', name: 'CAPA Corrective & Preventive Action Request', desc: 'Raise, track and verify corrective and preventive actions through to closure.' },
       { code: '12', name: 'ECN Engineering Change Notice', desc: 'Control engineering and specification changes with a before-and-after record and an approval trail.' },
@@ -287,10 +285,10 @@ export const TOOLKITS: Toolkit[] = [
       { q: 'What do I receive after purchase?', a: 'A ZIP with 20 production and QC forms plus the license page, each form as a Fillable PDF and a Print-Ready PDF, in both A4 and US Letter.' },
     ],
     buyUrl: payhipCheckout('02'),
-    upsell: 'SKU 03 adds the shop front desk, seven window-specific production records and six export operations forms on top of this factory QC core — 43 forms in all.',
+    upsell: 'SKU 03 adds the shop front desk, seven window-specific production records and three export operations forms on top of this factory QC core — 43 forms in all.',
     related: [
       { slug: 'large-scale-factory-suite', relation: 'Next step up', note: 'SKU 03 keeps all 20 forms here and adds the shop front desk, window-specific production records and the full export chain.' },
-      { slug: 'complete-archive', relation: 'Best value · save 42%', note: 'Add the shop, sales and homeowner kits as well — the complete archive, de-duplicated.' },
+      { slug: 'complete-archive', relation: 'All five toolkits', note: 'Add the shop, sales and homeowner kits as well — the complete archive, de-duplicated.' },
     ],
   },
   {
@@ -307,7 +305,7 @@ export const TOOLKITS: Toolkit[] = [
     formCount: '43 forms',
     hero: '/images/toolkits/large-scale-factory-suite.webp',
     accent: '#eab308',
-    intro: 'A full-process management suite for large-scale window, screen, door and fence factories that both manufacture domestically and export overseas. It includes all 20 forms from SKU 02 Small-Medium Factory Production & QC Toolkit, plus seven window-specific production records, six export and scale operations forms and the complete ISO quality core — 43 forms in total, covering everything from inquiry and dimension confirmation through production control, inspection, container loading and shipment tracking.',
+    intro: 'A full-process management suite for large-scale window, screen, door and fence factories that both manufacture domestically and export overseas. It includes all 20 forms from SKU 02 Small-Medium Factory Production & QC Toolkit, plus seven window-specific production records, three export desk records and the complete ISO quality core — 43 forms in total, covering everything from inquiry and dimension confirmation through production control, inspection, container loading and shipment tracking.',
     problem: [
       'A big export order is split into batches — and no single log ties samples, work orders, packing and containers together.',
       'Bulk goods drift away from the approved sample, with no signed record of the agreed configuration.',
@@ -316,26 +314,15 @@ export const TOOLKITS: Toolkit[] = [
     features: [
       'Fully includes all 20 forms from SKU 02 Small-Medium Factory Production & QC Toolkit',
       'Window, screen, door & fence specific production records (7 forms)',
-      'Export & scale operations document set (6 forms)',
-      'Supports FOB / CIF / DDP international trade terms',
+      'Export desk records — container loading, claims, multi-project tracking (3 forms)',
+      'ISO-style trail — order review, IQC, FAI, IPQC, FQC/OQC, NCR, 8D, CAPA, ECN',
       'One set from inquiry, production and inspection through to shipment',
     ],
     included: [
-      'All 13 forms from SKU 01 Local Window & Screen Shop Operation Kit',
-      'All 20 forms from SKU 02 Small-Medium Factory Production & QC Toolkit',
-      '14 Incoming Material IQC Inspection Sheet',
-      '15 Production Work Order',
-      '16 Cutting Process Record',
-      '17 Window Assembly Process Checklist',
-      '18 Pet Screen Mesh Assembly Inspection Log',
-      '19 Hardware Parts Check List',
-      '20 Finished Goods Final QC Inspection Form',
-      '21 Batch Production Tracking Log',
-      '22 Sample Confirmation Form',
-      '23 Supplier Evaluation Record',
-      '24 Container Loading Checklist',
-      '25 Claim & Rework Management Form',
-      '26 Multi-project Order Summary Log',
+      'Front desk, 13 forms — inquiry, survey, measurement, quote, order, install, acceptance, warranty, after-sales, plus 4 homeowner sheets (all of SKU 01)',
+      'Factory, 20 forms — order review, work order, IQC, FAI, IPQC, FQC/OQC, NCR, hold & disposition, 8D, CAPA, ECN, material slips, traceability, supplier audit, scorecard, calibration, RMA (all of SKU 02)',
+      'Window-specific, 7 forms — cutting, assembly, pet screen mesh, hardware, final QC, batch tracking, sample confirmation',
+      'Export desk, 3 forms — container loading, claim & rework, multi-project summary',
     ],
     notIncluded: [
       'Strategy handbooks and the digital acquisition playbook — in SKU 04 Global Window & Screen Industry Master Bundle',
@@ -363,7 +350,7 @@ export const TOOLKITS: Toolkit[] = [
       { code: '20', name: 'Finished Goods Final QC Inspection Form', desc: 'The last gate inside the factory — dimensions, appearance and function checked and signed before packing.' },
       { code: '21', name: 'Batch Production Tracking Log', desc: 'Track a production batch from release through completion, so an order can always be traced to the day it was made.' },
       { code: '22', name: 'Sample Confirmation Form', desc: 'Log the sample configuration and capture the client sign-off — the reference bulk goods are measured against.' },
-      { code: '23', name: 'Supplier Evaluation Record', desc: 'Score suppliers on quality, lead time and compliance so sourcing decisions are made on evidence.' },
+      { code: '23', name: 'RMA Customer Return Record', desc: 'Log a customer return, its reason, the judgement and the resolution, with a complete closing record.' },
       { code: '24', name: 'Container Loading Checklist', desc: 'The core export record — count cartons, confirm marks, photograph the loading and record every detail at the container door.' },
       { code: '25', name: 'Claim & Rework Management Form', desc: 'Log an overseas claim, the root cause and the corrective action, with the closing record for the customer.' },
       { code: '26', name: 'Multi-project Order Summary Log', desc: 'Keep several export projects on one page — deadlines, stage, blockers and what each customer is waiting on.' },
@@ -387,7 +374,7 @@ export const TOOLKITS: Toolkit[] = [
     ],
     outcome: [
       'Run an export order from inquiry to container loading on one consistent document set.',
-      'Ship FOB, CIF or DDP orders with the commercial and customs paperwork already templated.',
+      'Hand the forwarder, the broker and the customer the same signed record of what was loaded, and when.',
       'Keep bulk goods aligned with the approved sample and handle claims with written records.',
     ],
     whoFor: [
@@ -397,19 +384,19 @@ export const TOOLKITS: Toolkit[] = [
     ],
     useCases: [
       'Manage window-specific production from inquiry to dispatch',
-      'Prepare invoices, packing lists, PSI and origin documents for export',
+      'Prove what was loaded, when, and against which approved sample',
       'Track container loading and overseas shipments with less risk',
     ],
     faqs: [
-      { q: 'Does this include SKU 02?', a: 'Yes. SKU 03 fully contains all 20 forms from SKU 02 Small-Medium Factory Production & QC Toolkit, plus the 13 forms from SKU 01 and 10 window-specific and export operations forms — 43 in total.' },
-      { q: 'Which trade terms are covered?', a: 'The export set supports FOB, CIF and DDP global shipment scenarios.' },
+      { q: 'Does this include SKU 02?', a: 'Yes. All 20 forms from SKU 02 are inside, plus 13 front-desk and homeowner forms from SKU 01, seven window-specific production records and three export desk records — 13 + 20 + 7 + 3 = 43.' },
+      { q: 'Does it include invoices, packing lists or certificates of origin?', a: 'No. The three export desk forms cover container loading, claims and multi-project tracking — the records that decide whether the goods arrive right and whether you get paid. Invoices, packing lists and origin certificates are issued by you or your forwarder, not by this kit.' },
       { q: 'Does it include the strategy handbooks?', a: 'No. The strategy handbooks — climate-zone material selection, material comparison, dealer evaluation, SOP overview and the digital acquisition playbook — are in SKU 04 Global Window & Screen Industry Master Bundle.' },
     ],
     buyUrl: payhipCheckout('03'),
     upsell: 'SKU 04 adds five strategy handbooks — climate-zone material selection, dealer evaluation, SOP overview and a digital acquisition playbook — on top of this suite.',
     related: [
       { slug: 'master-bundle', relation: 'Next step up', note: 'SKU 04 keeps this entire 43-form suite and adds five strategy handbooks — material selection, dealer evaluation, SOP overview and a digital acquisition playbook.' },
-      { slug: 'complete-archive', relation: 'Best value · save 42%', note: 'You already have the factory core. Add the shop and homeowner kits in the complete archive.' },
+      { slug: 'complete-archive', relation: 'All five toolkits', note: 'You already have the factory core. Add the shop and homeowner kits in the complete archive.' },
     ],
   },
   {
@@ -418,10 +405,10 @@ export const TOOLKITS: Toolkit[] = [
     name: 'Global Window & Screen Industry Master Bundle',
     shortName: '行业大师合集',
     coverLabel: 'Master Bundle',
-    price: 327,
-    priceLabel: '$327',
+    price: 297,
+    priceLabel: '$297',
     tagline: 'The industry master bundle — all 43 business forms from the shop, factory and export chain, plus five strategy handbooks for climate-zone material selection, dealer evaluation and digital acquisition.',
-    badge: 'Best value',
+    badge: 'Strategy layer',
     audience: 'Export sales teams, factory sales departments, overseas marketing operators',
     formCount: '43 forms + 5 guides',
     hero: '/images/toolkits/master-bundle.webp',
@@ -478,7 +465,7 @@ export const TOOLKITS: Toolkit[] = [
     buyUrl: payhipCheckout('04'),
     upsell: 'This is our most complete package — factory, export and strategy handbooks in one.',
     related: [
-      { slug: 'complete-archive', relation: 'Complete the set · save 42%', note: 'SKU 04 covers factory, export and strategy handbooks. The archive adds the shop operations and homeowner kits.' },
+      { slug: 'complete-archive', relation: 'Complete the set', note: 'SKU 04 covers factory, export and strategy handbooks. The archive adds the shop operations and homeowner kits.' },
       { slug: 'shop-operation-kit', relation: 'For the front desk', note: 'Running dealers or installers too? SKU 01 covers inquiries, quotes and after-sales.' },
     ],
   },
@@ -571,7 +558,7 @@ export const TOOLKITS: Toolkit[] = [
     buyUrl: payhipCheckout('05'),
     upsell: 'Buying for a business? See SKU 01–04 for dealer, factory and export toolkits.',
     related: [
-      { slug: 'complete-archive', relation: 'Best value · save 42%', note: 'Need the business kits as well? Get all five toolkits in one de-duplicated archive.' },
+      { slug: 'complete-archive', relation: 'All five toolkits', note: 'Need the business kits as well? Get all five toolkits in one de-duplicated archive.' },
       { slug: 'shop-operation-kit', relation: 'For the trade', note: 'Installing for clients? SKU 01 covers quotes, scheduling, acceptance and after-sales.' },
     ],
   },
@@ -581,10 +568,10 @@ export const TOOLKITS: Toolkit[] = [
     name: 'Complete Archive — All 5 Toolkits',
     shortName: '全家桶合集',
     coverLabel: 'Complete Archive',
-    price: 497,
-    priceLabel: '$497',
-    tagline: 'Every toolkit in one bundle — shop operations, factory QC, full-process export, strategy handbooks and homeowner planning. Save 42%.',
-    badge: 'All 5 · save 42%',
+    price: 347,
+    priceLabel: '$347',
+    tagline: 'Every toolkit in one bundle — shop operations, factory QC, full-process export, strategy handbooks and homeowner planning. 55 forms and 5 handbooks, each file appearing once.',
+    badge: 'All 5 · 60 documents',
     audience: 'Full-service dealers, factory + trade businesses, export companies, teams standardizing every stage',
     formCount: '5 kits · 60 documents',
     hero: '/images/toolkits/complete-archive.webp',
@@ -597,17 +584,16 @@ export const TOOLKITS: Toolkit[] = [
     ],
     features: [
       'All five toolkits in a single download',
-      'Save $368 — 42% off the $865 separate price',
+      '55 forms and 5 strategy handbooks — every file appears once',
       'De-duplicated — nested files appear only once',
       'Lifetime updates across every toolkit',
       'Covers shop, factory, export, sales and homeowner',
     ],
     included: [
-      'SKU 01 Local Window & Screen Shop Operation Kit (13 forms)',
-      'SKU 02 Small-Medium Factory Production & QC Toolkit (20 forms)',
-      'SKU 03 Large-Scale Window Factory Full-Process Management Suite (43 forms, incl. 01 & 02)',
-      'SKU 04 Global Window & Screen Industry Master Bundle (43 forms + 5 strategy handbooks)',
-      'SKU 05 Homeowner Window & Screen DIY Planning Kit (12 homeowner worksheets)',
+      'The 43-form full-process suite (SKU 03) — front desk 13, factory 20, window-specific 7, export desk 3',
+      'The 12 homeowner planning worksheets (SKU 05)',
+      'Five strategy handbooks — climate-zone material selection, aluminium & mesh comparison, distributor evaluation, SOP overview, digital acquisition playbook',
+      'One licence covering every file, in Fillable and Print-Ready PDF, A4 and US Letter',
     ],
     notIncluded: [
       'No physical products — this is a digital download only',
@@ -616,13 +602,13 @@ export const TOOLKITS: Toolkit[] = [
     formDetails: [
       { code: '01', name: 'Local Window & Screen Shop Operation Kit', desc: 'The daily forms a window & screen shop runs on: inquiry, survey, measurement, quote, order, install, acceptance, warranty, after-sales, plus 4 homeowner sheets.' },
       { code: '02', name: 'Small-Medium Factory Production & QC Toolkit', desc: 'A complete production and quality closed loop for any workshop — order review, IQC, FAI, IPQC, FQC/OQC, NCR, 8D, CAPA, ECN, material handling, supplier performance and calibration.' },
-      { code: '03', name: 'Large-Scale Window Factory Full-Process Management Suite', desc: 'Everything in SKU 02 plus window technical sheets and full export documents — PSI, packing, certificate of origin, container loading and tracking.' },
+      { code: '03', name: 'Large-Scale Window Factory Full-Process Management Suite', desc: 'Everything in SKU 02 plus seven window-specific production records and three export desk records — container loading, claims and multi-project tracking.' },
       { code: '04', name: 'Global Window & Screen Industry Master Bundle', desc: 'Everything in SKU 03 plus five strategy handbooks — climate-zone material selection, aluminium and mesh comparison, dealer evaluation, SOP overview and a full digital acquisition playbook.' },
       { code: '05', name: 'Homeowner Window & Screen DIY Planning Kit', desc: 'Twelve homeowner worksheets for house projects — whole-home inventory, self-measurement, material selection, multi-supplier comparison, budget master, contract review, delivery and installation acceptance, warranty log.' },
     ],
     outcome: [
       'One archive covers every stage — front desk, factory, export, sales and customer.',
-      'Save $368 versus buying all five kits separately.',
+      '55 forms, 5 handbooks, one download — every file appears exactly once.',
       'Room to grow: start with one stage and already own the rest.',
     ],
     whoFor: [
@@ -638,12 +624,12 @@ export const TOOLKITS: Toolkit[] = [
     faqs: [
       { q: 'Is this really all five toolkits?', a: 'Yes. You get SKU 01 through SKU 05 in full. Where kits overlap (02 is inside 03, both inside 04), files are included once — nothing is duplicated.' },
       { q: 'How is this different from SKU 04 alone?', a: 'SKU 04 covers the factory, the export chain and the strategy handbooks. The archive additionally includes the shop operations kit (01) and the homeowner planning kit (05) — the front desk and the end customer too.' },
-      { q: 'How much do I save?', a: 'Bought separately the five kits cost $865. The archive is $497 — you save $368, or 42%.' },
+      { q: 'How is the archive priced against the single kits?', a: 'The archive is $347. Bought one at a time the five kits list at $97 + $147 + $247 + $297 + $27. The archive costs less than the full-process suite plus the homeowner kit alone, and it is the only way to get the shop and homeowner lines without buying a factory suite you may not need.' },
       { q: 'Do I get future updates?', a: 'Yes. Lifetime access to updates across all five toolkits. Re-download any time from your Payhip account.' },
       { q: 'What do I receive after purchase?', a: 'A de-duplicated set of every document as a Fillable PDF and a Print-Ready PDF, in A4 and US Letter.' },
     ],
     buyUrl: payhipCheckout('06'),
-    upsell: 'Already own one kit? The archive still pays for itself — compare the $497 bundle price to what you already spent.',
+    upsell: 'Already own one kit? The archive is the only bundle that includes the shop and homeowner lines alongside the factory suite.',
   },
 ];
 
@@ -657,7 +643,7 @@ export const COMPARISON = [
   { feature: 'Shop operations forms (13)', s1: true,  s2: false, s3: true,  s4: true,  s5: false, s6: true },
   { feature: 'Factory production & QC forms (20)', s1: false, s2: true,  s3: true,  s4: true,  s5: false, s6: true },
   { feature: 'Window-specific production forms (7)', s1: false, s2: false, s3: true,  s4: true,  s5: false, s6: true },
-  { feature: 'Export & scale operations forms (6)', s1: false, s2: false, s3: true,  s4: true,  s5: false, s6: true },
+  { feature: 'Export desk records (3)', s1: false, s2: false, s3: true,  s4: true,  s5: false, s6: true },
   { feature: 'Strategy handbooks (5)', s1: false, s2: false, s3: false, s4: true,  s5: false, s6: true },
   { feature: 'Homeowner planning worksheets (12)', s1: false, s2: false, s3: false, s4: false, s5: true,  s6: true },
 ];

@@ -1,0 +1,719 @@
+{
+ "shop-operation-kit": {
+  "eyebrow": "The flow · SKU 01",
+  "head": "Thirteen forms.",
+  "headEm": "One counter.",
+  "lead": "A shop does not run a production line. It runs a counter: someone walks in, someone measures, someone quotes, someone installs, someone answers the phone two years later. Nine sheets follow that path. Four more are the sheets you hand to the customer.",
+  "lanes": [
+   {
+    "n": 9,
+    "name": "Front desk",
+    "sub": "the nine sheets a shop actually runs on",
+    "nodes": [
+     [
+      "01",
+      "Inquiry",
+      "03-01",
+      "Sales"
+     ],
+     [
+      "02",
+      "Site survey",
+      "03-02",
+      "Sales"
+     ],
+     [
+      "03",
+      "Measure",
+      "03-03",
+      "Measurer"
+     ],
+     [
+      "04",
+      "Quote",
+      "03-04",
+      "Sales"
+     ],
+     [
+      "05",
+      "Order confirmed",
+      "03-05",
+      "Sales + customer"
+     ],
+     [
+      "06",
+      "Install booked",
+      "03-06",
+      "Coordinator"
+     ],
+     [
+      "07",
+      "Acceptance",
+      "03-07",
+      "Installer + customer"
+     ],
+     [
+      "08",
+      "Warranty",
+      "03-08",
+      "Office"
+     ],
+     [
+      "09",
+      "After-sales",
+      "03-09",
+      "Office"
+     ]
+    ]
+   }
+  ],
+  "support": "Sheets 10–13 are the homeowner set — self audit, DIY measurement, risk & priority, action plan. They are handed to the customer with the quote, not filled in by the shop."
+ },
+ "factory-qc-kit": {
+  "eyebrow": "The flow · SKU 02",
+  "head": "Twenty forms.",
+  "headEm": "Three loops.",
+  "lead": "A factory has a line, a failure path, and a support layer. Seven sheets sit on the line, five catch what goes wrong, eight keep the line honest over time. A normal run touches about nine of them.",
+  "lanes": [
+   {
+    "n": 7,
+    "name": "On the line",
+    "sub": "order review to outgoing inspection",
+    "nodes": [
+     [
+      "01",
+      "Order review",
+      "03-01",
+      "Sales + production"
+     ],
+     [
+      "02",
+      "Work order",
+      "03-02",
+      "Planner"
+     ],
+     [
+      "03",
+      "IQC goods-in",
+      "03-03",
+      "QC"
+     ],
+     [
+      "04",
+      "FAI first piece",
+      "03-04",
+      "QC"
+     ],
+     [
+      "05",
+      "IPQC patrol",
+      "03-05",
+      "QC"
+     ],
+     [
+      "06",
+      "FQC final",
+      "03-06",
+      "QC"
+     ],
+     [
+      "07",
+      "OQC outgoing",
+      "03-07",
+      "QC + shipping"
+     ]
+    ]
+   },
+   {
+    "n": 5,
+    "name": "When it goes wrong",
+    "sub": "the correction loop",
+    "nodes": [
+     [
+      "08",
+      "NCR",
+      "03-08",
+      "Anyone who sees it"
+     ],
+     [
+      "09",
+      "Hold & disposition",
+      "03-09",
+      "QC"
+     ],
+     [
+      "10",
+      "8D",
+      "03-10",
+      "QC lead"
+     ],
+     [
+      "11",
+      "CAPA",
+      "03-11",
+      "QC lead"
+     ],
+     [
+      "12",
+      "ECN",
+      "03-12",
+      "Engineering"
+     ]
+    ]
+   },
+   {
+    "n": 8,
+    "name": "Behind the line",
+    "sub": "the support layer",
+    "nodes": [
+     [
+      "13",
+      "Material issued",
+      "03-13",
+      "Store"
+     ],
+     [
+      "14",
+      "Material returned",
+      "03-14",
+      "Store"
+     ],
+     [
+      "15",
+      "Extra material",
+      "03-15",
+      "Store"
+     ],
+     [
+      "16",
+      "Traceability card",
+      "03-16",
+      "Planner"
+     ],
+     [
+      "17",
+      "SQA audit",
+      "03-17",
+      "Purchasing"
+     ],
+     [
+      "18",
+      "Scorecard",
+      "03-18",
+      "Purchasing"
+     ],
+     [
+      "19",
+      "Calibration",
+      "03-19",
+      "QC"
+     ],
+     [
+      "20",
+      "RMA return",
+      "03-20",
+      "QC"
+     ]
+    ]
+   }
+  ],
+  "support": "The five correction sheets are not filled daily. They are opened when something fails, closed when it is fixed — and that closure is what an auditor asks to see."
+ },
+ "large-scale-factory-suite": {
+  "eyebrow": "The flow · SKU 03",
+  "head": "Forty-three forms.",
+  "headEm": "Three lanes.",
+  "lead": "A normal order touches about fourteen sheets, not forty-three. This map shows which fourteen, in what order — and the two handovers where the chain actually breaks.",
+  "lanes": [
+   {
+    "key": "front",
+    "n": 13,
+    "name": "Front desk",
+    "sub": "a dealer or installer takes the order",
+    "desc": "Where the order and the promise are made.",
+    "nodes": [
+     [
+      "01",
+      "Enquiry",
+      "03-01",
+      "Sales"
+     ],
+     [
+      "02/03",
+      "Survey & measure",
+      "03-02 · 03-03",
+      "Sales + measurer"
+     ],
+     [
+      "04",
+      "Quote",
+      "03-04",
+      "Sales"
+     ],
+     [
+      "05",
+      "Order confirmed",
+      "03-05",
+      "Sales + customer"
+     ],
+     [
+      "06/07",
+      "Install & accept",
+      "03-06 · 03-07",
+      "Crew + customer"
+     ],
+     [
+      "08/09",
+      "Warranty & service",
+      "03-08 · 03-09",
+      "Office"
+     ]
+    ]
+   },
+   {
+    "key": "factory",
+    "n": 27,
+    "name": "Factory floor",
+    "sub": "order review, seven window operations, four QC gates",
+    "desc": "Where the product and the evidence are made.",
+    "nodes": [
+     [
+      "27",
+      "Order review",
+      "03-27",
+      "Sales + production"
+     ],
+     [
+      "15",
+      "Work order",
+      "03-15",
+      "Planner"
+     ],
+     [
+      "14",
+      "Goods-in",
+      "03-14",
+      "QC"
+     ],
+     [
+      "16",
+      "Cutting",
+      "03-16",
+      "Saw operator"
+     ],
+     [
+      "17-19",
+      "Assembly",
+      "03-17 · 18 · 19",
+      "Assembly lead"
+     ],
+     [
+      "28/29",
+      "First piece & patrol",
+      "03-28 · 03-29",
+      "QC"
+     ],
+     [
+      "20/30",
+      "Final & pack",
+      "03-20 · 03-30",
+      "QC"
+     ],
+     [
+      "31",
+      "Dispatch",
+      "03-31",
+      "QC + shipping"
+     ]
+    ]
+   },
+   {
+    "key": "export",
+    "n": 3,
+    "name": "Export desk",
+    "sub": "sample, container, claim",
+    "desc": "Where the money is collected or lost.",
+    "nodes": [
+     [
+      "22",
+      "Sample signed",
+      "03-22",
+      "Sales + QC"
+     ],
+     [
+      "24",
+      "Container loading",
+      "03-24",
+      "Shipping"
+     ],
+     [
+      "25/26",
+      "Claim & projects",
+      "03-25 · 03-26",
+      "QC + export mgr"
+     ]
+    ]
+   }
+  ],
+  "support": "The support layer — 12 of the 43 never sit on the main line. NCR, hold, 8D, CAPA, ECN, material in/out, traceability card, supplier audit, scorecard, calibration. Pulled when something happens, or once a month."
+ },
+ "master-bundle": {
+  "eyebrow": "The flow · SKU 04",
+  "head": "Forty-three forms.",
+  "headEm": "Plus the reading layer.",
+  "lead": "The same three lanes as SKU 03 — front desk, factory floor, export desk — with five handbooks sitting above them. The forms record what happened. The handbooks decide what should happen.",
+  "lanes": [
+   {
+    "key": "front",
+    "n": 13,
+    "name": "Front desk",
+    "sub": "a dealer or installer takes the order",
+    "desc": "Where the order and the promise are made.",
+    "nodes": [
+     [
+      "01",
+      "Enquiry",
+      "03-01",
+      "Sales"
+     ],
+     [
+      "02/03",
+      "Survey & measure",
+      "03-02 · 03-03",
+      "Sales + measurer"
+     ],
+     [
+      "04",
+      "Quote",
+      "03-04",
+      "Sales"
+     ],
+     [
+      "05",
+      "Order confirmed",
+      "03-05",
+      "Sales + customer"
+     ],
+     [
+      "06/07",
+      "Install & accept",
+      "03-06 · 03-07",
+      "Crew + customer"
+     ],
+     [
+      "08/09",
+      "Warranty & service",
+      "03-08 · 03-09",
+      "Office"
+     ]
+    ]
+   },
+   {
+    "key": "factory",
+    "n": 27,
+    "name": "Factory floor",
+    "sub": "order review, seven window operations, four QC gates",
+    "desc": "Where the product and the evidence are made.",
+    "nodes": [
+     [
+      "27",
+      "Order review",
+      "03-27",
+      "Sales + production"
+     ],
+     [
+      "15",
+      "Work order",
+      "03-15",
+      "Planner"
+     ],
+     [
+      "14",
+      "Goods-in",
+      "03-14",
+      "QC"
+     ],
+     [
+      "16",
+      "Cutting",
+      "03-16",
+      "Saw operator"
+     ],
+     [
+      "17-19",
+      "Assembly",
+      "03-17 · 18 · 19",
+      "Assembly lead"
+     ],
+     [
+      "28/29",
+      "First piece & patrol",
+      "03-28 · 03-29",
+      "QC"
+     ],
+     [
+      "20/30",
+      "Final & pack",
+      "03-20 · 03-30",
+      "QC"
+     ],
+     [
+      "31",
+      "Dispatch",
+      "03-31",
+      "QC + shipping"
+     ]
+    ]
+   },
+   {
+    "key": "export",
+    "n": 3,
+    "name": "Export desk",
+    "sub": "sample, container, claim",
+    "desc": "Where the money is collected or lost.",
+    "nodes": [
+     [
+      "22",
+      "Sample signed",
+      "03-22",
+      "Sales + QC"
+     ],
+     [
+      "24",
+      "Container loading",
+      "03-24",
+      "Shipping"
+     ],
+     [
+      "25/26",
+      "Claim & projects",
+      "03-25 · 03-26",
+      "QC + export mgr"
+     ]
+    ]
+   }
+  ],
+  "support": "The five handbooks — climate-zone material selection, aluminium & mesh comparison, distributor evaluation, SOP overview, digital acquisition playbook — are reading documents with no input fields. They sit above the chain, not inside it."
+ },
+ "homeowner-diy-kit": {
+  "eyebrow": "The flow · SKU 05",
+  "head": "Twelve worksheets.",
+  "headEm": "One project.",
+  "lead": "You are the client, the buyer and the inspector at once. Five sheets plan the job before anybody quotes, five carry it through signing, delivery and sign-off, and two run across the whole thing.",
+  "lanes": [
+   {
+    "n": 5,
+    "name": "Plan it",
+    "sub": "before you ask for a single quote",
+    "nodes": [
+     [
+      "01",
+      "Inventory",
+      "01",
+      "You"
+     ],
+     [
+      "02",
+      "Measure",
+      "02",
+      "You"
+     ],
+     [
+      "03",
+      "Choose materials",
+      "03",
+      "You"
+     ],
+     [
+      "04",
+      "Compare quotes",
+      "04",
+      "You"
+     ],
+     [
+      "05",
+      "Set the budget",
+      "05",
+      "You"
+     ]
+    ]
+   },
+   {
+    "n": 5,
+    "name": "Buy it, check it",
+    "sub": "contract to warranty",
+    "nodes": [
+     [
+      "06",
+      "Ask the questions",
+      "06",
+      "You"
+     ],
+     [
+      "07",
+      "Review the contract",
+      "07",
+      "You"
+     ],
+     [
+      "08",
+      "Check the delivery",
+      "08",
+      "You"
+     ],
+     [
+      "09",
+      "Accept the install",
+      "09",
+      "You"
+     ],
+     [
+      "11",
+      "Keep the warranty",
+      "11",
+      "You"
+     ]
+    ]
+   }
+  ],
+  "support": "Sheet 10 is the progress tracker that follows every stage, and sheet 12 settles pet, heat, noise and privacy — the four reasons people end up buying twice."
+ },
+ "complete-archive": {
+  "eyebrow": "The flow · SKU 06",
+  "head": "Sixty documents.",
+  "headEm": "One chain, end to end.",
+  "lead": "The archive is not a folder of files. It is the same chain run by three different businesses: the shop that takes the order, the factory that makes it, the desk that ships it — plus the homeowner deciding what to buy.",
+  "lanes": [
+   {
+    "key": "front",
+    "n": 13,
+    "name": "Front desk",
+    "sub": "a dealer or installer takes the order",
+    "desc": "Where the order and the promise are made.",
+    "nodes": [
+     [
+      "01",
+      "Enquiry",
+      "03-01",
+      "Sales"
+     ],
+     [
+      "02/03",
+      "Survey & measure",
+      "03-02 · 03-03",
+      "Sales + measurer"
+     ],
+     [
+      "04",
+      "Quote",
+      "03-04",
+      "Sales"
+     ],
+     [
+      "05",
+      "Order confirmed",
+      "03-05",
+      "Sales + customer"
+     ],
+     [
+      "06/07",
+      "Install & accept",
+      "03-06 · 03-07",
+      "Crew + customer"
+     ],
+     [
+      "08/09",
+      "Warranty & service",
+      "03-08 · 03-09",
+      "Office"
+     ]
+    ]
+   },
+   {
+    "key": "factory",
+    "n": 27,
+    "name": "Factory floor",
+    "sub": "order review, seven window operations, four QC gates",
+    "desc": "Where the product and the evidence are made.",
+    "nodes": [
+     [
+      "27",
+      "Order review",
+      "03-27",
+      "Sales + production"
+     ],
+     [
+      "15",
+      "Work order",
+      "03-15",
+      "Planner"
+     ],
+     [
+      "14",
+      "Goods-in",
+      "03-14",
+      "QC"
+     ],
+     [
+      "16",
+      "Cutting",
+      "03-16",
+      "Saw operator"
+     ],
+     [
+      "17-19",
+      "Assembly",
+      "03-17 · 18 · 19",
+      "Assembly lead"
+     ],
+     [
+      "28/29",
+      "First piece & patrol",
+      "03-28 · 03-29",
+      "QC"
+     ],
+     [
+      "20/30",
+      "Final & pack",
+      "03-20 · 03-30",
+      "QC"
+     ],
+     [
+      "31",
+      "Dispatch",
+      "03-31",
+      "QC + shipping"
+     ]
+    ]
+   },
+   {
+    "key": "export",
+    "n": 3,
+    "name": "Export desk",
+    "sub": "sample, container, claim",
+    "desc": "Where the money is collected or lost.",
+    "nodes": [
+     [
+      "22",
+      "Sample signed",
+      "03-22",
+      "Sales + QC"
+     ],
+     [
+      "24",
+      "Container loading",
+      "03-24",
+      "Shipping"
+     ],
+     [
+      "25/26",
+      "Claim & projects",
+      "03-25 · 03-26",
+      "QC + export mgr"
+     ]
+    ]
+   }
+  ],
+  "support": "Add the 12 homeowner worksheets (SKU 05) and the 5 handbooks (SKU 04) and the chain runs from the first enquiry to the warranty claim, with no sheet appearing twice."
+ }
+}

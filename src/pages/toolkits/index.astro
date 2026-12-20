@@ -14,7 +14,7 @@ const webPageSchema = {
   '@type': 'WebPage',
   url: SITE.domain + '/toolkits',
   name: 'MBORMC Business Toolkits — Window & Screen Form Packs',
-  description: 'Downloadable business form toolkits for dealers, factories and export sales teams. 60 ready-to-use documents across 6 packages (including the complete archive).',
+  description: 'Downloadable business form toolkits for dealers, factories and export sales teams. 60 ready-to-use files across 6 packages (including the complete archive).',
 };
 const cell = (v: boolean) => v ? '<i class="fas fa-check yes"></i>' : '<i class="fas fa-minus no"></i>';
 ---
@@ -62,7 +62,7 @@ const cell = (v: boolean) => v ? '<i class="fas fa-check yes"></i>' : '<i class=
                 <span class="tk-more">View details <i class="fas fa-arrow-right"></i></span>
               </div>
             </div>
-            {(t.code === 'SKU 04' || t.code === 'SKU 06') && <span class="tk-badge">{t.code === 'SKU 06' ? 'All 5 · 60 documents' : 'Strategy layer'}</span>}
+            {(t.code === 'SKU 04' || t.code === 'SKU 06') && <span class="tk-badge">{t.code === 'SKU 06' ? 'All 5 · 60 files' : 'Strategy layer'}</span>}
           </a>
         ))}
       </div>

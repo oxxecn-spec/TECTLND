@@ -21,6 +21,7 @@ interface Props {
   ogType?: string;
   schema?: object | object[];
   hreflang?: Array<{ lang: string; href: string }>;
+  xDefault?: string;
   lang?: string;
   robots?: string;
   skipAutoPromo?: boolean;
@@ -33,6 +34,7 @@ const {
   ogType = 'website',
   schema,
   hreflang,
+  xDefault,
   lang = 'en',
   robots = 'index, follow',
   skipAutoPromo = false,
@@ -88,7 +90,7 @@ const schemas = schema ? (Array.isArray(schema) ? [orgSchema, ...schema] : [orgS
   <meta name="description" content={description} />
   <meta name="robots" content={robots} />
   <link rel="canonical" href={canonicalUrl} />
-  <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
+  <link rel="alternate" hreflang="x-default" href={xDefault || canonicalUrl} />
   {hreflang?.map((h) => <link rel="alternate" hreflang={h.lang} href={h.href} />)}
 
   <meta property="og:type" content={ogType} />

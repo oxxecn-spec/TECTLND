@@ -23,6 +23,25 @@ const waText = c.whatsappText || `Hello MBORMC, I'd like a quote for a custom sc
 const waUrl = `https://wa.me/8613536600067?text=${encodeURIComponent(waText)}`;
 /* 描述：body[0] 有时是短句（如 "Production: 25 days"），且同国 30 篇常共用首段，
    故取第一个足够长的段落，并用 aspect 前缀保证同国文章之间不重复 */
+/* 同语言 hreflang 集群：把同语言、同 slug 的所有国家页互相标注，
+   告诉 Google 这些是同一内容的地区变体，而不是互相竞争的重复页 */
+const langKey = String(c.hreflang || '').split('-')[0];
+const langCluster = (countries as any[]).filter((x: any) => {
+  if (String(x.hreflang || '').split('-')[0] !== langKey) return false;
+  const arts2 = (articles as any)[x.code] || [];
+  return arts2.some((q: any) => q.slug === a.slug);
+});
+const altLinks = langCluster.length > 1
+  ? langCluster.map((x: any) => ({ lang: x.hreflang, href: `${SITE.domain}/${x.code}/${a.slug}` }))
+  : undefined;
+/* x-default 指向语言集群里的英/美主版本，其次是第一个 */
+const xDef = langCluster.length > 1
+  ? (() => {
+      const main = langCluster.find((x: any) => ['us', 'uk', 'gb'].includes(x.code)) || langCluster[0];
+      return `${SITE.domain}/${main.code}/${a.slug}`;
+    })()
+  : undefined;
+
 const pageDesc = (() => {
   const paras = (a.body || []).map((x: any) => String(x || '').trim()).filter(Boolean);
   const long = paras.find((p: string) => p.length > 80) || paras.join(' ');
@@ -47,6 +66,8 @@ const products = [
   description={pageDesc}
   canonical={`${SITE.domain}/${c.code}/${a.slug}`}
   lang={c.hreflang}
+  hreflang={altLinks}
+  xDefault={xDef}
   schema={[
     { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, inLanguage: c.hreflang, publisher: { '@type': 'Organization', name: 'MBORMC' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [

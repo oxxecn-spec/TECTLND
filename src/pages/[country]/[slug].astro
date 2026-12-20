@@ -21,6 +21,18 @@ export async function getStaticPaths() {
 const { c, a, arts } = Astro.props;
 const waText = c.whatsappText || `Hello MBORMC, I'd like a quote for a custom screen in ${c.name}.`;
 const waUrl = `https://wa.me/8613536600067?text=${encodeURIComponent(waText)}`;
+/* 描述：body[0] 有时是短句（如 "Production: 25 days"），且同国 30 篇常共用首段，
+   故取第一个足够长的段落，并用 aspect 前缀保证同国文章之间不重复 */
+const pageDesc = (() => {
+  const paras = (a.body || []).map((x: any) => String(x || '').trim()).filter(Boolean);
+  const long = paras.find((p: string) => p.length > 80) || paras.join(' ');
+  const base = long.replace(/\s+/g, ' ').trim();
+  const pre = a.aspect ? `${a.aspect} (${c.name}): ` : `${c.name}: `;
+  let s = (pre + base).slice(0, 155).trim();
+  if (s.length < 60) s = `${a.title} — custom-made in Foshan by MBORMC, shipped to ${c.name}.`;
+  return s;
+})();
+
 const related = arts.filter((x: any) => x.category === a.category && x.slug !== a.slug).slice(0, 4);
 const products = [
   { code: 'fd01', name: 'FD01 Pet-Proof', img: 'https://pub-32aca91c21ee47958324233fe83244ca.r2.dev/FD011.png' },
@@ -32,7 +44,7 @@ const products = [
 
 <BaseLayout
   title={`${a.title} | MBORMC`}
-  description={a.body[0]?.slice(0, 160) || a.title}
+  description={pageDesc}
   canonical={`${SITE.domain}/${c.code}/${a.slug}`}
   lang={c.hreflang}
   schema={[

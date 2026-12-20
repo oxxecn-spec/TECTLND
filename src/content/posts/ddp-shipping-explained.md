@@ -3,7 +3,7 @@ title: "DDP Shipping: What All-In Pricing Really Means"
 description: How delivered-duty-paid pricing works, what it includes, and why it matters for custom screens shipped worldwide.
 pubDate: 2026-10-18
 updatedDate: ""
-heroImage: /images/uploads/1.png
+heroImage: /images/uploads/1-v2.png
 category: how-to
 keywords: []
 featured: false

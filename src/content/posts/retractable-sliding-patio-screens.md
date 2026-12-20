@@ -6,7 +6,7 @@ description: |-
   Retractable sliding patio screens solve that problem with a simple idea: a large mesh panel that glides across an opening when you need protection and stacks away into a slim cassette when you do not. No permanent enclosure, no fixed frame blocking the view, no loss of the open-air feeling that made you build the patio in the first place.
 pubDate: 2026-12-19
 updatedDate: ""
-heroImage: /images/uploads/34rr (2).png
+heroImage: /images/uploads/34rr-2.png
 category: guide
 products: []
 keywords: []

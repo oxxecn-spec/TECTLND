@@ -6,7 +6,7 @@ description: |-
   This guide works through the engineering decisions in the order they actually get made: torque and tube, power and wiring, control protocol, wind automation, compliance, commissioning. Every figure is attributed. Where a number is field practice rather than published fact, it says so.
 pubDate: 2026-12-19
 updatedDate: ""
-heroImage: /images/uploads/Gemini_Generated_Image_2ionur2ionur2ion.png
+heroImage: /images/uploads/gemini-screen-b.png
 category: guide
 products:
   - fd04

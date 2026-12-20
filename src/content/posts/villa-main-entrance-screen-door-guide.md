@@ -3,7 +3,7 @@ title: villa-main-entrance-screen-door-guide
 description: "A main entrance is the widest, busiest opening in a home. It carries groceries, guests, dogs and children through several times a day, and it has to keep insects out while leaving the door open for fresh air. The challenge at a villa entrance is one ordinary window screen is not built for: large openings, frequent pushing and pulling, and mesh that has to stand up to claws, paws and daily traffic."
 pubDate: 2026-12-19
 updatedDate: ""
-heroImage: /images/uploads/Gemini_Generated_Image_jz8ojcjz8ojcjz8o.png
+heroImage: /images/uploads/gemini-screen-a.png
 category: guide
 products:
   - fd01
@@ -15,7 +15,7 @@ title: "Villa Main Entrance Screen Door: A Practical Guide to Choosing a Large-O
 description: "How to choose a heavy-duty screen door for a villa or main entrance: opening size, door type, mesh and pet-proofing, measuring, installation and a made-to-measure sourcing process for buyers, contractors and distributors."
 pubDate: 2026-12-19
 updatedDate: ""
-heroImage: /images/uploads/34rr (2).png
+heroImage: /images/uploads/34rr-2.png
 category: guide
 products:
 

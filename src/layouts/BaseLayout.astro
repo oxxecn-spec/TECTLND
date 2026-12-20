@@ -57,7 +57,10 @@ const ogMime = ogExt === 'png' ? 'image/png' : ogExt === 'gif' ? 'image/gif' : '
 const guideMatch = /\/guides\//.test(Astro.url.pathname)
   ? matchByGuide(title.replace(/\s*\|\s*MBORMC\s*$/, ''), description)
   : null;
-const fullTitle = title.includes('MBORMC') ? title : `${title} | MBORMC`;
+// 标题超过约 55 字符时省掉品牌后缀，避免搜索结果被截断（品牌由域名体现）
+const fullTitle = title.includes('MBORMC')
+  ? title
+  : (title.length > 55 ? title : `${title} | MBORMC`);
 
 // Organization 全站通用
 const orgSchema = {

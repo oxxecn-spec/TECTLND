@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FlowMap from '../../components/FlowMap.astro';
+import PurchasePolicy from '../../components/PurchasePolicy.astro';
 import kitFlows from '../../data/kit-flows.json';
 import { TOOLKITS, getToolkit } from '../../data/toolkits';
 import { SITE } from '../../data/site';
@@ -68,6 +69,7 @@ export function getStaticPaths() {
           <a href={kit.buyUrl} target="_blank" rel="noopener" class="btn btn-gold tk-buy">Buy now <i class="fas fa-shopping-cart"></i></a>
         </div>
         <p class="tk-secure"><i class="fas fa-lock"></i> Secure checkout via Payhip · instant download · global VAT/GST handled</p>
+        <PurchasePolicy kit={kit} variant="inline" />
       </div>
       <div class="tk-detail-visual">
         <img class="tk-cover" src={kit.hero} alt={kit.name + " cover"} loading="eager" />
@@ -338,6 +340,8 @@ export function getStaticPaths() {
       </div>
     </div>
   </section>
+
+  <PurchasePolicy kit={kit} variant="full" />
 </BaseLayout>
 
 <script>

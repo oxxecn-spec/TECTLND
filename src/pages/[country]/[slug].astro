@@ -23,6 +23,12 @@ const waText = c.whatsappText || `Hello MBORMC, I'd like a quote for a custom sc
 const waUrl = `https://wa.me/8613536600067?text=${encodeURIComponent(waText)}`;
 /* 描述：body[0] 有时是短句（如 "Production: 25 days"），且同国 30 篇常共用首段，
    故取第一个足够长的段落，并用 aspect 前缀保证同国文章之间不重复 */
+/* 标题：超过约 62 字符时省掉品牌后缀，避免搜索结果被截断 */
+const pageTitle = (() => {
+  const base = String(a.title || '').trim();
+  return (base.length + 10) > 62 ? base : base + ' | MBORMC';
+})();
+
 const pageDesc = (() => {
   const paras = (a.body || []).map((x: any) => String(x || '').trim()).filter(Boolean);
   const long = paras.find((p: string) => p.length > 80) || paras.join(' ');
@@ -43,7 +49,7 @@ const products = [
 ---
 
 <BaseLayout
-  title={`${a.title} | MBORMC`}
+  title={pageTitle}
   description={pageDesc}
   canonical={`${SITE.domain}/${c.code}/${a.slug}`}
   lang={c.hreflang}

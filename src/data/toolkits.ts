@@ -116,7 +116,7 @@ export const TOOLKITS: Toolkit[] = [
     badge: 'Start here',
     audience: 'Window & screen shops, renovation contractors, building-material dealers, resellers',
     formCount: '13 forms',
-    hero: '/images/toolkits/shop-operation-kit.webp',
+    hero: '/images/toolkits/shop-operation-kit-2026.webp',
     accent: '#3b82f6',
     intro: 'Built for local window & screen shops, renovation contractors and building-material dealers — not factories. It covers the full front-desk workflow a sales-and-install business actually runs: inquiry, site survey, measurement, quotation, order confirmation, installation scheduling, delivery acceptance, warranty registration and after-sales. Plus four simplified self-use forms for homeowners. Works for custom windows, screens, folding doors and fence businesses worldwide.',
     problem: [
@@ -200,7 +200,7 @@ export const TOOLKITS: Toolkit[] = [
     badge: 'ISO quality',
     audience: 'Small and mid-sized manufacturing factories — building materials, hardware, electronics, plastics, machining, OEM workshops',
     formCount: '20 forms',
-    hero: '/images/toolkits/factory-qc-kit.webp',
+    hero: '/images/toolkits/factory-qc-kit-2026.webp',
     accent: '#22c55e',
     intro: 'A factory-side production and quality control system for small and mid-sized manufacturing workshops. It covers the whole loop: an order is reviewed before it enters the line, incoming material is checked at goods-in, the first piece is verified against the drawing, the line is patrolled while it runs, finished goods are inspected before and after they leave, and every non-conformance is recorded, contained, corrected and closed. Written for small and mid-sized factories — building materials and hardware, electronics, plastics, machining and OEM workshops — that need a working quality system without a full-time QA department.',
     problem: [
@@ -303,7 +303,7 @@ export const TOOLKITS: Toolkit[] = [
     badge: 'For export',
     audience: 'Self-operated window & screen export factories, folding-door & fence manufacturers',
     formCount: '43 forms',
-    hero: '/images/toolkits/large-scale-factory-suite.webp',
+    hero: '/images/toolkits/large-scale-factory-suite-2026.webp',
     accent: '#eab308',
     intro: 'A full-process management suite for large-scale window, screen, door and fence factories that both manufacture domestically and export overseas. It includes all 20 forms from SKU 02 Small-Medium Factory Production & QC Toolkit, plus seven window-specific production records, three export desk records and the complete ISO quality core — 43 forms in total, covering everything from inquiry and dimension confirmation through production control, inspection, container loading and shipment tracking.',
     problem: [
@@ -411,7 +411,7 @@ export const TOOLKITS: Toolkit[] = [
     badge: 'Strategy layer',
     audience: 'Export sales teams, factory sales departments, overseas marketing operators',
     formCount: '43 forms + 5 guides',
-    hero: '/images/toolkits/master-bundle.webp',
+    hero: '/images/toolkits/master-bundle-2026.webp',
     accent: '#ec4899',
     intro: 'The complete window and screen industry bundle. It includes all 43 business forms from the shop, factory and export chain, plus five strategy handbooks that are written to be read and copied from — climate-zone material selection, aluminium and mesh comparison, distributor evaluation, SOP overview and a full digital acquisition playbook for Google, YouTube, Instagram, Facebook, TikTok and LinkedIn.',
     problem: [
@@ -481,7 +481,7 @@ export const TOOLKITS: Toolkit[] = [
     badge: 'For homeowners',
     audience: 'Owners of detached houses, villas and self-owned homes in the US, Australia and the UK',
     formCount: '12 worksheets',
-    hero: '/images/toolkits/homeowner-diy-kit.webp',
+    hero: '/images/toolkits/homeowner-diy-kit-2026.webp',
     accent: '#8b5cf6',
     intro: 'A complete planning kit for private homeowners — not a contractor\u2019s paperwork. Twelve printable worksheets that take you from "which windows does this house actually have?" to "the installer has finished and I know whether to sign off." Written for individual owners of detached houses and self-owned homes in the US, Australia and the UK who are renovating, replacing windows, adding screens, fitting pet-proof mesh or upgrading a sunroom. It is a decision tool you own and fill in yourself, then hand to whichever supplier you choose. A villa is not an apartment: more windows, stranger window types, larger sizes, a bigger budget and a longer project — and the mistakes cost more.',
     problem: [
@@ -574,7 +574,7 @@ export const TOOLKITS: Toolkit[] = [
     badge: 'All 5 · 60 documents',
     audience: 'Full-service dealers, factory + trade businesses, export companies, teams standardizing every stage',
     formCount: '5 kits · 60 documents',
-    hero: '/images/toolkits/complete-archive.webp',
+    hero: '/images/toolkits/complete-archive-2026.webp',
     accent: '#b8860b',
     intro: 'All five toolkits collected into one complete archive — from the shop front desk, through the factory floor and the export desk, to the strategy handbooks and the homeowner. Buy once and own the whole system. The kits are nested (SKU 02 is inside 03, and all three are inside 04), so the archive merges them and every document appears exactly once: 55 business forms and 5 strategy handbooks in a single download.',
     problem: [

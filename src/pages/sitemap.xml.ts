@@ -28,6 +28,7 @@ export const GET: APIRoute = async () => {
     ['/articles', '0.7', 'weekly'],
     ['/guides', '0.7', 'weekly'],
     ['/toolkits', '0.9', 'weekly'],
+    ['/toolkits/how-to-use-43-forms', '0.8', 'monthly'],
     ['/about', '0.7', 'monthly'],
     ['/faq', '0.7', 'monthly'],
     ['/contact', '0.7', 'monthly'],

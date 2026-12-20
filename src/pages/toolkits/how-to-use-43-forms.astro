@@ -1,0 +1,455 @@
+---
+/**
+ * UG-03 落地页 — 43 张表单的流程地图（内容型销售页）
+ * 目的：SEO 长尾 + Facebook 分享入口 + 转化到 SKU 03 / 04 / 06
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+import { getToolkit } from '../../data/toolkits';
+
+const kit = getToolkit('large-scale-factory-suite')!;
+const buyUrl = kit.buyUrl;
+
+const breaks = [
+  {
+    n: '1',
+    title: 'The order that was never reviewed',
+    body: 'Sales promises 25 days on WhatsApp. The factory sees the drawing on day 20. Nobody lied — the two promises were just never in the same room.',
+    fix: '03-05 and 03-27 signed on the same table, same day.',
+  },
+  {
+    n: '2',
+    title: 'The container that left without OQC',
+    body: 'The vessel sails in six hours. 03-31 is skipped "just this once". Twelve units are 10 mm off, and nobody finds out until the customer measures.',
+    fix: '03-31 signed before the door closes.',
+  },
+  {
+    n: '3',
+    title: 'The claim with no batch number',
+    body: 'Eight units come back. 03-40 was never filled, so the whole 500-unit batch is a suspect and every customer who bought it gets a phone call.',
+    fix: '03-40 tied to every 03-15 before the first cut.',
+  },
+];
+
+const lanes = [
+  { n: '13', name: 'Front desk', desc: 'Where the order and the promise are made.', forms: '03-01 enquiry → 03-09 warranty' },
+  { n: '27', name: 'Factory floor', desc: 'Where the product and the evidence are made.', forms: '03-27 order review → 03-31 dispatch' },
+  { n: '3', name: 'Export desk', desc: 'Where the money is collected or lost.', forms: '03-22 sample → 03-26 claim' },
+];
+---
+
+<BaseLayout
+  title="How the 43 Forms Actually Run — Three Lanes, Two Handovers | MBORMC"
+  description="Forty-three production and export forms do not run in one straight line. See the three lanes, the two handovers, and the three places a window factory's paperwork actually breaks."
+  canonical={`${SITE.domain}/toolkits/how-to-use-43-forms`}
+  ogImage={`${SITE.domain}/images/og/ug03-flow-map.jpg`}
+  schema={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: 'How the 43 Forms Actually Run — Three Lanes, Two Handovers',
+      description:
+        'The flow map behind the MBORMC Large-Scale Factory Suite: 13 front desk forms, 27 factory floor forms, 3 export forms, and the handovers between them.',
+      author: { '@type': 'Organization', name: 'MBORMC' },
+      publisher: { '@type': 'Organization', name: 'MBORMC' },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Do I have to fill all 43 forms for every order?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'No. A normal order touches about 14 of them. Twelve forms are a support layer — NCR, hold, 8D, CAPA, ECN, material records, traceability, supplier audit, scorecard, calibration — pulled only when something happens or once a month.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Where does the chain usually break?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'At the handovers, not the forms. Three recurring breaks: an order never reviewed by production, a container released without a final inspection signature, and a customer claim with no batch number to trace.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What format are the forms in?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Fillable PDF and print-ready PDF, in both A4 and US Letter, with mm and inch variants. Each sheet carries who fills it, when, where it goes, and how long it is kept.',
+          },
+        },
+      ],
+    },
+  ]}
+>
+  <nav class="tk-crumb wrap" aria-label="Breadcrumb">
+    <a href="/">Home</a> <i class="fas fa-chevron-right"></i>
+    <a href="/toolkits">Toolkits</a> <i class="fas fa-chevron-right"></i>
+    <span>How the 43 forms run</span>
+  </nav>
+
+  <!-- HERO -->
+  <section class="ug-hero">
+    <div class="wrap ug-hero-in">
+      <span class="eyebrow">UG-03 · Use guide · included with the 43-form kit</span>
+      <h1>Forty-three forms don't run in a straight line.</h1>
+      <p class="ug-lead">
+        They run in three lanes — front desk, factory floor, export desk. Every order passes through
+        all three, and the chain does not break where you think. It breaks at the two handovers
+        between them.
+      </p>
+      <div class="ug-cta-row">
+        <a href={buyUrl} target="_blank" rel="noopener" class="btn btn-gold">
+          Get the 43-form kit — {kit.priceLabel} <i class="fas fa-arrow-right"></i>
+        </a>
+        <a href="/toolkits" class="btn btn-outline">Compare all toolkits</a>
+      </div>
+      <p class="ug-note">
+        <i class="fas fa-file-pdf"></i> Fillable + print-ready PDF · A4 &amp; US Letter · instant download via Payhip
+      </p>
+    </div>
+  </section>
+
+  <!-- THE MAP -->
+  <section class="ug-section">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow center">The map</span>
+        <h2 class="section-title">One chain, <em>three lanes.</em></h2>
+        <p class="section-sub" style="margin:0 auto;">
+          This is page one of the use guide that ships inside the kit. Gold dashes are handovers — the
+          only places where two departments must agree before anything moves.
+        </p>
+      </div>
+      <figure class="ug-figure">
+        <img src="/images/guides/ug03-flow.webp" alt="Flow map of the 43 MBORMC forms in three lanes: front desk 13 forms, factory floor 27 forms, export desk 3 forms" loading="lazy" />
+        <figcaption>UG-03 page 1 — the three lanes, two handovers, and the support layer.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- LANES -->
+  <section class="ug-section mist">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow center">What sits in each lane</span>
+        <h2 class="section-title">Thirteen, twenty-seven, <em>three.</em></h2>
+      </div>
+      <div class="ug-lanes">
+        {lanes.map((l) => (
+          <div class="ug-lane">
+            <span class="ug-lane-n">{l.n}</span>
+            <h3>{l.name}</h3>
+            <p>{l.desc}</p>
+            <span class="ug-lane-forms">{l.forms}</span>
+          </div>
+        ))}
+      </div>
+      <div class="ug-handover">
+        <div class="ug-ho-item">
+          <span class="ug-ho-tag">Handover 1</span>
+          <p>The customer signs <strong>03-05</strong>, the factory signs <strong>03-27</strong>. Nothing is cut before both.</p>
+        </div>
+        <div class="ug-ho-item">
+          <span class="ug-ho-tag">Handover 2</span>
+          <p><strong>03-31</strong> signed, then the container door opens. No signature, no loading.</p>
+        </div>
+      </div>
+      <p class="ug-support">
+        <strong>The support layer — 12 of the 43 never sit on the main line.</strong>
+        NCR, hold, 8D, CAPA, ECN, material in/out, traceability card, supplier audit, scorecard,
+        calibration. They are pulled when something happens, or once a month. A normal order touches
+        about fourteen sheets, not forty-three.
+      </p>
+    </div>
+  </section>
+
+  <!-- BREAKS -->
+  <section class="ug-section">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow center">Where the chain actually breaks</span>
+        <h2 class="section-title">Not missing forms — <em>missing handovers.</em></h2>
+        <p class="section-sub" style="margin:0 auto;">
+          Three patterns show up in almost every window and screen factory that audits its own
+          paperwork. If one of these is familiar, the kit is not the fix — the signature order is.
+        </p>
+      </div>
+      <div class="ug-breaks">
+        {breaks.map((b) => (
+          <article class="ug-break">
+            <span class="ug-break-n">{b.n}</span>
+            <h3>{b.title}</h3>
+            <p>{b.body}</p>
+            <div class="ug-break-fix"><i class="fas fa-check"></i> {b.fix}</div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- MATRIX -->
+  <section class="ug-section mist">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow center">Page two</span>
+        <h2 class="section-title">Forty-three rows, <em>four questions each.</em></h2>
+        <p class="section-sub" style="margin:0 auto;">
+          Who fills it. When. Where it goes. How long you keep it — ordered by the flow, not by the
+          numbering, so page two reads the way the factory runs.
+        </p>
+      </div>
+      <div class="ug-matrix-cols">
+        <p class="ug-p">
+          The last three rows are <strong>24, 25, 26</strong> — container loading, claim,
+          multi-project. They sit at the end because they only happen after the goods exist.
+        </p>
+        <p class="ug-p ug-p-strong">
+          If you only start with seven: 03-05, 03-27, 03-14, 03-16, 03-28, 03-20, 03-40. Seven
+          sheets, three months, then add what the customer asks for.
+        </p>
+      </div>
+      <figure class="ug-figure">
+        <img src="/images/guides/ug03-matrix.webp" alt="Responsibility matrix showing who fills each of the 43 forms, when, where it goes and how long it is kept" loading="lazy" />
+        <figcaption>UG-03 page 2 — the first seventeen rows of the 43-row matrix. The rest are in the file.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- THE SHEET ITSELF -->
+  <section class="ug-section">
+    <div class="wrap ug-sheet-grid">
+      <figure class="ug-figure">
+        <img src="/images/guides/f02-form.webp" alt="Order Review Form 03-27, a fillable A4 production form with sign-off boxes" loading="lazy" />
+        <figcaption>03-27 Order Review — one of the 43 sheets, print-ready.</figcaption>
+      </figure>
+      <div>
+        <span class="eyebrow">The sheets themselves</span>
+        <h2 class="section-title">Fill it by hand.<br /><em>Or type into it.</em></h2>
+        <p class="ug-p">
+          Every form ships twice: a print-ready PDF for the clipboard on the machine, and a fillable
+          PDF so the same sheet can be typed in the office. A4 and US Letter, mm and inch.
+        </p>
+        <ul class="ug-list">
+          <li><i class="fas fa-check"></i> Numbered 01–43 so a photo on WhatsApp still tells you which sheet it is</li>
+          <li><i class="fas fa-check"></i> Sign-off boxes that name the role, not the person</li>
+          <li><i class="fas fa-check"></i> Retention period printed on the sheet — audits ask for it first</li>
+          <li><i class="fas fa-check"></i> Wording for windows, insect screens, and fabricated frames — not generic office paperwork</li>
+        </ul>
+        <a href={buyUrl} target="_blank" rel="noopener" class="btn btn-gold" style="margin-top:8px;">
+          Get all 43 — {kit.priceLabel} <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="ug-final">
+    <div class="wrap ug-final-in">
+      <h2>Most factories already have the forms.<br /><em>They just don't have the chain.</em></h2>
+      <p>
+        The 43-form suite is the chain: numbered, sequenced, signed at the handovers, and kept long
+        enough for an audit. Read once, pin once, run it.
+      </p>
+      <div class="ug-cta-row">
+        <a href={buyUrl} target="_blank" rel="noopener" class="btn btn-gold">
+          Buy the 43-form kit — {kit.priceLabel} <i class="fas fa-shopping-cart"></i>
+        </a>
+        <a href="/toolkits/factory-qc-kit" class="btn btn-outline">Start with 20 factory forms</a>
+      </div>
+      <p class="ug-note">
+        <i class="fas fa-lock"></i> Secure checkout via Payhip · instant download · global VAT/GST handled
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ug-hero {
+    background: linear-gradient(180deg, #0e1b2c 0%, #14263c 100%);
+    color: #fff;
+    padding: 72px 0 64px;
+  }
+  .ug-hero-in { max-width: 880px; }
+  .ug-hero .eyebrow { color: #c9a227; }
+  .ug-hero h1 {
+    font-family: var(--serif, Georgia, serif);
+    font-size: clamp(30px, 4.4vw, 52px);
+    line-height: 1.14;
+    margin: 14px 0 18px;
+    font-weight: 600;
+  }
+  .ug-lead { font-size: 17px; line-height: 1.7; color: #c9d3de; max-width: 720px; }
+  .ug-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .ug-hero a.btn-outline {
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    color: #fff;
+  }
+  .ug-hero a.btn-outline:hover {
+    background: #fff;
+    color: #0e1b2c;
+    border-color: #fff;
+  }
+  .ug-note { margin-top: 16px; font-size: 12.5px; color: #8fa0b3; }
+  .ug-note i { margin-right: 6px; }
+
+  .ug-section { padding: 72px 0; }
+  .ug-section.mist { background: #f6f7f9; }
+  .ug-figure { margin: 32px 0 0; }
+  .ug-figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid #e2e6eb;
+    box-shadow: 0 18px 40px rgba(14, 27, 44, 0.1);
+    background: #fff;
+  }
+  .ug-figure figcaption {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: #6b7a8c;
+    text-align: center;
+  }
+  .ug-figure-crop { margin-top: 0; }
+  .ug-figure-crop img { box-shadow: 0 14px 32px rgba(14, 27, 44, 0.09); }
+
+  .ug-lanes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 32px;
+  }
+  .ug-lane {
+    background: #fff;
+    border: 1px solid #e2e6eb;
+    border-top: 3px solid #c9a227;
+    padding: 22px 22px 20px;
+  }
+  .ug-lane-n {
+    display: block;
+    font-family: var(--serif, Georgia, serif);
+    font-size: 40px;
+    line-height: 1;
+    color: #c9a227;
+    font-weight: 600;
+  }
+  .ug-lane h3 { font-size: 17px; margin: 6px 0 8px; color: #0e1b2c; }
+  .ug-lane p { font-size: 14px; line-height: 1.62; color: #55636f; margin: 0 0 12px; }
+  .ug-lane-forms { font-size: 11.5px; letter-spacing: 0.02em; color: #8794a3; }
+
+  .ug-handover {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 22px;
+  }
+  .ug-ho-item {
+    border-left: 3px dashed #c9a227;
+    padding: 4px 0 4px 16px;
+  }
+  .ug-ho-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #c9a227;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .ug-ho-item p { margin: 0; font-size: 14.5px; line-height: 1.6; color: #2b3a4a; }
+
+  .ug-support {
+    margin-top: 30px;
+    padding: 20px 22px;
+    background: #eef1f5;
+    border-left: 3px solid #0e1b2c;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #44515f;
+  }
+  .ug-support strong { display: block; color: #0e1b2c; margin-bottom: 6px; }
+
+  .ug-breaks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 32px;
+  }
+  .ug-break {
+    background: #fff;
+    border: 1px solid #e2e6eb;
+    padding: 24px 22px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  .ug-break-n {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: #c9a227;
+    color: #fff;
+    display: grid; place-items: center;
+    font-size: 12px; font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .ug-break h3 { font-size: 16px; line-height: 1.35; margin: 0 0 10px; color: #0e1b2c; }
+  .ug-break p { font-size: 14px; line-height: 1.65; color: #55636f; margin: 0 0 14px; flex: 1; }
+  .ug-break-fix {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #0e1b2c;
+    border-top: 1px solid #eceff3;
+    padding-top: 12px;
+    font-weight: 600;
+  }
+  .ug-break-fix i { color: #c9a227; margin-right: 6px; }
+
+  .ug-matrix-cols {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+    margin: 26px 0 0;
+    align-items: start;
+  }
+  .ug-section h2 em,
+  .ug-final h2 em { color: #c9a227; font-style: italic; }
+  .ug-sheet-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 46px;
+    align-items: center;
+  }
+  .ug-p { font-size: 15px; line-height: 1.75; color: #4a5764; margin: 0 0 14px; }
+  .ug-p-strong { border-left: 2px solid #c9a227; padding-left: 14px; color: #2b3a4a; }
+  .ug-list { list-style: none; padding: 0; margin: 18px 0 22px; }
+  .ug-list li {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #4a5764;
+    padding: 7px 0 7px 24px;
+    position: relative;
+  }
+  .ug-list li i { position: absolute; left: 0; top: 12px; color: #c9a227; font-size: 11px; }
+
+  .ug-final { background: #0e1b2c; color: #fff; padding: 76px 0 104px; text-align: center; }
+  .ug-final h2 {
+    font-family: var(--serif, Georgia, serif);
+    font-size: clamp(24px, 3.2vw, 38px);
+    line-height: 1.28;
+    font-weight: 600;
+    margin: 0 0 16px;
+  }
+  .ug-final h2 em { color: #c9a227; font-style: normal; }
+  .ug-final p { color: #b9c5d2; font-size: 15.5px; line-height: 1.72; max-width: 660px; margin: 0 auto; }
+  .ug-final .ug-cta-row { justify-content: center; }
+
+  @media (max-width: 900px) {
+    .ug-lanes, .ug-breaks { grid-template-columns: 1fr; }
+    .ug-handover { grid-template-columns: 1fr; }
+    .ug-matrix-cols, .ug-sheet-grid { grid-template-columns: 1fr; gap: 22px; }
+    .ug-section { padding: 52px 0; }
+    .ug-hero { padding: 52px 0 46px; }
+  }
+</style>
